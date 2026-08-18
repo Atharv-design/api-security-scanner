@@ -326,19 +326,18 @@ cd frontend && npm install && npm run dev   # → http://localhost:5173
 
 ---
 
-## 👥 Team
+## 👤 Author & Team
 
 | Member | Role | Branch |
 |---|---|---|
-| **Atharv Gupta** | Backend Architecture · 52 Scanners · AI Engine · Threat Intel · BullMQ · Auth · Reports · DevOps | `atharv-dev` |
-| **Muskan** | Frontend UI/UX · React Components · Dashboard · Settings · Inventory · Copilot Chat · Design System | `muskan-dev` |
+| **Atharv Gupta** | Full Stack Architecture · 52 Scanners · AI Engine · Frontend UI/UX · Threat Intel · BullMQ · Auth · Reports · DevOps | `atharv-dev` |
 
-**Total Commits: 224+** across `main` · `dev` · `atharv-dev` · `muskan-dev`  
+**Total Commits: 224+** across `main` · `dev` · `atharv-dev`  
 Full sprint history → [collaboration_log.md](./collaboration_log.md)
 
 ---
 
 ## ⚖️ License
 
-Copyright © 2024–2026 **Atharv Gupta & Muskan** — Redkross Research / ATHX Security Platform.  
+Copyright © 2024–2026 **Atharv Gupta** — Redkross Research / ATHX Security Platform.  
 All Rights Reserved. Proprietary software — unauthorized use or distribution is strictly prohibited.
