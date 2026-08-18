@@ -259,7 +259,7 @@ api-security-scanner/
 │   └── index.html               # Custom ATHX favicon
 ├── docs/
 │   └── diagrams/                # Architecture, Pipeline, Threat Intel diagrams
-├── collaboration_log.md         # Full 224-commit sprint registry
+├── project_log.md               # Full 224-commit sprint registry
 └── README.md
 ```
 
@@ -333,7 +333,7 @@ cd frontend && npm install && npm run dev   # → http://localhost:5173
 | **Atharv Gupta** | Full Stack Architecture · 52 Scanners · AI Engine · Frontend UI/UX · Threat Intel · BullMQ · Auth · Reports · DevOps | `atharv-dev` |
 
 **Total Commits: 224+** across `main` · `dev` · `atharv-dev`  
-Full sprint history → [collaboration_log.md](./collaboration_log.md)
+Full sprint history → [project_log.md](./project_log.md)
 
 ---
 
