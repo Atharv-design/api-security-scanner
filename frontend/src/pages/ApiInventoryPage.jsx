@@ -40,6 +40,8 @@ export default function ApiInventoryPage() {
 
   // Filter States
   const [searchTerm, setSearchTerm] = useState("");
+  const [targetSearch, setTargetSearch] = useState("");
+  const [methodFilter, setMethodFilter] = useState("ALL");
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedEndpoint, setSelectedEndpoint] = useState(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
@@ -250,8 +252,8 @@ export default function ApiInventoryPage() {
           <button
             onClick={() => setIsImportModalOpen(true)}
             style={{
-              background: "rgba(255, 255, 255, 0.05)",
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              background: "rgba(82, 5, 123, 0.2)",
+              border: "1px solid rgba(188, 111, 241, 0.3)",
               color: "#FFF",
               padding: "9px 16px",
               borderRadius: "10px",
@@ -263,14 +265,14 @@ export default function ApiInventoryPage() {
               gap: "8px",
             }}
           >
-            <Upload size={15} color="#F97316" /> Import Spec
+            <Upload size={15} color="#BC6FF1" /> Import Spec
           </button>
 
           <button
             onClick={handleExportOpenApi}
             style={{
-              background: "linear-gradient(135deg, #F97316, #EA580C)",
-              border: "none",
+              background: "linear-gradient(135deg, #52057B, #892CDC, #BC6FF1)",
+              border: "1px solid rgba(188, 111, 241, 0.45)",
               color: "#FFF",
               padding: "9px 18px",
               borderRadius: "10px",
@@ -280,7 +282,7 @@ export default function ApiInventoryPage() {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              boxShadow: "0 0 15px rgba(249, 115, 22, 0.3)",
+              boxShadow: "0 4px 16px rgba(137, 44, 220, 0.35)",
             }}
           >
             <Download size={15} /> Export OpenAPI 3.0
@@ -292,22 +294,25 @@ export default function ApiInventoryPage() {
       <form
         onSubmit={handleScanTargetSubmit}
         style={{
-          background: "linear-gradient(135deg, rgba(15,23,42,0.95), rgba(3,7,18,0.98))",
-          border: "1px solid rgba(249,115,22,0.25)",
+          background: "linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.72) 100%)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          border: "1px solid rgba(188, 111, 241, 0.28)",
           borderRadius: "18px",
           padding: "20px 24px",
           display: "flex",
           alignItems: "center",
+          flexWrap: "wrap",
           gap: "18px",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.4), inset 0 0 20px rgba(249,115,22,0.04)",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
         }}
       >
-        <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(249,115,22,0.12)", border: "1px solid rgba(249,115,22,0.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <Zap size={22} color="#F97316" />
+        <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(137, 44, 220, 0.18)", border: "1px solid rgba(188, 111, 241, 0.35)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <Zap size={22} color="#BC6FF1" />
         </div>
 
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
-          <div style={{ fontSize: "11px", fontWeight: "900", color: "#F97316", textTransform: "uppercase", letterSpacing: "0.8px" }}>
+        <div style={{ flex: 1, minWidth: "240px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ fontSize: "11px", fontWeight: "900", color: "#BC6FF1", textTransform: "uppercase", letterSpacing: "0.8px" }}>
             Direct Target Endpoint Discovery Scanner
           </div>
 
@@ -316,14 +321,14 @@ export default function ApiInventoryPage() {
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              background: "#030712",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "rgba(0, 0, 0, 0.65)",
+              border: "1px solid rgba(188, 111, 241, 0.22)",
               borderRadius: "10px",
               padding: "10px 14px",
               transition: "border-color 0.2s ease, box-shadow 0.2s ease",
             }}
           >
-            <Globe size={16} color="#94A3B8" />
+            <Globe size={16} color="#BC6FF1" />
             <input
               type="url"
               value={targetUrlInput}
@@ -349,8 +354,8 @@ export default function ApiInventoryPage() {
           disabled={scanningTarget}
           className="queue-card-hover"
           style={{
-            background: "linear-gradient(135deg, #F97316, #EA580C)",
-            border: "none",
+            background: "linear-gradient(135deg, #52057B, #892CDC, #BC6FF1)",
+            border: "1px solid rgba(188, 111, 241, 0.45)",
             color: "#FFF",
             padding: "12px 24px",
             borderRadius: "12px",
@@ -362,7 +367,7 @@ export default function ApiInventoryPage() {
             gap: "8px",
             whiteSpace: "nowrap",
             alignSelf: "flex-end",
-            boxShadow: "0 4px 16px rgba(249,115,22,0.35)",
+            boxShadow: "0 4px 18px rgba(137, 44, 220, 0.35)",
           }}
         >
           {scanningTarget ? (
@@ -380,20 +385,20 @@ export default function ApiInventoryPage() {
       {/* KPI Stats HUD */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
         
-        <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "18px" }}>
+        <div style={{ background: "linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.65) 100%)", border: "1px solid rgba(188, 111, 241, 0.22)", borderRadius: "16px", padding: "18px", backdropFilter: "blur(10px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "11px", fontWeight: "800", color: "#94A3B8", textTransform: "uppercase" }}>Total Discovered APIs</span>
-            <Globe size={18} color="#3B82F6" />
+            <Globe size={18} color="#BC6FF1" />
           </div>
           <div style={{ fontSize: "28px", fontWeight: "900", color: "#FFF", marginTop: "8px" }}>
             {stats ? stats.totalEndpoints : "—"}
           </div>
-          <div style={{ fontSize: "11px", color: "#64748B", marginTop: "4px" }}>
+          <div style={{ fontSize: "11px", color: "#BC6FF1", marginTop: "4px", fontWeight: "600" }}>
             Auto-synced from scanner telemetry
           </div>
         </div>
 
-        <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "18px" }}>
+        <div style={{ background: "linear-gradient(145deg, rgba(239, 68, 68, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%)", border: "1px solid rgba(239, 68, 68, 0.25)", borderRadius: "16px", padding: "18px", backdropFilter: "blur(10px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "11px", fontWeight: "800", color: "#94A3B8", textTransform: "uppercase" }}>Shadow APIs Detected</span>
             <Ghost size={18} color="#EF4444" />
@@ -401,12 +406,12 @@ export default function ApiInventoryPage() {
           <div style={{ fontSize: "28px", fontWeight: "900", color: "#EF4444", marginTop: "8px" }}>
             {stats ? stats.shadowApis : "—"}
           </div>
-          <div style={{ fontSize: "11px", color: "#EF4444", marginTop: "4px", fontWeight: "600" }}>
+          <div style={{ fontSize: "11px", color: "#FCA5A5", marginTop: "4px", fontWeight: "600" }}>
             Undocumented endpoints exposed
           </div>
         </div>
 
-        <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "18px" }}>
+        <div style={{ background: "linear-gradient(145deg, rgba(234, 179, 8, 0.08) 0%, rgba(0, 0, 0, 0.65) 100%)", border: "1px solid rgba(234, 179, 8, 0.22)", borderRadius: "16px", padding: "18px", backdropFilter: "blur(10px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "11px", fontWeight: "800", color: "#94A3B8", textTransform: "uppercase" }}>Public / Unauthenticated</span>
             <Lock size={18} color="#EAB308" />
@@ -414,12 +419,12 @@ export default function ApiInventoryPage() {
           <div style={{ fontSize: "28px", fontWeight: "900", color: "#EAB308", marginTop: "8px" }}>
             {stats ? `${stats.publicPercent}%` : "—"}
           </div>
-          <div style={{ fontSize: "11px", color: "#64748B", marginTop: "4px" }}>
+          <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "4px" }}>
             {stats ? `${stats.publicUnauthenticated} public endpoints` : "—"}
           </div>
         </div>
 
-        <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "18px" }}>
+        <div style={{ background: "linear-gradient(145deg, rgba(249, 115, 22, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%)", border: "1px solid rgba(249, 115, 22, 0.25)", borderRadius: "16px", padding: "18px", backdropFilter: "blur(10px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "11px", fontWeight: "800", color: "#94A3B8", textTransform: "uppercase" }}>High / Critical Risk</span>
             <ShieldAlert size={18} color="#F97316" />
@@ -427,7 +432,7 @@ export default function ApiInventoryPage() {
           <div style={{ fontSize: "28px", fontWeight: "900", color: "#F97316", marginTop: "8px" }}>
             {stats ? stats.highRiskTotal : "—"}
           </div>
-          <div style={{ fontSize: "11px", color: "#F97316", marginTop: "4px", fontWeight: "600" }}>
+          <div style={{ fontSize: "11px", color: "#FDBA74", marginTop: "4px", fontWeight: "600" }}>
             {stats ? `${stats.piiEndpointsCount} endpoints handle PII` : "—"}
           </div>
         </div>
@@ -437,85 +442,125 @@ export default function ApiInventoryPage() {
       {/* Domain-First Hierarchy: Target Website Cards Grid */}
       {!selectedTargetHost ? (
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
-            <h3 style={{ fontSize: "15px", fontWeight: "800", color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.5px", margin: 0 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "14px" }}>
+            <h3 style={{ fontSize: "15px", fontWeight: "800", color: "#E2E8F0", textTransform: "uppercase", letterSpacing: "0.5px", margin: 0 }}>
               Scanned Target Websites ({targets.length})
             </h3>
+
+            <div style={{ position: "relative", width: "260px" }}>
+              <Search size={14} color="#BC6FF1" style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }} />
+              <input
+                type="text"
+                value={targetSearch}
+                onChange={(e) => setTargetSearch(e.target.value)}
+                placeholder="Filter target domains..."
+                style={{
+                  width: "100%",
+                  background: "rgba(0, 0, 0, 0.6)",
+                  border: "1px solid rgba(188, 111, 241, 0.24)",
+                  borderRadius: "10px",
+                  padding: "8px 12px 8px 34px",
+                  color: "#FFF",
+                  fontSize: "12px",
+                  outline: "none",
+                }}
+              />
+            </div>
           </div>
 
           {loading ? (
-            <div style={{ padding: "40px", textAlign: "center", color: "#64748B", fontSize: "13px" }}>
-              <RefreshCw size={24} style={{ animation: "spin 1.5s linear infinite", margin: "0 auto 8px auto" }} />
+            <div style={{ padding: "40px", textAlign: "center", color: "#94A3B8", fontSize: "13px" }}>
+              <RefreshCw size={24} style={{ animation: "spin 1.5s linear infinite", margin: "0 auto 8px auto", color: "#BC6FF1" }} />
               Loading target website inventory...
             </div>
           ) : targets.length === 0 ? (
-            <div style={{ background: "#090F1B", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "14px", padding: "50px 20px", textAlign: "center", color: "#64748B" }}>
-              <Globe size={36} color="#334155" style={{ margin: "0 auto 12px auto" }} />
-              <div style={{ fontSize: "15px", fontWeight: "700", color: "#94A3B8" }}>No Scanned Targets Yet</div>
+            <div style={{ background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.7) 100%)", border: "1px solid rgba(188, 111, 241, 0.22)", borderRadius: "16px", padding: "50px 20px", textAlign: "center", color: "#94A3B8" }}>
+              <Globe size={36} color="#BC6FF1" style={{ margin: "0 auto 12px auto" }} />
+              <div style={{ fontSize: "15px", fontWeight: "700", color: "#FFFFFF" }}>No Scanned Targets Yet</div>
               <div style={{ fontSize: "12px", marginTop: "4px" }}>Run a scan from the Scanner page or enter a target URL above to discover APIs.</div>
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
-              {targets.map((target) => (
+              {targets
+                .filter((t) => !targetSearch.trim() || t.host.toLowerCase().includes(targetSearch.trim().toLowerCase()))
+                .map((target) => {
+                  const shadowRatio = target.totalEndpoints > 0 ? Math.round((target.shadowApisCount / target.totalEndpoints) * 100) : 0;
+                  return (
                 <div
                   key={target.host}
                   onClick={() => {
                     setSelectedTargetHost(target.host);
                     setActiveFilter("Verified APIs Only");
+                    setMethodFilter("ALL");
                     setPagination((p) => ({ ...p, page: 1 }));
                   }}
                   style={{
-                    background: "#090F1B",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
-                    borderRadius: "14px",
+                    background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+                    border: "1px solid rgba(188, 111, 241, 0.22)",
+                    borderRadius: "16px",
                     padding: "20px",
                     cursor: "pointer",
                     transition: "all 0.2s ease",
-                    boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = "rgba(249, 115, 22, 0.4)";
+                    e.currentTarget.style.borderColor = "rgba(188, 111, 241, 0.55)";
                     e.currentTarget.style.transform = "translateY(-2px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
+                    e.currentTarget.style.borderColor = "rgba(188, 111, 241, 0.22)";
                     e.currentTarget.style.transform = "translateY(0)";
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
                       <WebsiteFavicon host={target.host} />
-                      <div>
-                        <div style={{ fontSize: "14px", fontWeight: "800", color: "#F8FAFC", fontFamily: "monospace" }}>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: "14px", fontWeight: "800", color: "#F8FAFC", fontFamily: "monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {target.host}
                         </div>
-                        <div style={{ fontSize: "11px", color: "#64748B", marginTop: "2px" }}>
+                        <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "2px" }}>
                           Scanned {new Date(target.lastScannedAt).toLocaleDateString()}
                         </div>
                       </div>
                     </div>
+                    <span
+                      style={{
+                        fontSize: "10px",
+                        fontWeight: 800,
+                        padding: "3px 8px",
+                        borderRadius: "999px",
+                        background: target.shadowApisCount > 0 ? "rgba(239, 68, 68, 0.14)" : "rgba(34, 197, 94, 0.14)",
+                        color: target.shadowApisCount > 0 ? "#FCA5A5" : "#86EFAC",
+                        border: `1px solid ${target.shadowApisCount > 0 ? "rgba(239, 68, 68, 0.3)" : "rgba(34, 197, 94, 0.3)"}`,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {target.shadowApisCount > 0 ? `${shadowRatio}% Shadow` : "Documented"}
+                    </span>
                   </div>
 
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginTop: "16px" }}>
-                    <div style={{ background: "rgba(255,255,255,0.02)", padding: "8px 10px", borderRadius: "8px" }}>
-                      <div style={{ fontSize: "10px", color: "#64748B", fontWeight: "700" }}>APIs</div>
-                      <div style={{ fontSize: "14px", fontWeight: "900", color: "#FFF" }}>{target.totalEndpoints}</div>
+                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
+                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>APIs</div>
+                      <div style={{ fontSize: "15px", fontWeight: "900", color: "#FFF" }}>{target.totalEndpoints}</div>
                     </div>
-                    <div style={{ background: "rgba(255,255,255,0.02)", padding: "8px 10px", borderRadius: "8px" }}>
-                      <div style={{ fontSize: "10px", color: "#64748B", fontWeight: "700" }}>Shadow</div>
-                      <div style={{ fontSize: "14px", fontWeight: "900", color: target.shadowApisCount > 0 ? "#EF4444" : "#10B981" }}>{target.shadowApisCount}</div>
+                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
+                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>Shadow</div>
+                      <div style={{ fontSize: "15px", fontWeight: "900", color: target.shadowApisCount > 0 ? "#EF4444" : "#22C55E" }}>{target.shadowApisCount}</div>
                     </div>
-                    <div style={{ background: "rgba(255,255,255,0.02)", padding: "8px 10px", borderRadius: "8px" }}>
-                      <div style={{ fontSize: "10px", color: "#64748B", fontWeight: "700" }}>PII Handling</div>
-                      <div style={{ fontSize: "14px", fontWeight: "900", color: "#F97316" }}>{target.piiCount}</div>
+                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
+                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>PII Handling</div>
+                      <div style={{ fontSize: "15px", fontWeight: "900", color: "#F97316" }}>{target.piiCount}</div>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: "14px", color: "#F97316", fontSize: "12px", fontWeight: "800", gap: "4px" }}>
+                  <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: "14px", color: "#BC6FF1", fontSize: "12px", fontWeight: "800", gap: "4px" }}>
                     View API Catalog <ChevronRight size={14} />
                   </div>
                 </div>
-              ))}
+                  );
+                })}
             </div>
           )}
         </div>
@@ -526,8 +571,8 @@ export default function ApiInventoryPage() {
           {/* Target Host Telemetry Bar */}
           <div
             style={{
-              background: "linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(9, 15, 27, 0.9) 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              background: "linear-gradient(145deg, rgba(82, 5, 123, 0.18) 0%, rgba(0, 0, 0, 0.72) 100%)",
+              border: "1px solid rgba(188, 111, 241, 0.25)",
               backdropFilter: "blur(12px)",
               borderRadius: "16px",
               padding: "18px 24px",
@@ -540,11 +585,11 @@ export default function ApiInventoryPage() {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(249,115,22,0.15)", border: "1px solid rgba(249,115,22,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Globe size={22} color="#F97316" />
+              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(137, 44, 220, 0.18)", border: "1px solid rgba(188, 111, 241, 0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Globe size={22} color="#BC6FF1" />
               </div>
               <div>
-                <div style={{ fontSize: "11px", fontWeight: "800", color: "#F97316", textTransform: "uppercase", letterSpacing: "1px" }}>
+                <div style={{ fontSize: "11px", fontWeight: "800", color: "#BC6FF1", textTransform: "uppercase", letterSpacing: "1px" }}>
                   Selected Target Telemetry
                 </div>
                 <div style={{ fontSize: "18px", fontWeight: "900", color: "#F8FAFC", fontFamily: "monospace" }}>
@@ -594,67 +639,96 @@ export default function ApiInventoryPage() {
           <div
             style={{
               display: "flex",
-              justify: "space-between",
+              justifyContent: "space-between",
               alignItems: "center",
               flexWrap: "wrap",
               gap: "14px",
-              background: "rgba(15, 23, 42, 0.7)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.7) 100%)",
+              border: "1px solid rgba(188, 111, 241, 0.22)",
               backdropFilter: "blur(12px)",
               padding: "14px 18px",
-              borderRadius: "14px",
+              borderRadius: "16px",
               boxShadow: "0 8px 25px rgba(0,0,0,0.3)",
             }}
           >
             {/* Filter Pills */}
-            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-              {[
-                { name: "Verified APIs Only", label: "Verified APIs Only" },
-                { name: "ALL", label: "ALL" },
-                { name: "REST API", label: "REST API" },
-                { name: "GraphQL", label: "GraphQL" },
-                { name: "WebSocket", label: "WebSocket" },
-                { name: "SSE Stream", label: "SSE Stream" },
-                { name: "gRPC-Web", label: "gRPC-Web" },
-                { name: "WebHook", label: "WebHook" },
-                { name: "SOAP API", label: "SOAP API" },
-                { name: "Web Page", label: "Web Page" },
-                { name: "Sitemap", label: "Sitemap" },
-                { name: "Shadow APIs", label: "Shadow APIs" },
-                { name: "High Risk", label: "High Risk" },
-              ].map((pill) => {
-                const active = activeFilter === pill.name;
-                return (
-                  <button
-                    key={pill.name}
-                    onClick={() => {
-                      setActiveFilter(pill.name);
-                      setPagination((p) => ({ ...p, page: 1 }));
-                    }}
-                    style={{
-                      background: active
-                        ? "rgba(249, 115, 22, 0.2)"
-                        : "rgba(255, 255, 255, 0.03)",
-                      border: `1px solid ${active ? "#F97316" : "rgba(255, 255, 255, 0.08)"}`,
-                      color: active ? "#F97316" : "#94A3B8",
-                      boxShadow: "none",
-                      padding: "6px 14px",
-                      borderRadius: "8px",
-                      fontSize: "12px",
-                      fontWeight: "700",
-                      cursor: "pointer",
-                      transition: "all 0.15s ease",
-                    }}
-                  >
-                    {pill.label}
-                  </button>
-                );
-              })}
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px", flex: 1 }}>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                {[
+                  { name: "Verified APIs Only", label: "Verified APIs" },
+                  { name: "ALL", label: "All" },
+                  { name: "Shadow APIs", label: "Shadow APIs" },
+                  { name: "High Risk", label: "High Risk" },
+                  { name: "Public", label: "Unauthenticated" },
+                  { name: "REST API", label: "REST API" },
+                  { name: "GraphQL", label: "GraphQL" },
+                  { name: "WebSocket", label: "WebSocket" },
+                  { name: "WebHook", label: "WebHook" },
+                  { name: "gRPC-Web", label: "gRPC-Web" },
+                  { name: "SOAP API", label: "SOAP API" },
+                ].map((pill) => {
+                  const active = activeFilter === pill.name;
+                  return (
+                    <button
+                      key={pill.name}
+                      onClick={() => {
+                        setActiveFilter(pill.name);
+                        setPagination((p) => ({ ...p, page: 1 }));
+                      }}
+                      style={{
+                        background: active
+                          ? "linear-gradient(135deg, #52057B, #892CDC)"
+                          : "rgba(255, 255, 255, 0.03)",
+                        border: `1px solid ${active ? "#BC6FF1" : "rgba(188, 111, 241, 0.16)"}`,
+                        color: active ? "#FFFFFF" : "#94A3B8",
+                        boxShadow: active ? "0 0 12px rgba(137, 44, 220, 0.35)" : "none",
+                        padding: "6px 13px",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        fontWeight: "700",
+                        cursor: "pointer",
+                        transition: "all 0.15s ease",
+                      }}
+                    >
+                      {pill.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* HTTP Method Filter Strip */}
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                <span style={{ fontSize: "10.5px", fontWeight: 800, color: "#64748B", textTransform: "uppercase", marginRight: "4px" }}>
+                  Method:
+                </span>
+                {["ALL", "GET", "POST", "PUT", "PATCH", "DELETE"].map((m) => {
+                  const active = methodFilter === m;
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMethodFilter(m)}
+                      style={{
+                        background: active ? "rgba(188, 111, 241, 0.18)" : "transparent",
+                        border: `1px solid ${active ? "rgba(188, 111, 241, 0.5)" : "rgba(255, 255, 255, 0.08)"}`,
+                        color: active ? "#BC6FF1" : "#94A3B8",
+                        padding: "3px 10px",
+                        borderRadius: "6px",
+                        fontSize: "11px",
+                        fontWeight: 800,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {m}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Search Bar */}
             <div style={{ position: "relative", width: "290px" }}>
-              <Search size={14} color="#64748B" style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }} />
+              <Search size={14} color="#BC6FF1" style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }} />
               <input
                 type="text"
                 value={searchTerm}
@@ -662,14 +736,13 @@ export default function ApiInventoryPage() {
                 placeholder="Search path, params, tags..."
                 style={{
                   width: "100%",
-                  background: "#030712",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  borderRadius: "8px",
-                  padding: "8px 12px 8px 36px",
+                  background: "rgba(0, 0, 0, 0.65)",
+                  border: "1px solid rgba(188, 111, 241, 0.25)",
+                  borderRadius: "10px",
+                  padding: "9px 12px 9px 36px",
                   color: "#FFF",
                   fontSize: "12px",
                   outline: "none",
-                  boxShadow: "inset 0 2px 4px rgba(0,0,0,0.4)",
                 }}
               />
             </div>
@@ -677,7 +750,7 @@ export default function ApiInventoryPage() {
           </div>
 
           {/* Main Endpoints Data Table */}
-          <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(255, 255, 255, 0.08)", backdropFilter: "blur(12px)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 10px 35px rgba(0,0,0,0.4)" }}>
+          <div style={{ background: "linear-gradient(145deg, rgba(82, 5, 123, 0.12) 0%, rgba(0, 0, 0, 0.72) 100%)", border: "1px solid rgba(188, 111, 241, 0.22)", backdropFilter: "blur(12px)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 10px 35px rgba(0,0,0,0.4)" }}>
             
             {loading ? (
               <div style={{ padding: "50px", textAlign: "center", color: "#64748B", fontSize: "13px" }}>
@@ -706,7 +779,9 @@ export default function ApiInventoryPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {endpoints.map((ep) => {
+                    {endpoints
+                      .filter((ep) => methodFilter === "ALL" || (ep.method || "").toUpperCase() === methodFilter)
+                      .map((ep) => {
                       const mStyle = getMethodStyle(ep.method);
                       const rStyle = getRiskStyle(ep.riskScore);
                       const resBadge = getResourceTypeBadge(ep.resourceType || "REST API", ep.isVerifiedApi);
@@ -836,9 +911,9 @@ export default function ApiInventoryPage() {
                                 setSelectedEndpoint(ep);
                               }}
                               style={{
-                                background: "rgba(249, 115, 22, 0.12)",
-                                border: "1px solid rgba(249, 115, 22, 0.35)",
-                                color: "#F97316",
+                                background: "rgba(137, 44, 220, 0.16)",
+                                border: "1px solid rgba(188, 111, 241, 0.35)",
+                                color: "#BC6FF1",
                                 padding: "7px 14px",
                                 borderRadius: "8px",
                                 fontSize: "11.5px",
