@@ -150,7 +150,7 @@ function CriticalFindingsCard({
         WebkitBackdropFilter: "blur(12px)",
         border: "1px solid rgba(188, 111, 241, 0.2)",
         borderRadius: "20px",
-        height: "280px",
+        height: "320px",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -218,11 +218,11 @@ function CriticalFindingsCard({
       <div
         style={{
           display: "flex",
-          gap: 8,
+          gap: 6,
           flexWrap: "wrap",
-          marginBottom: 16,
-          paddingLeft: 20, 
-          paddingRight: 20,
+          marginBottom: 10,
+          paddingLeft: 16,
+          paddingRight: 16,
         }}
       >
         {severityLevels.map((level) => {
@@ -234,14 +234,15 @@ function CriticalFindingsCard({
               key={level}
               onClick={() => setSelectedSeverity(level)}
               style={{
-                padding: "6px 12px",
+                padding: "4px 9px",
                 borderRadius: 20,
                 border: "none",
                 cursor: "pointer",
+                fontSize: "11px",
                 background: isActive ? chipColor : "rgba(255,255,255,.06)",
                 color: "white",
                 fontWeight: isActive ? "600" : "400",
-                boxShadow: isActive ? `0 0 12px ${chipColor}60` : "none",
+                boxShadow: isActive ? `0 0 10px ${chipColor}60` : "none",
                 transition: "all 0.2s ease",
               }}
             >
@@ -251,10 +252,9 @@ function CriticalFindingsCard({
         })}
       </div>
 
-      <div style={{ ...styles.tableGrid, paddingLeft: "20px", paddingRight: "20px" }}>
+      <div style={{ ...styles.tableGrid, paddingLeft: "16px", paddingRight: "16px" }}>
         <div>SEVERITY</div>
         <div>FINDING</div>
-        <div>TARGET</div>
         <div>STATUS</div>
         <div>TIME</div>
       </div>
@@ -297,7 +297,7 @@ function CriticalFindingsCard({
                 <div
                   style={{
                     ...styles.textWhite,
-                    maxWidth: 180,
+                    fontSize: "12.5px",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
@@ -305,20 +305,6 @@ function CriticalFindingsCard({
                   title={item.title}
                 >
                   {item.title}
-                </div>
-
-                <div
-                  style={{
-                    ...styles.textMuted,
-                    fontSize: "12px",
-                    maxWidth: 120,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                  title={selectedScan?.targetUrl}
-                >
-                  {truncateUrl(selectedScan?.targetUrl, 15)}
                 </div>
 
                 <div>

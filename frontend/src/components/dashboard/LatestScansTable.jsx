@@ -25,7 +25,7 @@ export default function LatestScansTable({
           borderRadius: "20px",
           padding: "16px",
           color: "white",
-          height: "280px",
+          height: "320px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -93,9 +93,9 @@ export default function LatestScansTable({
         WebkitBackdropFilter: "blur(12px)",
         border: "1px solid rgba(188, 111, 241, 0.2)",
         borderRadius: "20px",
-        padding: "14px 16px",
+        padding: "16px",
         color: "white",
-        height: "280px",
+        height: "320px",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -225,27 +225,27 @@ export default function LatestScansTable({
                 >
                   <div
                     style={{
-                      fontSize: "15px",
+                      fontSize: "13px",
                       fontWeight: "600",
                       color: "#FFFFFF",
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
-                      maxWidth: "320px",
                     }}
                     title={scan.targetUrl}
                   >
-                    {scan.targetUrl}
+                    {String(scan.targetUrl || "").replace(/^https?:\/\//i, "")}
                   </div>
 
                   <div
                     style={{
                       color: "#94A3B8",
-                      fontSize: "13px",
-                      marginTop: "4px",
+                      fontSize: "11px",
+                      marginTop: "3px",
                       display: "flex",
                       alignItems: "center",
-                      gap: "8px",
+                      gap: "6px",
+                      whiteSpace: "nowrap",
                     }}
                   >
                     <span>

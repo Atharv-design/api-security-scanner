@@ -173,7 +173,7 @@ export const styles = {
   },
   gridTables: {
     display: "grid",
-    gridTemplateColumns: "1.1fr 1.3fr 1fr",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
     gap: SPACING.xl,
     alignItems: "stretch",
   },
@@ -230,7 +230,8 @@ export const styles = {
   // Table grid
   tableGrid: {
     display: "grid",
-    gridTemplateColumns: "0.8fr 2fr 1.5fr 1fr 1fr",
+    gridTemplateColumns: "68px minmax(0, 1fr) 76px 68px",
+    gap: "10px",
     fontSize: FONT_SIZE.xs,
     color: COLORS.textSecondary,
     paddingBottom: SPACING.sm,
@@ -239,7 +240,8 @@ export const styles = {
   tableRow: {
     cursor: "pointer",
     display: "grid",
-    gridTemplateColumns: "0.8fr 2fr 1.5fr 1fr 1fr",
+    gridTemplateColumns: "68px minmax(0, 1fr) 76px 68px",
+    gap: "10px",
     padding: `${SPACING.sm} 0`,
     borderBottom: BORDER.lighter,
     alignItems: "center",
