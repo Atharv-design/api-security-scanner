@@ -167,7 +167,7 @@ export const styles = {
   },
   gridCharts: {
     display: "grid",
-    gridTemplateColumns: "2fr 1.15fr 1.15fr",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
     gap: SPACING.xl,
     alignItems: "stretch",
   },

@@ -43,27 +43,32 @@ export default function SeverityChart({ data = {} }) {
     <div
       style={{
         background:
-          "radial-gradient(140px circle at top left, rgba(249,115,22,0.12), transparent 90%), linear-gradient(180deg,#090d16 0%,#030712 100%)",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
-        padding: "22px",
+          "linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.65) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
+        padding: "20px",
         height: "360px",
         position: "relative",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
+        boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        overflow: "hidden",
       }}
     >
       <style>{`
         .legend-row-item {
           display: flex;
           justify-content: space-between;
+          align-items: center;
           color: #E2E8F0;
-          fontSize: 13px;
+          font-size: 12px;
           font-weight: 600;
-          padding: 7px 11px;
+          padding: 6px 10px;
           border-radius: 8px;
+          white-space: nowrap;
           transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
           cursor: pointer;
         }
@@ -99,15 +104,18 @@ export default function SeverityChart({ data = {} }) {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "16px",
-          marginTop: "10px"
+          gap: "12px",
+          marginTop: "6px",
+          flex: 1,
+          minHeight: 0,
         }}
       >
         {/* Pie chart container */}
         <div
           style={{
-            flex: 1.2,
-            height: "200px",
+            width: "145px",
+            height: "160px",
+            flexShrink: 0,
             position: "relative",
           }}
         >
@@ -115,8 +123,8 @@ export default function SeverityChart({ data = {} }) {
             <PieChart>
               <Pie
                 data={chartData}
-                innerRadius={55}
-                outerRadius={78}
+                innerRadius={44}
+                outerRadius={64}
                 paddingAngle={3}
                 dataKey="value"
                 stroke="rgba(3,7,18,0.8)"
@@ -138,8 +146,8 @@ export default function SeverityChart({ data = {} }) {
               position: "absolute",
               top: "50%",
               left: "50%",
-              width: "90px",
-              height: "90px",
+              width: "74px",
+              height: "74px",
               border: `2px dashed ${threatScore > 20 ? "#EF4444" : "#22C55E"}`,
               borderRadius: "50%",
               animation: "donut-pulse 3s infinite linear",
@@ -161,8 +169,8 @@ export default function SeverityChart({ data = {} }) {
               pointerEvents: "none"
             }}
           >
-            <span style={{ fontSize: "9px", fontWeight: "800", color: "#64748B", letterSpacing: "0.8px" }}>TOTAL</span>
-            <span style={{ fontSize: "26px", fontWeight: "900", color: "#FFFFFF", marginTop: "1px", textShadow: "0 0 10px rgba(255,255,255,0.2)" }}>{total}</span>
+            <span style={{ fontSize: "8.5px", fontWeight: "800", color: "#94A3B8", letterSpacing: "0.8px" }}>TOTAL</span>
+            <span style={{ fontSize: "20px", fontWeight: "900", color: "#FFFFFF", marginTop: "1px" }}>{total}</span>
           </div>
         </div>
 
@@ -170,9 +178,10 @@ export default function SeverityChart({ data = {} }) {
         <div
           style={{
             flex: 1,
+            minWidth: 0,
             display: "flex",
             flexDirection: "column",
-            gap: "8px",
+            gap: "6px",
           }}
         >
           {chartData.map((item) => {
@@ -229,9 +238,9 @@ export default function SeverityChart({ data = {} }) {
       {/* Dynamic bottom status bar to fill the space */}
       <div
         style={{
-          background: "rgba(255,255,255,0.02)",
-          border: "1px solid rgba(255,255,255,0.04)",
-          padding: "10px 14px",
+          background: "rgba(0, 0, 0, 0.35)",
+          border: "1px solid rgba(188, 111, 241, 0.14)",
+          padding: "8px 12px",
           borderRadius: "12px",
           fontSize: "11px",
           fontWeight: "700",
@@ -239,22 +248,23 @@ export default function SeverityChart({ data = {} }) {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginTop: "12px"
+          gap: "8px",
+          whiteSpace: "nowrap",
+          marginTop: "10px"
         }}
       >
         <span style={{ color: "#94A3B8" }}>
           Crit+High: <strong style={{ color: threatScore > 20 ? "#EF4444" : "#EAB308" }}>{threatScore}%</strong>
-          <span style={{ color: "#64748B", marginLeft: "8px" }}>• Info: {data.info || 0}</span>
+          <span style={{ color: "#64748B", marginLeft: "6px" }}>• Info: {data.info || 0}</span>
         </span>
         <span
           style={{
             color: threatScore > 15 ? "#EF4444" : "#10B981",
-            textShadow: threatScore > 15 ? "0 0 8px rgba(239,68,68,0.4)" : "0 0 8px rgba(16,185,129,0.4)",
             fontWeight: "800",
             fontSize: "10px"
           }}
         >
-          {threatScore > 15 ? "🚨 ACTION REQUIRED" : "🛡️ SECURITY COMPLIANT"}
+          {threatScore > 15 ? "ACTION REQUIRED" : "COMPLIANT"}
         </span>
       </div>
     </div>

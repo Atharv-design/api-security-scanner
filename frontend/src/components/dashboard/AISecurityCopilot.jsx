@@ -14,17 +14,18 @@ const COLORS = {
 
 const styles = {
   card: {
-    background: "linear-gradient(180deg, #090d16 0%, #030712 100%)",
-    border: "1px solid rgba(139,92,246,0.18)",
-    borderRadius: "24px",
+    background: "linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.65) 100%)",
+    backdropFilter: "blur(12px)",
+    WebkitBackdropFilter: "blur(12px)",
+    border: "1px solid rgba(188, 111, 241, 0.22)",
+    borderRadius: "20px",
     padding: "20px",
     height: "360px",
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
     position: "relative",
-    animation: "copilotPulse 4s infinite ease-in-out",
-    boxShadow: "0 8px 30px rgba(0,0,0,0.5)"
+    boxShadow: "0 8px 24px rgba(0,0,0,0.4)"
   },
   headerRow: {
     display: "flex",
@@ -119,17 +120,16 @@ const styles = {
   },
   btn: {
     width: "100%",
-    padding: "12px",
+    padding: "11px",
     borderRadius: "12px",
     fontSize: "13px",
     fontWeight: "750",
-    border: "none",
+    border: "1px solid rgba(188, 111, 241, 0.35)",
     color: COLORS.white,
     cursor: "pointer",
-    background: "linear-gradient(90deg, #7C3AED, #EC4899, #7C3AED)",
-    backgroundSize: "200% auto",
-    animation: "shimmerGrad 3s infinite linear",
-    marginTop: "12px"
+    background: "linear-gradient(135deg, #52057B, #892CDC, #BC6FF1)",
+    boxShadow: "0 6px 18px rgba(137, 44, 220, 0.35)",
+    marginTop: "10px"
   },
   link: {
     textAlign: "center",

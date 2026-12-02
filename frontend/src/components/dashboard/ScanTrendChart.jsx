@@ -31,45 +31,49 @@ export default function ScanTrendChart({
     };
   });
 
-  const activeColor = "#8B5CF6";
-  const activeColorSecondary = "#EC4899";
+  const activeColor = "#BC6FF1";
+  const activeColorSecondary = "#892CDC";
 
   return (
     <div
       style={{
         background:
-          "radial-gradient(140px circle at top left, rgba(139,92,246,0.12), transparent 90%), linear-gradient(180deg,#090d16 0%,#030712 100%)",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
-        padding: "24px",
+          "linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.65) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
+        padding: "20px",
         height: "360px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
         position: "relative",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.3)"
+        boxShadow: "0 8px 24px rgba(0,0,0,0.4)"
       }}
     >
       <style>{`
         .range-btn {
-          background: rgba(255,255,255,0.02);
-          color: #64748B;
-          border: 1px solid rgba(255,255,255,.08);
+          background: rgba(255,255,255,0.03);
+          color: #94A3B8;
+          border: 1px solid rgba(188, 111, 241, 0.18);
           border-radius: 8px;
-          padding: 6px 14px;
+          padding: 4px 10px;
           font-size: 11px;
           font-weight: 700;
           cursor: pointer;
-          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.2s ease;
         }
         .range-btn:hover {
           color: #FFF;
-          border-color: rgba(255,255,255,.2);
-          background: rgba(255,255,255,.05);
+          border-color: rgba(188, 111, 241, 0.45);
+          background: rgba(82, 5, 123, 0.25);
         }
         .range-btn-active {
-          background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(236,72,153,0.25)) !important;
+          background: linear-gradient(135deg, #52057B, #892CDC) !important;
           color: #FFFFFF !important;
-          border: 1px solid #8B5CF6 !important;
-          box-shadow: 0 0 16px rgba(139,92,246,0.45);
-          text-shadow: 0 0 4px rgba(255,255,255,0.4);
+          border: 1px solid #BC6FF1 !important;
+          box-shadow: 0 0 14px rgba(137, 44, 220, 0.45);
         }
       `}</style>
 
