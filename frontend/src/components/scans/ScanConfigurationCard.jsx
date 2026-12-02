@@ -251,19 +251,21 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
       {/* Inject custom styling */}
       <style>{`
         .sci-fi-config-card {
-          background: linear-gradient(180deg, #050B16 0%, #02050A 100%);
-          border: 1px solid rgba(249, 115, 22, 0.15);
-          border-radius: 20px;
+          background: linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%);
+          backdrop-filter: blur(12px);
+          WebkitBackdropFilter: blur(12px);
+          border: 1px solid rgba(188, 111, 241, 0.22);
+          border-radius: 22px;
           padding: 24px;
-          box-shadow: 0 0 35px rgba(249, 115, 22, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
           position: relative;
           overflow: hidden;
           transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .sci-fi-config-card:hover {
-          border-color: rgba(249, 115, 22, 0.28);
-          box-shadow: 0 0 45px rgba(249, 115, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+          border-color: rgba(188, 111, 241, 0.42);
+          box-shadow: 0 14px 40px rgba(82, 5, 123, 0.22);
         }
 
         .sci-fi-glow-overlay {
@@ -272,7 +274,7 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
           left: -50%;
           width: 200%;
           height: 200%;
-          background: radial-gradient(circle, rgba(249, 115, 22, 0.03) 0%, transparent 60%);
+          background: radial-gradient(circle, rgba(188, 111, 241, 0.04) 0%, transparent 60%);
           pointer-events: none;
           z-index: 1;
           animation: rotateGlow 20s linear infinite;
@@ -284,7 +286,7 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
         }
 
         .sci-fi-label {
-          color: #64748B;
+          color: #94A3B8;
           font-size: 10px;
           font-weight: 800;
           text-transform: uppercase;
@@ -300,36 +302,36 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: #F97316;
-          box-shadow: 0 0 6px #F97316;
+          background: #BC6FF1;
+          box-shadow: 0 0 6px #BC6FF1;
         }
 
         .sci-fi-input-wrapper {
           height: 46px;
-          background: rgba(1, 2, 5, 0.85);
-          border: 1px solid rgba(255, 255, 255, 0.04);
-          border-radius: 10px;
+          background: rgba(0, 0, 0, 0.65);
+          border: 1px solid rgba(188, 111, 241, 0.2);
+          border-radius: 14px;
           display: flex;
           align-items: center;
           padding: 0 14px;
           gap: 10px;
           transition: all 0.22s ease;
-          box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+          box-shadow: inset 0 0 10px rgba(0,0,0,0.45);
         }
 
         .sci-fi-input-wrapper:focus-within {
-          border-color: rgba(249, 115, 22, 0.4);
-          box-shadow: 0 0 15px rgba(249, 115, 22, 0.12), inset 0 0 10px rgba(0,0,0,0.5);
+          border-color: rgba(188, 111, 241, 0.55);
+          box-shadow: 0 0 16px rgba(137, 44, 220, 0.22), inset 0 0 10px rgba(0,0,0,0.45);
         }
 
         .sci-fi-globe-icon {
-          color: #64748B;
+          color: #94A3B8;
           transition: all 0.3s ease;
         }
 
         .sci-fi-globe-icon.pulse-globe {
-          color: #F97316;
-          filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.6));
+          color: #BC6FF1;
+          filter: drop-shadow(0 0 5px rgba(188, 111, 241, 0.6));
           animation: pulseGlobeSignal 2s infinite ease-in-out;
         }
 
@@ -341,42 +343,42 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
         .sci-fi-select {
           width: 100%;
           height: 46px;
-          background: rgba(1, 2, 5, 0.85);
-          border: 1px solid rgba(255, 255, 255, 0.04);
-          border-radius: 10px;
+          background: rgba(0, 0, 0, 0.65);
+          border: 1px solid rgba(188, 111, 241, 0.2);
+          border-radius: 14px;
           color: #E2E8F0;
-          padding: 0 12px;
+          padding: 0 14px;
           font-size: 13px;
           font-weight: 600;
           transition: all 0.22s ease;
           outline: none;
-          box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+          box-shadow: inset 0 0 10px rgba(0,0,0,0.45);
         }
 
         .sci-fi-select:focus {
-          border-color: rgba(249, 115, 22, 0.4);
-          box-shadow: 0 0 15px rgba(249, 115, 22, 0.12), inset 0 0 10px rgba(0,0,0,0.5);
+          border-color: rgba(188, 111, 241, 0.55);
+          box-shadow: 0 0 16px rgba(137, 44, 220, 0.22), inset 0 0 10px rgba(0,0,0,0.45);
         }
 
         .sci-fi-scan-btn {
           height: 46px;
           padding: 0 24px;
-          border-radius: 10px;
-          background: linear-gradient(135deg, #FF7A1A 0%, #EA580C 100%);
-          border: none;
+          border-radius: 14px;
+          background: linear-gradient(135deg, #52057B 0%, #892CDC 55%, #BC6FF1 100%);
+          border: 1px solid rgba(188, 111, 241, 0.45);
           color: #FFFFFF;
           font-weight: 800;
           font-size: 13.5px;
           cursor: pointer;
           transition: all 0.22s ease;
-          box-shadow: 0 0 20px rgba(249, 115, 22, 0.35);
+          box-shadow: 0 6px 20px rgba(137, 44, 220, 0.35);
           text-transform: uppercase;
           letter-spacing: 0.5px;
           white-space: nowrap;
         }
 
         .sci-fi-scan-btn:hover:not(.disabled) {
-          box-shadow: 0 0 30px rgba(249, 115, 22, 0.6);
+          box-shadow: 0 8px 28px rgba(188, 111, 241, 0.45);
           transform: translateY(-1.5px);
         }
 
@@ -385,14 +387,15 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
           color: #64748B;
           cursor: not-allowed;
           box-shadow: none;
+          border-color: rgba(188, 111, 241, 0.15);
         }
 
         .sci-fi-import-btn {
           height: 36px;
           padding: 0 14px;
-          border-radius: 8px;
-          background: rgba(1, 2, 5, 0.6);
-          border: 1px solid rgba(255, 255, 255, 0.03);
+          border-radius: 12px;
+          background: rgba(0, 0, 0, 0.55);
+          border: 1px solid rgba(188, 111, 241, 0.18);
           color: #94A3B8;
           display: flex;
           align-items: center;

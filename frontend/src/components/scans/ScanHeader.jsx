@@ -184,9 +184,9 @@ export default function ScanHeader({ scan, onStartScan, onTemplate }) {
         .search-glow-container {
           width: 250px;
           height: 44px;
-          background: rgba(3, 6, 14, 0.6);
-          border: 1px solid rgba(255, 255, 255, 0.04);
-          border-radius: 12px;
+          background: rgba(0, 0, 0, 0.65);
+          border: 1px solid rgba(188, 111, 241, 0.2);
+          border-radius: 14px;
           display: flex;
           align-items: center;
           padding: 0 12px;
@@ -194,17 +194,17 @@ export default function ScanHeader({ scan, onStartScan, onTemplate }) {
         }
 
         .search-glow-container:focus-within {
-          border-color: rgba(249, 115, 22, 0.35);
-          box-shadow: 0 0 15px rgba(249, 115, 22, 0.1);
-          background: rgba(3, 6, 14, 0.85);
+          border-color: rgba(188, 111, 241, 0.5);
+          box-shadow: 0 0 16px rgba(137, 44, 220, 0.2);
+          background: rgba(0, 0, 0, 0.85);
         }
 
         .action-btn-custom {
           height: 44px;
           padding: 0 14px;
-          border-radius: 12px;
-          border: 1px solid rgba(255, 255, 255, 0.04);
-          background: rgba(3, 6, 14, 0.6);
+          border-radius: 14px;
+          border: 1px solid rgba(188, 111, 241, 0.2);
+          background: rgba(0, 0, 0, 0.65);
           color: #94A3B8;
           display: flex;
           align-items: center;
