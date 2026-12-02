@@ -119,14 +119,14 @@ export default function MainLayout() {
           style={{
             flex: 1,
             boxSizing: "border-box",
-            overflowY: location.pathname === "/copilot" ? "hidden" : "auto",
+            overflowY: "auto",
             overflowX: "hidden",
-            padding: location.pathname === "/copilot" ? "76px 0 0" : "80px 20px 24px",
+            padding: "80px 20px 24px",
             minWidth: 0,
             position: "relative",
             background: "transparent",
-            height: location.pathname === "/copilot" ? "100vh" : "auto",
-            display: location.pathname === "/copilot" ? "flex" : "block",
+            height: "auto",
+            display: "block",
             flexDirection: "column",
           }}
         >

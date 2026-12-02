@@ -89,29 +89,41 @@ export default function AskAIMiniChat({ open, onClose }) {
 
   return createPortal(
     <div
+      onClick={onClose}
       style={{
         position: "fixed",
-        top: "76px",
-        right: "20px",
-        width: "400px",
-        maxWidth: "calc(100vw - 24px)",
-        height: "520px",
-        maxHeight: "calc(100vh - 96px)",
+        inset: 0,
         zIndex: 99990,
+        backgroundColor: "rgba(0, 0, 0, 0.55)",
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)",
         display: "flex",
-        flexDirection: "column",
-        background:
-          "linear-gradient(165deg, rgba(22, 3, 36, 0.96) 0%, rgba(0, 0, 0, 0.96) 100%)",
-        backdropFilter: "blur(18px)",
-        WebkitBackdropFilter: "blur(18px)",
-        border: "1px solid rgba(188, 111, 241, 0.35)",
-        borderRadius: "20px",
-        boxShadow:
-          "0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(137, 44, 220, 0.25)",
-        overflow: "hidden",
-        fontFamily: "var(--font-ui, 'Inter', sans-serif)",
+        alignItems: "flex-start",
+        justifyContent: "flex-end",
+        padding: "76px 20px 20px",
       }}
     >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: "400px",
+          maxWidth: "calc(100vw - 24px)",
+          height: "520px",
+          maxHeight: "calc(100vh - 96px)",
+          display: "flex",
+          flexDirection: "column",
+          background:
+            "linear-gradient(165deg, rgba(22, 3, 36, 0.96) 0%, rgba(0, 0, 0, 0.96) 100%)",
+          backdropFilter: "blur(18px)",
+          WebkitBackdropFilter: "blur(18px)",
+          border: "1px solid rgba(188, 111, 241, 0.35)",
+          borderRadius: "20px",
+          boxShadow:
+            "0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(137, 44, 220, 0.25)",
+          overflow: "hidden",
+          fontFamily: "var(--font-ui, 'Inter', sans-serif)",
+        }}
+      >
       {/* Header */}
       <div
         style={{
@@ -375,6 +387,7 @@ export default function AskAIMiniChat({ open, onClose }) {
         >
           <Send size={15} />
         </button>
+      </div>
       </div>
     </div>,
     document.body,

@@ -11,7 +11,6 @@ import ScanExecutionPage from "./pages/ScanExecutionPage";
 import ScanHistoryPage from "./pages/ScanHistoryPage";
 import VulnerabilitiesPage from "./pages/VulnerabilitiesPage";
 import ReportsPage from "./pages/ReportsPage";
-import CopilotPage from "./pages/CopilotPage";
 import WorkspacePage from "./pages/WorkspacePage";
 import DownloadsPage from "./pages/DownloadsPage";
 import ApiInventoryPage from "./pages/ApiInventoryPage";
@@ -62,7 +61,6 @@ function App() {
           <Route path="/inventory" element={<ApiInventoryPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/copilot" element={<CopilotPage />} />
           <Route path="/workspace" element={<WorkspacePage />} />
           <Route path="/downloads" element={<DownloadsPage />} />
         </Route>

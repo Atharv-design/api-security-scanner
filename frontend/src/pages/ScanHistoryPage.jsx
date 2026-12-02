@@ -654,7 +654,7 @@ export default function ScanHistoryPage() {
           )}
 
           <div style={{ display:"flex", gap:"12px", marginTop:"20px" }}>
-            <button onClick={() => navigate("/copilot")} className="sh-btn queue-card-hover" style={{
+            <button onClick={() => navigate("/scans")} className="sh-btn queue-card-hover" style={{
               background: T.purple,
               border:"none", borderRadius:"10px", padding:"10px 18px",
               color:T.white, fontWeight:"800", fontSize:"12.5px", cursor:"pointer",

@@ -20,7 +20,6 @@ function MapFlyController({ selected }) {
     if (typeof selected.lon === "number" && typeof selected.lat === "number") {
       map.easeTo({
         center: [selected.lon, selected.lat],
-        zoom: WORLD_ZOOM,
         duration: 600,
         essential: true,
       });
@@ -161,10 +160,9 @@ function TargetGeoMapPanel({ targetLocations = [], activeHost = null }) {
             center={initialCenter}
             zoom={WORLD_ZOOM}
             minZoom={1}
-            maxZoom={1.7}
-            scrollZoom={false}
+            maxZoom={12}
           >
-            <MapControls showZoom={false} showLocate={false} position="bottom-right" />
+            <MapControls showZoom showLocate={false} position="bottom-right" />
             <MapFlyController selected={selectedTarget} />
 
             {mappableTargets.map((target) => {

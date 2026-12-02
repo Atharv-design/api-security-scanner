@@ -1,7 +1,6 @@
 import { memo } from "react";
 import ScanTrendChart from "./ScanTrendChart";
 import SeverityChart from "./SeverityChart";
-import AISecurityCopilot from "./AISecurityCopilot";
 import { styles } from "../../styles/dashboardStyles";
 
 function DashboardCharts({
@@ -9,8 +8,6 @@ function DashboardCharts({
   severityDistribution,
   trendRange,
   setTrendRange,
-  criticalCount,
-  criticalFindings,
 }) {
   return (
     <div className="dashboard-charts-grid" style={styles.gridCharts}>
@@ -21,11 +18,6 @@ function DashboardCharts({
       />
 
       <SeverityChart data={severityDistribution} />
-
-      <AISecurityCopilot
-        criticalCount={criticalCount}
-        criticalFindings={criticalFindings}
-      />
     </div>
   );
 }
