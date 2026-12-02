@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import ReactFlow, {
   Background,
   Controls,
@@ -87,29 +87,32 @@ const CustomCyberNode = ({ data }) => {
       ? "#F59E0B"
       : isProtected
         ? "#10B981"
-        : "#38BDF8";
+        : "#BC6FF1";
 
   const bgStyle = isGateway
-    ? "linear-gradient(135deg, rgba(37, 99, 235, 0.3) 0%, rgba(15, 23, 42, 0.95) 100%)"
+    ? "linear-gradient(135deg, rgba(82, 5, 123, 0.45) 0%, rgba(0, 0, 0, 0.92) 100%)"
     : isVulnerable
-      ? "linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(15, 23, 42, 0.95) 100%)"
+      ? "linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(0, 0, 0, 0.92) 100%)"
       : isWarning
-        ? "linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(15, 23, 42, 0.95) 100%)"
-        : "linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(15, 23, 42, 0.95) 100%)";
+        ? "linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(0, 0, 0, 0.92) 100%)"
+        : "linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(0, 0, 0, 0.92) 100%)";
+
+  const epCount = data.endpointsCount || 1;
 
   return (
     <motion.div
-      whileHover={{ scale: 1.06, y: -3 }}
+      whileHover={{ scale: 1.04, y: -2 }}
       onClick={() => data.onSelectNode && data.onSelectNode(data)}
       style={{
-        padding: isGateway ? "14px 22px" : "11px 18px",
-        borderRadius: "16px",
+        padding: isGateway ? "12px 18px" : "10px 14px",
+        borderRadius: "14px",
         background: bgStyle,
         border: `1.5px solid ${glowColor}`,
-        boxShadow: `0 12px 30px ${glowColor}30, inset 0 1px 0 rgba(255, 255, 255, 0.15)`,
+        boxShadow: `0 10px 26px ${glowColor}28, inset 0 1px 0 rgba(255, 255, 255, 0.12)`,
         color: "#FFFFFF",
         fontFamily: "'Inter', sans-serif",
-        minWidth: isGateway ? "180px" : "155px",
+        minWidth: isGateway ? "175px" : "165px",
+        maxWidth: "230px",
         textAlign: "center",
         cursor: "pointer",
         position: "relative",
@@ -122,8 +125,8 @@ const CustomCyberNode = ({ data }) => {
           style={{
             position: "absolute",
             inset: "-6px",
-            borderRadius: "22px",
-            border: "1.5px solid rgba(56, 189, 248, 0.5)",
+            borderRadius: "20px",
+            border: "1.5px solid rgba(188, 111, 241, 0.45)",
             animation: "gatewayRipple 2.4s ease-out infinite",
             pointerEvents: "none",
           }}
@@ -133,12 +136,31 @@ const CustomCyberNode = ({ data }) => {
       <Handle
         type="target"
         position={Position.Left}
-        style={{ background: glowColor, width: "9px", height: "9px", border: "2px solid #050B14" }}
+        style={{ background: glowColor, width: "9px", height: "9px", border: "2px solid #000000" }}
       />
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-        <span style={{ fontSize: isGateway ? "18px" : "15px" }}>{data.icon || "📁"}</span>
-        <span style={{ fontWeight: "900", fontSize: isGateway ? "13px" : "12px", letterSpacing: "0.5px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minWidth: 0 }}>
+        <span
+          style={{
+            width: "7px",
+            height: "7px",
+            borderRadius: "50%",
+            background: glowColor,
+            boxShadow: `0 0 8px ${glowColor}`,
+            flexShrink: 0,
+          }}
+        />
+        <span
+          title={data.label}
+          style={{
+            fontWeight: "800",
+            fontSize: isGateway ? "12.5px" : "11.5px",
+            letterSpacing: "0.4px",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
           {data.label}
         </span>
       </div>
@@ -160,21 +182,20 @@ const CustomCyberNode = ({ data }) => {
               background: `${glowColor}20`,
               color: glowColor,
               border: `1px solid ${glowColor}40`,
-              padding: "2px 8px",
+              padding: "2px 7px",
               borderRadius: "999px",
               textTransform: "uppercase",
-              letterSpacing: "0.6px",
+              letterSpacing: "0.5px",
               display: "flex",
               alignItems: "center",
               gap: "4px",
             }}
           >
-            <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: glowColor, boxShadow: `0 0 6px ${glowColor}` }} />
             {isVulnerable ? "Vulnerable" : isWarning ? "Warning" : isProtected ? "Protected" : "Active"}
           </span>
 
-          <span style={{ color: "#94A3B8", background: "rgba(255,255,255,0.06)", padding: "2px 6px", borderRadius: "4px" }}>
-            {data.endpointsCount || 1} Endpoints
+          <span style={{ color: "#94A3B8", background: "rgba(255,255,255,0.06)", padding: "2px 6px", borderRadius: "4px", whiteSpace: "nowrap" }}>
+            {epCount} {epCount === 1 ? "Endpoint" : "Endpoints"}
           </span>
         </div>
       )}
@@ -182,7 +203,7 @@ const CustomCyberNode = ({ data }) => {
       <Handle
         type="source"
         position={Position.Right}
-        style={{ background: glowColor, width: "9px", height: "9px", border: "2px solid #050B14" }}
+        style={{ background: glowColor, width: "9px", height: "9px", border: "2px solid #000000" }}
       />
     </motion.div>
   );
@@ -191,19 +212,9 @@ const CustomCyberNode = ({ data }) => {
 const NODE_TYPES = Object.freeze({ customCyber: CustomCyberNode });
 const EDGE_TYPES = Object.freeze({ cyberEdge: AnimatedCyberEdge });
 
-export default function AttackSurfaceMap({ scan, scanStatus }) {
-
+export default function AttackSurfaceMap({ scan }) {
   const [selectedNode, setSelectedNode] = useState(null);
   const [filterState, setFilterState] = useState("all");
-  const [trafficRate, setTrafficRate] = useState(1420);
-
-  // Dynamic Telemetry Simulator
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTrafficRate((prev) => prev + Math.floor(Math.random() * 23) - 11);
-    }, 1200);
-    return () => clearInterval(interval);
-  }, []);
 
   const isCompleted = scan?.status === "completed";
   const rawFindings = (isCompleted && scan?.vulnerabilities) || [];
@@ -211,20 +222,17 @@ export default function AttackSurfaceMap({ scan, scanStatus }) {
     (f) => f.category === "API Inventory" || f.title === "API Inventory Analysis"
   );
 
-  // Extracted Endpoints
+  // Extracted Real Endpoints (no fabricated fallback routes)
   const endpoints = useMemo(() => {
-    if (inventoryFinding?.inventory?.endpoints) {
-      return inventoryFinding.inventory.endpoints.map((e) => e.path);
+    if (inventoryFinding?.inventory?.endpoints?.length) {
+      return inventoryFinding.inventory.endpoints.map((e) => e.path).filter(Boolean);
     }
-    return [
-      "/api/auth/login",
-      "/api/auth/register",
-      "/api/users/profile",
-      "/api/orders/details",
-      "/api/payments/checkout",
-      "/api/feeds/stream",
-    ];
-  }, [inventoryFinding]);
+    if (Array.isArray(scan?.endpoints) && scan.endpoints.length > 0) {
+      return scan.endpoints.map((e) => (typeof e === "string" ? e : e.path)).filter(Boolean);
+    }
+    const findingPaths = rawFindings.map((f) => f.endpoint).filter(Boolean);
+    return Array.from(new Set(findingPaths));
+  }, [inventoryFinding, scan, rawFindings]);
 
   // Active Microservices
   const activeResources = useMemo(() => {
@@ -257,17 +265,9 @@ export default function AttackSurfaceMap({ scan, scanStatus }) {
           }
         }
       });
-    } else if (scanStatus) {
-      activeResources.forEach((res, idx) => {
-        states[res] = idx % 2 === 0 ? "warning" : "protected";
-      });
-    } else {
-      activeResources.forEach((res, idx) => {
-        states[res] = idx === 1 ? "warning" : idx === 4 ? "vulnerable" : "protected";
-      });
     }
     return states;
-  }, [activeResources, isCompleted, rawFindings, scanStatus]);
+  }, [activeResources, isCompleted, rawFindings]);
 
   // Filtered Services
   const filteredResources = useMemo(() => {
@@ -388,80 +388,108 @@ export default function AttackSurfaceMap({ scan, scanStatus }) {
   const vulnerableCount = Object.values(serviceStates).filter((s) => s === "vulnerable" || s === "warning").length;
   const protectedCount = Object.values(serviceStates).filter((s) => s === "protected").length;
 
+  const targetHostLabel = useMemo(() => {
+    const raw = scan?.targetUrl || scan?.assetName || "";
+    if (!raw) return "No target selected";
+    return String(raw).replace(/^https?:\/\//i, "").split("/")[0];
+  }, [scan]);
+
   return (
     <div
+      className="attack-surface-map-card"
       style={{
-        background: "linear-gradient(180deg, #050B14 0%, #03070E 100%)",
-        border: "1px solid rgba(139, 92, 246, 0.25)",
-        borderRadius: "24px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.24)",
+        borderRadius: "20px",
         overflow: "hidden",
-        height: "590px",
+        height: "520px",
         width: "100%",
-        boxShadow: "0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+        boxShadow: "0 16px 40px rgba(0, 0, 0, 0.5)",
         position: "relative",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      {/* Keyframe Animations */}
+      {/* Keyframe & Dark ReactFlow Controls Styling */}
       <style>{`
         @keyframes gatewayRipple {
-          0% { transform: scale(1); opacity: 0.8; }
-          100% { transform: scale(1.3); opacity: 0; }
+          0% { transform: scale(1); opacity: 0.75; }
+          100% { transform: scale(1.25); opacity: 0; }
+        }
+        .attack-surface-map-card .react-flow__controls {
+          background: rgba(18, 3, 30, 0.9) !important;
+          border: 1px solid rgba(188, 111, 241, 0.3) !important;
+          border-radius: 10px !important;
+          overflow: hidden;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+        }
+        .attack-surface-map-card .react-flow__controls-button {
+          background: transparent !important;
+          border-bottom: 1px solid rgba(188, 111, 241, 0.16) !important;
+          color: #E2E8F0 !important;
+          fill: #E2E8F0 !important;
+        }
+        .attack-surface-map-card .react-flow__controls-button:hover {
+          background: rgba(137, 44, 220, 0.35) !important;
+        }
+        .attack-surface-map-card .react-flow__controls-button svg {
+          fill: #E2E8F0 !important;
         }
       `}</style>
 
       {/* Header Bar */}
       <div
         style={{
-          padding: "18px 24px",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+          padding: "16px 22px",
+          borderBottom: "1px solid rgba(188, 111, 241, 0.16)",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          background: "rgba(10, 17, 34, 0.75)",
-          backdropFilter: "blur(16px)",
+          flexWrap: "wrap",
+          gap: "12px",
+          background: "rgba(82, 5, 123, 0.16)",
         }}
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <h3 style={{ margin: 0, color: "#FFFFFF", fontSize: "18px", fontWeight: "900", letterSpacing: "0.5px" }}>
+            <h3 style={{ margin: 0, color: "#FFFFFF", fontSize: "16px", fontWeight: "800", letterSpacing: "0.3px" }}>
               Attack Surface Map
             </h3>
             <span
               style={{
-                background: "rgba(16, 185, 129, 0.15)",
-                border: "1px solid rgba(16, 185, 129, 0.3)",
-                color: "#10B981",
-                fontSize: "9.5px",
+                background: "rgba(137, 44, 220, 0.18)",
+                border: "1px solid rgba(188, 111, 241, 0.35)",
+                color: "#BC6FF1",
+                fontSize: "10px",
                 fontWeight: "800",
                 padding: "3px 10px",
                 borderRadius: "999px",
-                display: "flex",
-                alignItems: "center",
-                gap: "5px",
+                whiteSpace: "nowrap",
               }}
             >
-              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10B981", boxShadow: "0 0 8px #10B981" }} />
-              LIVE TELEMETRY
+              {targetHostLabel}
             </span>
           </div>
 
-          <div style={{ color: "#64748B", fontSize: "12px", marginTop: "3px", fontWeight: "500" }}>
-            Real-time visual topology of API routing gateways and endpoint threat boundaries
+          <div style={{ color: "#94A3B8", fontSize: "12px", marginTop: "3px", fontWeight: "500" }}>
+            Visual topology of API routing gateways and discovered endpoint boundaries
           </div>
         </div>
 
         {/* Filter Pills */}
-        <div style={{ display: "flex", gap: "6px", background: "rgba(15, 23, 42, 0.8)", padding: "4px", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.08)" }}>
+        <div style={{ display: "flex", gap: "4px", background: "rgba(0, 0, 0, 0.5)", padding: "4px", borderRadius: "10px", border: "1px solid rgba(188, 111, 241, 0.2)" }}>
           {["all", "vulnerable", "protected"].map((f) => (
             <button
               key={f}
               onClick={() => setFilterState(f)}
               style={{
-                background: filterState === f ? "#8B5CF6" : "transparent",
+                background: filterState === f ? "linear-gradient(135deg, #52057B, #892CDC)" : "transparent",
                 color: filterState === f ? "#FFFFFF" : "#94A3B8",
                 border: "none",
-                borderRadius: "8px",
-                padding: "6px 14px",
+                borderRadius: "7px",
+                padding: "5px 12px",
                 fontSize: "11px",
                 fontWeight: "700",
                 cursor: "pointer",
@@ -475,93 +503,59 @@ export default function AttackSurfaceMap({ scan, scanStatus }) {
         </div>
       </div>
 
+      {/* Compact Surface Overview Strip (No canvas overlap) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+          borderBottom: "1px solid rgba(188, 111, 241, 0.14)",
+          background: "rgba(0, 0, 0, 0.4)",
+          padding: "10px 22px",
+          gap: "12px",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: 700, textTransform: "uppercase" }}>Gateway Endpoints</div>
+          <div style={{ fontSize: "15px", fontWeight: 800, color: "#FFFFFF" }}>{gatewayCount}</div>
+        </div>
+        <div style={{ borderLeft: "1px solid rgba(188, 111, 241, 0.12)", paddingLeft: "12px" }}>
+          <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: 700, textTransform: "uppercase" }}>Microservices</div>
+          <div style={{ fontSize: "15px", fontWeight: 800, color: "#FFFFFF" }}>{externalApiCount}</div>
+        </div>
+        <div style={{ borderLeft: "1px solid rgba(188, 111, 241, 0.12)", paddingLeft: "12px" }}>
+          <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: 700, textTransform: "uppercase" }}>Protected APIs</div>
+          <div style={{ fontSize: "15px", fontWeight: 800, color: "#22C55E" }}>{protectedCount}</div>
+        </div>
+        <div style={{ borderLeft: "1px solid rgba(188, 111, 241, 0.12)", paddingLeft: "12px" }}>
+          <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: 700, textTransform: "uppercase" }}>Vulnerable Exposure</div>
+          <div style={{ fontSize: "15px", fontWeight: 800, color: vulnerableCount > 0 ? "#EF4444" : "#22C55E" }}>{vulnerableCount}</div>
+        </div>
+      </div>
+
       {/* ReactFlow Canvas */}
-      <div style={{ height: "518px", width: "100%", position: "relative" }}>
-        <ReactFlow
-          nodes={nodes}
-          edges={edges}
-          nodeTypes={NODE_TYPES}
-          edgeTypes={EDGE_TYPES}
-          fitView
-          style={{ width: "100%", height: "100%", minHeight: "500px" }}
-          nodesDraggable={false}
-          nodesConnectable={false}
-          elementsSelectable={true}
-        >
-          <Background gap={28} size={1.2} color="rgba(255,255,255,0.025)" />
-          <Controls showInteractive={false} style={{ background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(255, 255, 255, 0.1)", borderRadius: "8px" }} />
-        </ReactFlow>
-
-        {/* Surface Overview Panel Overlay */}
-        <div
-          style={{
-            position: "absolute",
-            top: "16px",
-            left: "16px",
-            width: "230px",
-            padding: "16px",
-            borderRadius: "16px",
-            background: "rgba(5, 11, 20, 0.85)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
-            backdropFilter: "blur(16px)",
-            boxShadow: "0 15px 35px rgba(0,0,0,0.4)",
-          }}
-        >
-          <div style={{ color: "#8B5CF6", fontWeight: "800", fontSize: "11px", letterSpacing: "1px", marginBottom: "10px", textTransform: "uppercase" }}>
-            SURFACE OVERVIEW
+      <div style={{ flex: 1, width: "100%", position: "relative", minHeight: 0 }}>
+        {endpoints.length === 0 ? (
+          <div style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "#94A3B8", fontSize: "13px", padding: "24px", textAlign: "center" }}>
+            <div style={{ fontWeight: 700, color: "#FFFFFF", marginBottom: "4px" }}>No Endpoints Mapped Yet</div>
+            <div>Run a security scan on a target URL to visualize its live API topology.</div>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", color: "#CBD5E1", fontSize: "12px", fontWeight: "500" }}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748B" }}>Gateway Endpoints:</span>
-              <span style={{ fontWeight: "800", color: "#FFFFFF" }}>{gatewayCount}</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748B" }}>Discovered Microservices:</span>
-              <span style={{ fontWeight: "800", color: "#FFFFFF" }}>{externalApiCount}</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748B" }}>Protected APIs:</span>
-              <span style={{ fontWeight: "800", color: "#10B981" }}>{protectedCount}</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "8px", marginTop: "2px" }}>
-              <span style={{ color: "#64748B" }}>Vulnerable Exposure:</span>
-              <span style={{ fontWeight: "900", color: "#EF4444" }}>{vulnerableCount}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Network Telemetry Strip Overlay */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "16px",
-            right: "16px",
-            background: "rgba(5, 11, 20, 0.85)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
-            padding: "8px 16px",
-            borderRadius: "12px",
-            backdropFilter: "blur(12px)",
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            fontSize: "11px",
-            color: "#94A3B8",
-            fontWeight: "600",
-          }}
-        >
-          <div>
-            Traffic: <strong style={{ color: "#38BDF8" }}>{trafficRate.toLocaleString()} req/s</strong>
-          </div>
-          <div style={{ width: "1px", height: "12px", background: "rgba(255,255,255,0.1)" }} />
-          <div>
-            Latency: <strong style={{ color: "#10B981" }}>14ms</strong>
-          </div>
-          <div style={{ width: "1px", height: "12px", background: "rgba(255,255,255,0.1)" }} />
-          <div>
-            WAF Filter: <strong style={{ color: "#C084FC" }}>Active</strong>
-          </div>
-        </div>
+        ) : (
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={NODE_TYPES}
+            edgeTypes={EDGE_TYPES}
+            fitView
+            fitViewOptions={{ padding: 0.2 }}
+            style={{ width: "100%", height: "100%" }}
+            nodesDraggable={false}
+            nodesConnectable={false}
+            elementsSelectable={true}
+          >
+            <Background gap={28} size={1.2} color="rgba(188, 111, 241, 0.06)" />
+            <Controls showInteractive={false} />
+          </ReactFlow>
+        )}
 
         {/* Node Inspection Modal Drawer */}
         <AnimatePresence>

@@ -57,7 +57,7 @@ const getFixSnippet = (vuln) => {
 
 export default function ScanExecutionPage() {
   const location = useLocation();
-  const [url, setUrl] = useState("https://api.example.com");
+  const [url, setUrl] = useState("");
   const [isScanning, setIsScanning] = useState(false);
   const [scan, setScan] = useState(null);
   const [scanStatus, setScanStatus] = useState(null);
@@ -130,7 +130,7 @@ export default function ScanExecutionPage() {
           const navScan = location.state.scan;
           if (isMounted) {
             setScan(navScan);
-            setUrl(navScan.targetUrl || navScan.assetName || "https://api.example.com");
+            setUrl(navScan.targetUrl || navScan.assetName || "");
             if (navScan.vulnerabilities?.length > 0) {
               setSelectedVuln(navScan.vulnerabilities[0]);
             }
@@ -156,7 +156,7 @@ export default function ScanExecutionPage() {
             const cachedScan = await scanService.getScanById(targetScanId);
             if (cachedScan && isMounted) {
               setScan(cachedScan);
-              setUrl(cachedScan.targetUrl || cachedScan.assetName || "https://api.example.com");
+              setUrl(cachedScan.targetUrl || cachedScan.assetName || "");
               if (cachedScan.vulnerabilities?.length > 0) {
                 setSelectedVuln(cachedScan.vulnerabilities[0]);
               }
@@ -185,7 +185,7 @@ export default function ScanExecutionPage() {
           const fullScan = await scanService.getScanById(latestSummary._id || latestSummary.scanId);
           if (fullScan && isMounted) {
             setScan(fullScan);
-            setUrl(fullScan.targetUrl || fullScan.assetName || "https://api.example.com");
+            setUrl(fullScan.targetUrl || fullScan.assetName || "");
             if (fullScan.vulnerabilities?.length > 0) {
               setSelectedVuln(fullScan.vulnerabilities[0]);
             }
@@ -194,7 +194,7 @@ export default function ScanExecutionPage() {
             if (sId) localStorage.setItem("last_scan_id", sId);
             setLiveLogs([
               { level: "INFO", time: new Date(fullScan.createdAt || Date.now()).toLocaleTimeString(), message: `Loaded recent scan audit for ${fullScan.targetUrl || fullScan.assetName}` },
-              { level: "INFO", time: new Date().toLocaleTimeString(), message: `Score: ${fullScan.score || 85}/100 | Target: ${fullScan.targetUrl || fullScan.assetName}` }
+              { level: "INFO", time: new Date().toLocaleTimeString(), message: `Score: ${fullScan.securityScore ?? fullScan.score ?? 0}/100 | Target: ${fullScan.targetUrl || fullScan.assetName}` }
             ]);
           }
         }
@@ -434,13 +434,12 @@ export default function ScanExecutionPage() {
         <ScanStatusCard scan={scan} scanStatus={scanStatus} onSelectStage={setSelectedStage} />
       )}
 
-      {/* Row 1 */}
-
+      {/* Row 1: Endpoint Discovery & Live Scanner Logs */}
       <div
-        className="responsive-grid-3"
+        className="responsive-grid-2"
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr 1.15fr",
+          gridTemplateColumns: "1fr 1fr",
           gap: "20px",
           alignItems: "stretch",
         }}
@@ -448,21 +447,21 @@ export default function ScanExecutionPage() {
         <EndpointDiscoveryTable scan={scan} scanStatus={scanStatus} />
 
         <LiveScannerLogs scan={scan} scanStatus={scanStatus} liveLogs={liveLogs} />
-
-        <AttackSurfaceMap scan={scan} scanStatus={scanStatus} />
       </div>
 
-      {/* Row 2 */}
+      {/* Row 2: Full-width Attack Surface Topology */}
+      <AttackSurfaceMap scan={scan} />
 
+      {/* Row 3: Findings, Inspector & AI Analyst */}
       <div
         className="responsive-grid-3"
         style={{
           display: "grid",
-          gridTemplateColumns: "1.15fr 1.4fr 1fr",
+          gridTemplateColumns: "1.1fr 1.4fr 1fr",
           gap: "20px",
           alignItems: "stretch",
-          height: "760px",
-          maxHeight: "760px",
+          height: "680px",
+          maxHeight: "680px",
           overflow: "hidden",
         }}
       >
@@ -534,7 +533,9 @@ export default function ScanExecutionPage() {
               <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,0.06)", padding: "12px", borderRadius: "12px" }}>
                 <span style={{ color: "#64748B", fontSize: "10px", fontWeight: "700" }}>ITEMS AUDITED</span>
                 <div style={{ color: "#10B981", fontSize: "15px", fontWeight: "800", marginTop: "4px" }}>
-                  {selectedStage.name === "Recon" ? "14 Headers / SSL" : selectedStage.name === "Discovery" ? `${scan?.endpoints?.length || 12} Endpoints` : selectedStage.name === "Authentication" ? "JWT / Session Cookies" : selectedStage.name === "Authorization" ? "CORS & BOLA Policies" : selectedStage.name === "Testing" ? "80 Fuzzing Payloads" : "CVSS 3.1 & AI Report"}
+                  {selectedStage.name === "Discovery"
+                    ? `${scan?.endpoints?.length ?? 0} Endpoints`
+                    : `${scan?.vulnerabilities?.length ?? 0} Checks Evaluated`}
                 </div>
               </div>
 
