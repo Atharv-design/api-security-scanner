@@ -19,6 +19,10 @@ const startServer = async () => {
   try {
     await connectDB();
 
+    // Start 30-day automatic data retention cleanup
+    const { startRetentionSchedule } = require("./src/jobs/retention.job");
+    startRetentionSchedule();
+
     // Seed Threat Intelligence & GitHub Advisories (Sprint 35 RAG Ingestion)
     const externalSources = require("./src/modules/llm/rag/external.sources");
     externalSources.seedThreatCatalog().catch((e) =>

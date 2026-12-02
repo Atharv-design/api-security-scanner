@@ -85,7 +85,13 @@ app.get("/health", (req, res) => {
   });
 });
 
+const { runRetentionIfDue } = require("./jobs/retention.job");
+
 app.use("/api", apiLimiter);
+app.use("/api", (req, res, next) => {
+  runRetentionIfDue();
+  next();
+});
 
 app.use("/api/auth", authLimiter);
 
