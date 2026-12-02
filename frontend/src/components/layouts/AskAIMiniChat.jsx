@@ -10,24 +10,28 @@ const STARTER_QUESTIONS = [
 ];
 
 const MODEL_OPTIONS = [
-  { value: "auto", label: "Auto (Fallback)" },
-  { value: "openrouter", label: "OpenRouter" },
-  { value: "freellmapi", label: "FreeLLMAPI" },
-  { value: "groq", label: "Groq" },
-  { value: "gemini", label: "Gemini Flash" },
-  { value: "openai", label: "OpenAI" },
-  { value: "deepseek", label: "DeepSeek" },
-  { value: "claude", label: "Claude" },
-  { value: "mistral", label: "Mistral" },
-  { value: "together", label: "Together AI" },
-  { value: "cohere", label: "Cohere" },
-  { value: "pollinations", label: "Pollinations" },
+  { value: "auto::", provider: "auto", model: "", label: "Auto (Best Available)" },
+  { value: "openrouter::openrouter/free", provider: "openrouter", model: "openrouter/free", label: "OpenRouter Auto" },
+  { value: "openrouter::nvidia/nemotron-nano-9b-v2:free", provider: "openrouter", model: "nvidia/nemotron-nano-9b-v2:free", label: "Nemotron Nano 9B v2" },
+  { value: "openrouter::poolside/laguna-xs-2.1:free", provider: "openrouter", model: "poolside/laguna-xs-2.1:free", label: "Laguna XS 2.1" },
+  { value: "freellmapi::auto", provider: "freellmapi", model: "auto", label: "FreeLLMAPI Auto" },
+  { value: "groq::llama-3.3-70b-versatile", provider: "groq", model: "llama-3.3-70b-versatile", label: "Llama 3.3 70B" },
+  { value: "groq::llama-3.1-8b-instant", provider: "groq", model: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant" },
+  { value: "gemini::gemini-2.5-flash", provider: "gemini", model: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
+  { value: "gemini::gemini-2.0-flash", provider: "gemini", model: "gemini-2.0-flash", label: "Gemini 2.0 Flash" },
+  { value: "openai::gpt-4o-mini", provider: "openai", model: "gpt-4o-mini", label: "GPT-4o Mini" },
+  { value: "claude::claude-3-5-sonnet-20241022", provider: "claude", model: "claude-3-5-sonnet-20241022", label: "Claude 3.5 Sonnet" },
+  { value: "deepseek::deepseek-chat", provider: "deepseek", model: "deepseek-chat", label: "DeepSeek Chat" },
+  { value: "mistral::open-mistral-7b", provider: "mistral", model: "open-mistral-7b", label: "Mistral 7B" },
+  { value: "together::meta-llama/Llama-3-8b-chat-hf", provider: "together", model: "meta-llama/Llama-3-8b-chat-hf", label: "Llama 3 8B" },
+  { value: "cohere::command-r", provider: "cohere", model: "command-r", label: "Command R" },
+  { value: "pollinations::qwen", provider: "pollinations", model: "qwen", label: "Qwen" },
 ];
 
 export default function AskAIMiniChat({ open, onClose }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
-  const [selectedModel, setSelectedModel] = useState("auto");
+  const [selectedModel, setSelectedModel] = useState("auto::");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -57,9 +61,11 @@ export default function AskAIMiniChat({ open, onClose }) {
     setLoading(true);
 
     try {
+      const selectedOpt = MODEL_OPTIONS.find((m) => m.value === selectedModel) || MODEL_OPTIONS[0];
       const res = await api.post("/copilot/ask", {
         message: query,
-        provider: selectedModel,
+        provider: selectedOpt.provider,
+        model: selectedOpt.model,
         history: messages.slice(-8).map((m) => ({
           role: m.role,
           content: m.content,

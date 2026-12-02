@@ -2355,7 +2355,7 @@ Respond strictly in valid JSON format:
 
 const askMiniChat = async (req, res) => {
   try {
-    const { message, history = [], provider: requestedProvider = "auto" } = req.body || {};
+    const { message, history = [], provider: requestedProvider = "auto", model: requestedModel = "" } = req.body || {};
     const query = typeof message === "string" ? message.trim() : "";
 
     if (!query) {
@@ -2419,6 +2419,10 @@ const askMiniChat = async (req, res) => {
         if (!adapter || typeof adapter.generate !== "function") continue;
 
         const result = await adapter.generate(formattedMessages, {
+          model:
+            preferred.length > 0 && providerName === preferred[0] && requestedModel
+              ? requestedModel
+              : undefined,
           timeout: 6000,
           maxTokens: 450,
           temperature: 0.4,
