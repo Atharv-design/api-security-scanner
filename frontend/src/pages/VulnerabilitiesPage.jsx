@@ -321,7 +321,8 @@ const styles = {
     minHeight: "360px",
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
+    gap: "12px",
   },
   cardTitleRow: {
     display: "flex",
@@ -342,8 +343,9 @@ const styles = {
   matrixContainer: {
     display: "flex",
     flexDirection: "column",
+    justifyContent: "center",
     flex: 1,
-    marginTop: "16px",
+    marginTop: "6px",
   },
   matrixRow: {
     display: "grid",
@@ -1006,14 +1008,6 @@ export default function VulnerabilitiesPage() {
         </div>
 
         <div style={styles.headerActions}>
-          <button 
-            onClick={triggerAiRemediation}
-            disabled={isPatching}
-            style={styles.aiButton}
-          >
-            <Brain style={{ width: "16px", height: "16px" }} />
-            AI Scan Assistant
-          </button>
           <button
             type="button"
             onClick={() => {
@@ -1248,9 +1242,9 @@ export default function VulnerabilitiesPage() {
             <p style={styles.cardSub}>Visual distribution across API threat vectors</p>
           </div>
 
-          <div style={{ width: "100%", height: "285px", marginTop: "16px" }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="82%" data={intelligence?.heatmapData || []}>
+          <div style={{ width: "100%", flex: 1, minHeight: "300px", display: "flex", alignItems: "center" }}>
+            <ResponsiveContainer width="100%" height={300}>
+              <RadarChart cx="50%" cy="50%" outerRadius="78%" data={intelligence?.heatmapData || []}>
                 <defs>
                   <linearGradient id="radarGlow" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#A78BFA" stopOpacity={0.6} />
@@ -1440,38 +1434,75 @@ export default function VulnerabilitiesPage() {
           </div>
         </div>
 
-        {/* Risk & Exposure Summary (Real computed telemetry) */}
-        <div style={styles.predictionCard}>
-          <div style={{ width: "100%" }}>
-            <div style={styles.cardTitleRow}>
-              <h3 style={styles.cardTitle}>Risk Exposure Summary</h3>
-              <Brain style={{ width: "16px", height: "16px", color: COLORS.purple }} />
-            </div>
-            <p style={styles.cardSub}>Live severity ratio across scanned assets</p>
-          </div>
+        {/* Risk & Exposure Summary (Clean, understandable telemetry) */}
+        {(() => {
+          const expScore = intelligence?.riskExposureScore ?? 0;
+          const expText = intelligence?.riskExposureText || "Low";
+          const expColor = expScore > 75 ? COLORS.critical : expScore > 40 ? COLORS.warning : COLORS.success;
+          const critHighCount = (intelligence?.counts?.critical || 0) + (intelligence?.counts?.high || 0);
+          const critHighPct = intelligence?.total > 0 ? Math.round((critHighCount / intelligence.total) * 100) : 0;
+          const unresolved = (intelligence?.remediation?.pending ?? 0) + (intelligence?.remediation?.inProgress ?? 0);
 
-          <div style={styles.predSpeedoWrapper}>
-            <div style={styles.predSpeedoArc}></div>
-            <div style={styles.predSpeedoLabel}>{intelligence?.riskExposureText || "Low"}</div>
-          </div>
+          return (
+            <div style={{ ...styles.predictionCard, alignItems: "stretch", justifyContent: "space-between" }}>
+              <div>
+                <div style={styles.cardTitleRow}>
+                  <h3 style={styles.cardTitle}>Risk Exposure Summary</h3>
+                  <span
+                    style={{
+                      fontSize: "10.5px",
+                      fontWeight: 800,
+                      padding: "3px 10px",
+                      borderRadius: "999px",
+                      color: expColor,
+                      background: "rgba(0, 0, 0, 0.45)",
+                      border: `1px solid ${expColor}55`,
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {expText} Risk
+                  </span>
+                </div>
+                <p style={styles.cardSub}>Live severity ratio across scanned assets</p>
+              </div>
 
-          <div style={styles.predStats}>
-            <div>
-              <div style={styles.predStatTitle}>CRIT + HIGH SHARE</div>
-              <div style={{ ...styles.predStatVal, color: COLORS.critical }}>
-                {intelligence?.total > 0
-                  ? `${Math.round((((intelligence?.counts?.critical || 0) + (intelligence?.counts?.high || 0)) / intelligence.total) * 100)}%`
-                  : "0%"}
+              <div style={{ margin: "12px 0" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "8px" }}>
+                  <span style={{ fontSize: "12px", color: COLORS.muted, fontWeight: 600 }}>Exposure Index</span>
+                  <span style={{ fontSize: "24px", fontWeight: 900, color: "#FFFFFF" }}>
+                    {expScore}<span style={{ fontSize: "13px", color: COLORS.muted, fontWeight: 600 }}>/100</span>
+                  </span>
+                </div>
+                <div style={{ width: "100%", height: "8px", borderRadius: "999px", background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                  <div style={{ width: `${Math.max(4, expScore)}%`, height: "100%", borderRadius: "999px", background: expColor }} />
+                </div>
+                <p style={{ fontSize: "11.5px", color: "#CBD5E1", marginTop: "10px", lineHeight: 1.45, marginBottom: 0 }}>
+                  {critHighPct}% of findings are Critical or High severity.{" "}
+                  {unresolved > 0 ? `${unresolved} findings still require remediation.` : "All tracked findings are resolved."}
+                </p>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "12px",
+                  borderTop: "1px solid rgba(188, 111, 241, 0.14)",
+                  paddingTop: "12px",
+                }}
+              >
+                <div>
+                  <div style={styles.predStatTitle}>CRIT + HIGH SHARE</div>
+                  <div style={{ ...styles.predStatVal, color: expColor }}>{critHighPct}%</div>
+                </div>
+                <div style={{ borderLeft: "1px solid rgba(188, 111, 241, 0.14)", paddingLeft: "12px" }}>
+                  <div style={styles.predStatTitle}>UNRESOLVED FINDINGS</div>
+                  <div style={{ ...styles.predStatVal, color: "#FFFFFF" }}>{unresolved}</div>
+                </div>
               </div>
             </div>
-            <div>
-              <div style={styles.predStatTitle}>UNRESOLVED FINDINGS</div>
-              <div style={{ ...styles.predStatVal, color: "#E2E8F0" }}>
-                {(intelligence?.remediation?.pending ?? 0) + (intelligence?.remediation?.inProgress ?? 0)}
-              </div>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
 
         {/* Remediation Progress indicator */}
         <div style={styles.trendCard}>
@@ -1563,10 +1594,23 @@ export default function VulnerabilitiesPage() {
             <p style={styles.tableSub}>Detailed list matching current filters</p>
           </div>
 
-          <button type="button" onClick={handleExportCsv} style={styles.exportBtn}>
-            <FileSpreadsheet style={{ width: "14px", height: "14px" }} />
-            Export CSV
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <div style={styles.searchWrapper}>
+              <Search style={styles.searchIcon} />
+              <input
+                type="text"
+                placeholder="Search findings, endpoint, CWE..."
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
+                style={{ ...styles.searchInput, width: "240px" }}
+              />
+            </div>
+
+            <button type="button" onClick={handleExportCsv} style={styles.exportBtn}>
+              <FileSpreadsheet style={{ width: "14px", height: "14px" }} />
+              Export CSV
+            </button>
+          </div>
         </div>
 
         {loadingList ? (
