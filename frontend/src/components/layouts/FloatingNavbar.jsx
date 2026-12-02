@@ -10,8 +10,6 @@ import {
   ShieldAlert,
   SquareActivity,
   History,
-  FileText,
-  Settings,
   LogOut,
 } from "lucide-react";
 
@@ -21,8 +19,6 @@ const menuItems = [
   { name: "Vulnerabilities", path: "/vulnerabilities", icon: ShieldAlert },
   { name: "Security Testing", path: "/scans", icon: SquareActivity },
   { name: "Scan History", path: "/history", icon: History },
-  { name: "Reports", path: "/reports", icon: FileText },
-  { name: "Settings", path: "/settings", icon: Settings },
 ];
 
 export default function FloatingNavbar() {

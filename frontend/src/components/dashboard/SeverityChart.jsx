@@ -64,10 +64,10 @@ export default function SeverityChart({ data = {} }) {
           justify-content: space-between;
           align-items: center;
           color: #E2E8F0;
-          font-size: 12px;
+          font-size: 12.5px;
           font-weight: 600;
-          padding: 6px 10px;
-          border-radius: 8px;
+          padding: 8px 12px;
+          border-radius: 10px;
           white-space: nowrap;
           transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
           cursor: pointer;
@@ -84,7 +84,14 @@ export default function SeverityChart({ data = {} }) {
         }
       `}</style>
 
-      <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "8px",
+        }}
+      >
         <h3
           style={{
             color: "#fff",
@@ -98,13 +105,27 @@ export default function SeverityChart({ data = {} }) {
         >
           Vulnerability Distribution
         </h3>
+        <span
+          style={{
+            fontSize: "10px",
+            fontWeight: "800",
+            color: "#BC6FF1",
+            background: "rgba(137, 44, 220, 0.16)",
+            border: "1px solid rgba(188, 111, 241, 0.28)",
+            padding: "3px 9px",
+            borderRadius: "999px",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {total} Issues
+        </span>
       </div>
 
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "12px",
+          gap: "16px",
           marginTop: "6px",
           flex: 1,
           minHeight: 0,
@@ -113,8 +134,8 @@ export default function SeverityChart({ data = {} }) {
         {/* Pie chart container */}
         <div
           style={{
-            width: "145px",
-            height: "160px",
+            width: "140px",
+            height: "155px",
             flexShrink: 0,
             position: "relative",
           }}
@@ -123,7 +144,7 @@ export default function SeverityChart({ data = {} }) {
             <PieChart>
               <Pie
                 data={chartData}
-                innerRadius={44}
+                innerRadius={45}
                 outerRadius={64}
                 paddingAngle={3}
                 dataKey="value"
@@ -146,8 +167,8 @@ export default function SeverityChart({ data = {} }) {
               position: "absolute",
               top: "50%",
               left: "50%",
-              width: "74px",
-              height: "74px",
+              width: "76px",
+              height: "76px",
               border: `2px dashed ${threatScore > 20 ? "#EF4444" : "#22C55E"}`,
               borderRadius: "50%",
               animation: "donut-pulse 3s infinite linear",
@@ -181,7 +202,7 @@ export default function SeverityChart({ data = {} }) {
             minWidth: 0,
             display: "flex",
             flexDirection: "column",
-            gap: "6px",
+            gap: "8px",
           }}
         >
           {chartData.map((item) => {
@@ -203,8 +224,8 @@ export default function SeverityChart({ data = {} }) {
                 key={item.name}
                 className="legend-row-item"
                 style={{
-                  background: `rgba(${rgb}, 0.04)`,
-                  border: `1px solid rgba(${rgb}, 0.08)`
+                  background: `rgba(${rgb}, 0.06)`,
+                  border: `1px solid rgba(${rgb}, 0.14)`
                 }}
               >
                 <div
