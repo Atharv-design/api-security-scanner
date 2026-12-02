@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanCachePoisoning = async (targetUrl) => {
+const scanCachePoisoning = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const response = await axios.get(targetUrl, {
@@ -11,7 +11,6 @@ const scanCachePoisoning = async (targetUrl) => {
         "X-Forwarded-Host": "evil-cache-poison.com",
         "X-Host": "evil-cache-poison.com",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 6000,
       validateStatus: () => true,
     });

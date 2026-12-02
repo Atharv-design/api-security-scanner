@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanClickjacking = async (targetUrl) => {
+const scanClickjacking = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const response = await axios.get(targetUrl, {
@@ -10,7 +10,6 @@ const scanClickjacking = async (targetUrl) => {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 8000,
       validateStatus: () => true,
     });

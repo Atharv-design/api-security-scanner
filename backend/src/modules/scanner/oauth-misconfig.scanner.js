@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanOAuthMisconfig = async (targetUrl) => {
+const scanOAuthMisconfig = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const probeUrl = `${targetUrl}${targetUrl.includes("?") ? "&" : "?"}redirect_uri=https://evil-attacker-site.com/callback&response_type=code`;
@@ -11,7 +11,6 @@ const scanOAuthMisconfig = async (targetUrl) => {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 7000,
       maxRedirects: 0,
       validateStatus: () => true,

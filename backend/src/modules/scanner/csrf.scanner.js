@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanCSRF = async (targetUrl) => {
+const scanCSRF = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const urlObj = new URL(targetUrl);
@@ -19,7 +19,6 @@ const scanCSRF = async (targetUrl) => {
           Origin: "https://evil-attacker-domain.com",
           Referer: "https://evil-attacker-domain.com/attack.html",
         },
-        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         timeout: 8000,
         validateStatus: () => true,
       }

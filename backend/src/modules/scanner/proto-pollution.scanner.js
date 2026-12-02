@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanProtoPollution = async (targetUrl) => {
+const scanProtoPollution = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const payload = {
@@ -21,7 +21,6 @@ const scanProtoPollution = async (targetUrl) => {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
         "Content-Type": "application/json",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 6000,
       validateStatus: () => true,
     });

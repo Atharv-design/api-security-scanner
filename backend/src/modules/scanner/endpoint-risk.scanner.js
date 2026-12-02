@@ -1,5 +1,4 @@
-const axios = require("axios");
-
+const { createScopedAxios } = require("../security/safe-http.client");
 const OPENAPI_DISCOVERY_PATHS = [
   "/openapi.json",
   "/swagger.json",
@@ -7,7 +6,8 @@ const OPENAPI_DISCOVERY_PATHS = [
   "/v3/api-docs",
 ];
 
-const scanEndpointRisk = async (targetUrl) => {
+const scanEndpointRisk = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {

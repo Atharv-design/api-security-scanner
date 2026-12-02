@@ -1,5 +1,4 @@
-const axios = require("axios");
-
+const { createScopedAxios } = require("../security/safe-http.client");
 const OPENAPI_DISCOVERY_PATHS = [
   "/openapi.json",
   "/swagger.json",
@@ -566,7 +565,8 @@ async function probeCommonApiEndpoints(targetUrl) {
 /**
  * Main Entry Point: 30-Point Deep Multi-Vector Scanner Pipeline.
  */
-const scanApiInventory = async (input) => {
+const scanApiInventory = async (input, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   let targetUrl = "";

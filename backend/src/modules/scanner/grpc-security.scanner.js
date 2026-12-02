@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanGRPCSecurity = async (targetUrl) => {
+const scanGRPCSecurity = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const response = await axios.post(
@@ -13,7 +13,6 @@ const scanGRPCSecurity = async (targetUrl) => {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
           "Content-Type": "application/grpc",
         },
-        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         timeout: 5000,
         validateStatus: () => true,
       }

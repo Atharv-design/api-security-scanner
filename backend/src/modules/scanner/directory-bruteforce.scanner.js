@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanDirectoryBruteforce = async (targetUrl) => {
+const scanDirectoryBruteforce = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const sensitivePaths = [
@@ -23,7 +23,6 @@ const scanDirectoryBruteforce = async (targetUrl) => {
         headers: {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
         },
-        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         timeout: 5000,
         validateStatus: () => true,
       });

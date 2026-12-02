@@ -1,8 +1,8 @@
-const axios = require("axios");
-
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanRateLimit = async (targetUrl) => {
+const scanRateLimit = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {

@@ -1,9 +1,8 @@
-const axios = require("axios");
-const https = require("https");
-
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanCookies = async (targetUrl) => {
+const scanCookies = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   const findingKeys = new Set();
 
@@ -14,11 +13,8 @@ const scanCookies = async (targetUrl) => {
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         "Accept": "*/*",
       },
-      httpsAgent: new https.Agent({
-        rejectUnauthorized: false,
-      }),
       timeout: 10000,
-      maxRedirects: 5,
+      followRedirects: true, maxRedirects: 3,
       validateStatus: () => true,
     });
 

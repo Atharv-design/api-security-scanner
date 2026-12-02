@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanHTTPSmuggling = async (targetUrl) => {
+const scanHTTPSmuggling = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     // Send conflicting Content-Length and Transfer-Encoding headers to detect HTTP request smuggling
@@ -15,7 +15,6 @@ const scanHTTPSmuggling = async (targetUrl) => {
           "Content-Length": "6",
           "Transfer-Encoding": "chunked",
         },
-        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         timeout: 6000,
         validateStatus: () => true,
       }

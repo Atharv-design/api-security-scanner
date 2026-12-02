@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanGraphQL = async (targetUrl) => {
+const scanGraphQL = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const urlObj = new URL(targetUrl);
@@ -19,7 +19,6 @@ const scanGraphQL = async (targetUrl) => {
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
           "Content-Type": "application/json",
         },
-        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
         timeout: 8000,
         validateStatus: () => true,
       }

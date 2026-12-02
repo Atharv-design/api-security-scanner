@@ -1,5 +1,4 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
 const SQLI_PAYLOADS = [
@@ -46,7 +45,8 @@ const SQL_ERROR_PATTERNS = [
   /You have an error in your SQL syntax/i,
 ];
 
-const scanSQLi = async (targetUrl) => {
+const scanSQLi = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {
@@ -88,7 +88,6 @@ const scanSQLi = async (targetUrl) => {
               params: { [param]: payload },
               timeout: 8000,
               validateStatus: () => true,
-              httpsAgent: new https.Agent({ rejectUnauthorized: false }),
               headers: {
                 "User-Agent":
                   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",

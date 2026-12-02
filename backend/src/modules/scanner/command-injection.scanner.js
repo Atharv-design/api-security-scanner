@@ -1,5 +1,4 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
 const CMD_INJECTION_PAYLOADS = [
@@ -28,7 +27,8 @@ const CMD_OUTPUT_PATTERNS = [
   /Directory of/i,
 ];
 
-const scanCommandInjection = async (targetUrl) => {
+const scanCommandInjection = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {
@@ -72,7 +72,6 @@ const scanCommandInjection = async (targetUrl) => {
               params: { [param]: payload },
               timeout: 10000,
               validateStatus: () => true,
-              httpsAgent: new https.Agent({ rejectUnauthorized: false }),
               headers: {
                 "User-Agent":
                   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",

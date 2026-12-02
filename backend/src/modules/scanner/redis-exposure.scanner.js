@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanRedisExposure = async (targetUrl) => {
+const scanRedisExposure = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const urlObj = new URL(targetUrl);
@@ -15,7 +15,6 @@ const scanRedisExposure = async (targetUrl) => {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 4000,
       validateStatus: () => true,
     });

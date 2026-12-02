@@ -1,4 +1,4 @@
-const axios = require("axios");
+const { createScopedAxios } = require("../security/safe-http.client");
 const yamlParser = require("js-yaml");
 
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
@@ -254,7 +254,8 @@ const auditOpenApiSchema = (doc, targetUrl) => {
   return schemaFindings;
 };
 
-const scanOpenAPI = async (targetUrl) => {
+const scanOpenAPI = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   const lowerUrl = targetUrl.toLowerCase();
@@ -297,7 +298,7 @@ const scanOpenAPI = async (targetUrl) => {
       const response = await axios.get(targetUrl, {
         timeout: 5000,
         validateStatus: () => true,
-        maxRedirects: 5,
+        followRedirects: true, maxRedirects: 3,
         headers: {
           "User-Agent": "API-Security-Scanner/1.0",
         },

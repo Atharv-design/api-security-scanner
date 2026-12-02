@@ -1,6 +1,6 @@
-const axios = require("axios");
-
-const scanAttackSurface = async (targetUrl) => {
+const { createScopedAxios } = require("../security/safe-http.client");
+const scanAttackSurface = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {

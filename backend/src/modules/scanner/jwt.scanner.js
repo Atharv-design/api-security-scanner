@@ -1,4 +1,4 @@
-const axios = require("axios");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
 const JWT_REGEX = /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g;
@@ -96,7 +96,8 @@ const analyzeJWT = (jwt, findings) => {
   }
 };
 
-const scanJWT = async (targetUrl) => {
+const scanJWT = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
 
   try {

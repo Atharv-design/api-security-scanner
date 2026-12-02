@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanWebSockets = async (targetUrl) => {
+const scanWebSockets = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const wsUrl = targetUrl.replace(/^http/, "ws");
@@ -17,7 +17,6 @@ const scanWebSockets = async (targetUrl) => {
         "Sec-WebSocket-Version": "13",
         Origin: "https://untrusted-evil-site.com",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 7000,
       validateStatus: () => true,
     });

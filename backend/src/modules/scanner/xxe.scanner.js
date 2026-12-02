@@ -1,8 +1,8 @@
-const axios = require("axios");
-const https = require("https");
+const { createScopedAxios } = require("../security/safe-http.client");
 const { createFinding } = require("../vulnerabilities/vulnerability.factory");
 
-const scanXXE = async (targetUrl) => {
+const scanXXE = async (targetUrl, scanOptions = {}) => {
+  const axios = createScopedAxios(scanOptions);
   const findings = [];
   try {
     const xxePayload = `<?xml version="1.0" encoding="ISO-8859-1"?>
@@ -16,7 +16,6 @@ const scanXXE = async (targetUrl) => {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ATHX-Security-Scanner/4.2",
         "Content-Type": "application/xml",
       },
-      httpsAgent: new https.Agent({ rejectUnauthorized: false }),
       timeout: 7000,
       validateStatus: () => true,
     });
