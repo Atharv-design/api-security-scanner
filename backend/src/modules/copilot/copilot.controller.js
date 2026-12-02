@@ -2355,7 +2355,7 @@ Respond strictly in valid JSON format:
 
 const askMiniChat = async (req, res) => {
   try {
-    const { message, history = [] } = req.body || {};
+    const { message, history = [], provider: requestedProvider = "auto" } = req.body || {};
     const query = typeof message === "string" ? message.trim() : "";
 
     if (!query) {
@@ -2401,7 +2401,17 @@ const askMiniChat = async (req, res) => {
       process.env.NODE_ENV === "production"
         ? ["pollinations"]
         : ["pollinations", "ollama", "lmstudio"];
-    const providerChain = Array.from(new Set([...keyedProviders, ...freeAndLocalProviders]));
+
+    const preferred =
+      typeof requestedProvider === "string" &&
+      requestedProvider !== "auto" &&
+      llmRegistry.adapters?.[requestedProvider]
+        ? [requestedProvider]
+        : [];
+
+    const providerChain = Array.from(
+      new Set([...preferred, ...keyedProviders, ...freeAndLocalProviders]),
+    );
 
     for (const providerName of providerChain) {
       try {

@@ -9,9 +9,25 @@ const STARTER_QUESTIONS = [
   "Explain OWASP API Top 10 briefly",
 ];
 
+const MODEL_OPTIONS = [
+  { value: "auto", label: "Auto (Fallback)" },
+  { value: "openrouter", label: "OpenRouter" },
+  { value: "freellmapi", label: "FreeLLMAPI" },
+  { value: "groq", label: "Groq" },
+  { value: "gemini", label: "Gemini Flash" },
+  { value: "openai", label: "OpenAI" },
+  { value: "deepseek", label: "DeepSeek" },
+  { value: "claude", label: "Claude" },
+  { value: "mistral", label: "Mistral" },
+  { value: "together", label: "Together AI" },
+  { value: "cohere", label: "Cohere" },
+  { value: "pollinations", label: "Pollinations" },
+];
+
 export default function AskAIMiniChat({ open, onClose }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
+  const [selectedModel, setSelectedModel] = useState("auto");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -43,6 +59,7 @@ export default function AskAIMiniChat({ open, onClose }) {
     try {
       const res = await api.post("/copilot/ask", {
         message: query,
+        provider: selectedModel,
         history: messages.slice(-8).map((m) => ({
           role: m.role,
           content: m.content,
@@ -157,6 +174,30 @@ export default function AskAIMiniChat({ open, onClose }) {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <select
+            aria-label="Select AI Model"
+            value={selectedModel}
+            onChange={(e) => setSelectedModel(e.target.value)}
+            style={{
+              background: "rgba(0, 0, 0, 0.7)",
+              border: "1px solid rgba(188, 111, 241, 0.3)",
+              color: "#E2E8F0",
+              borderRadius: "8px",
+              padding: "4px 8px",
+              fontSize: "11px",
+              fontWeight: 700,
+              outline: "none",
+              cursor: "pointer",
+              maxWidth: "124px",
+            }}
+          >
+            {MODEL_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value} style={{ background: "#0A0212", color: "#FFFFFF" }}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+
           {messages.length > 0 && (
             <button
               type="button"
