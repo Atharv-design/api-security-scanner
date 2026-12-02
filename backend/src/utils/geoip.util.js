@@ -1,5 +1,6 @@
 const dns = require("dns");
 const net = require("net");
+const tls = require("tls");
 
 const geoCache = new Map();
 const GEO_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
@@ -173,6 +174,84 @@ const lookupGeoByIp = async (ip, host) => {
   return null;
 };
 
+const probeDnsRecords = async (host) => {
+  if (!host || net.isIP(host)) return { a: [], mx: [], ns: [] };
+  const [aRes, mxRes, nsRes] = await Promise.allSettled([
+    dns.promises.resolve4(host),
+    dns.promises.resolveMx(host),
+    dns.promises.resolveNs(host),
+  ]);
+  return {
+    a: aRes.status === "fulfilled" ? aRes.value.slice(0, 3) : [],
+    mx: mxRes.status === "fulfilled" ? mxRes.value.slice(0, 2).map((m) => m.exchange) : [],
+    ns: nsRes.status === "fulfilled" ? nsRes.value.slice(0, 2) : [],
+  };
+};
+
+const detectCdnFromHeaders = (headers) => {
+  if (!headers) return "";
+  if (headers.get("cf-ray") || (headers.get("server") || "").toLowerCase().includes("cloudflare")) return "Cloudflare";
+  if (headers.get("x-vercel-id") || (headers.get("server") || "").toLowerCase().includes("vercel")) return "Vercel Edge";
+  if (headers.get("x-amz-cf-id") || (headers.get("via") || "").toLowerCase().includes("cloudfront")) return "AWS CloudFront";
+  if (headers.get("x-served-by") && (headers.get("via") || "").toLowerCase().includes("varnish")) return "Fastly";
+  if (headers.get("x-azure-ref")) return "Azure Front Door";
+  return "";
+};
+
+const probeHttpFingerprint = async (targetUrl) => {
+  try {
+    const url = /^https?:\/\//i.test(targetUrl) ? targetUrl : `https://${targetUrl}`;
+    const res = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: AbortSignal.timeout(2500),
+    });
+    const server = res.headers.get("server") || res.headers.get("x-powered-by") || "";
+    const cdn = detectCdnFromHeaders(res.headers);
+    return { server, cdn };
+  } catch {
+    return { server: "", cdn: "" };
+  }
+};
+
+const probeTlsCertificate = (host) =>
+  new Promise((resolve) => {
+    if (!host || net.isIP(host)) return resolve(null);
+    let settled = false;
+    const done = (val) => {
+      if (!settled) {
+        settled = true;
+        resolve(val);
+      }
+    };
+    const socket = tls.connect(
+      { host, port: 443, servername: host, rejectUnauthorized: false },
+      () => {
+        try {
+          const cert = socket.getPeerCertificate();
+          const protocol = socket.getProtocol() || "";
+          if (cert && cert.valid_to) {
+            const validToMs = new Date(cert.valid_to).getTime();
+            const daysRemaining = Math.max(0, Math.round((validToMs - Date.now()) / 86400000));
+            const issuer = cert.issuer?.O || cert.issuer?.CN || "";
+            done({ issuer, validTo: cert.valid_to, daysRemaining, protocol });
+          } else {
+            done(null);
+          }
+        } catch {
+          done(null);
+        } finally {
+          socket.end();
+        }
+      },
+    );
+    socket.setTimeout(2500, () => {
+      socket.destroy();
+      done(null);
+    });
+    socket.on("error", () => done(null));
+  });
+
 const resolveTargetGeo = async (targetUrl) => {
   const host = extractHostname(targetUrl);
   if (!host) return null;
@@ -182,7 +261,13 @@ const resolveTargetGeo = async (targetUrl) => {
     return cached.data;
   }
 
-  const ip = await resolveIpv4(host);
+  const [ip, dnsRecords, httpFp, tlsCert] = await Promise.all([
+    resolveIpv4(host),
+    probeDnsRecords(host),
+    probeHttpFingerprint(targetUrl),
+    probeTlsCertificate(host),
+  ]);
+
   if (!ip) {
     return {
       ip: "Unresolved",
@@ -196,6 +281,10 @@ const resolveTargetGeo = async (targetUrl) => {
       isp: "",
       org: "",
       asn: "",
+      server: httpFp.server,
+      cdn: httpFp.cdn,
+      dns: dnsRecords,
+      tls: tlsCert,
     };
   }
 
@@ -212,6 +301,10 @@ const resolveTargetGeo = async (targetUrl) => {
       isp: "Private Network",
       org: "Localhost",
       asn: "",
+      server: httpFp.server,
+      cdn: httpFp.cdn,
+      dns: dnsRecords,
+      tls: tlsCert,
     };
     geoCache.set(host, { ts: Date.now(), data: localResult });
     return localResult;
@@ -219,8 +312,15 @@ const resolveTargetGeo = async (targetUrl) => {
 
   const geo = await lookupGeoByIp(ip, host);
   if (geo && typeof geo.lat === "number" && typeof geo.lon === "number") {
-    geoCache.set(host, { ts: Date.now(), data: geo });
-    return geo;
+    const enriched = {
+      ...geo,
+      server: httpFp.server,
+      cdn: httpFp.cdn,
+      dns: dnsRecords,
+      tls: tlsCert,
+    };
+    geoCache.set(host, { ts: Date.now(), data: enriched });
+    return enriched;
   }
 
   return {
@@ -235,6 +335,10 @@ const resolveTargetGeo = async (targetUrl) => {
     isp: "",
     org: "",
     asn: "",
+    server: httpFp.server,
+    cdn: httpFp.cdn,
+    dns: dnsRecords,
+    tls: tlsCert,
   };
 };
 

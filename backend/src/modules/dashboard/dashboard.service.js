@@ -542,7 +542,7 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
   const targetLocations = await Promise.all(
     uniqueHostTargets.slice(0, 10).map(async (item) => {
       let geo = item.targetGeo;
-      if (!geo || !geo.ip || geo.ip === "Unresolved" || typeof geo.lat !== "number") {
+      if (!geo || !geo.ip || geo.ip === "Unresolved" || typeof geo.lat !== "number" || !geo.dns) {
         geo = await resolveTargetGeo(item.targetUrl);
         if (geo && geo.ip && geo.ip !== "Unresolved" && item._id) {
           Scan.updateOne({ _id: item._id }, { $set: { targetGeo: geo } }).catch(() => {});
@@ -568,6 +568,10 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
         isp: geo?.isp || "",
         org: geo?.org || "",
         asn: geo?.asn || "",
+        server: geo?.server || "",
+        cdn: geo?.cdn || "",
+        dns: geo?.dns || null,
+        tls: geo?.tls || null,
       };
     }),
   );

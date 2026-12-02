@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Map as GeoMap,
   MapControls,
@@ -7,7 +8,7 @@ import {
   MarkerTooltip,
   useMap,
 } from "@/components/ui/flightcn-flight-airport";
-import { Globe, MapPin, Server, ShieldAlert, Network, Compass } from "lucide-react";
+import { Globe, MapPin, Server, ShieldAlert, Network, Compass, Lock, RotateCw } from "lucide-react";
 
 function MapFlyController({ selected }) {
   const { map, isLoaded } = useMap();
@@ -38,6 +39,7 @@ function getPinColor(target) {
 }
 
 function TargetGeoMapPanel({ targetLocations = [] }) {
+  const navigate = useNavigate();
   const [selectedHost, setSelectedHost] = useState(null);
 
   const mappableTargets = useMemo(
@@ -271,10 +273,28 @@ function TargetGeoMapPanel({ targetLocations = [] }) {
 
                 <div style={{ background: "rgba(82, 5, 123, 0.16)", padding: "8px 10px", borderRadius: "10px", border: "1px solid rgba(188, 111, 241, 0.12)" }}>
                   <div style={{ color: "#94A3B8", fontSize: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
-                    <Network size={10} color="#BC6FF1" /> ISP / Org
+                    <Network size={10} color="#BC6FF1" /> ISP / ASN
                   </div>
-                  <div style={{ color: "#FFFFFF", fontWeight: 600, marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={selectedTarget.org || selectedTarget.isp}>
-                    {selectedTarget.org || selectedTarget.isp || "Unknown"}
+                  <div style={{ color: "#FFFFFF", fontWeight: 600, marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={`${selectedTarget.org || selectedTarget.isp} ${selectedTarget.asn || ""}`}>
+                    {[selectedTarget.org || selectedTarget.isp, selectedTarget.asn].filter(Boolean).join(" • ") || "Unknown"}
+                  </div>
+                </div>
+
+                <div style={{ background: "rgba(82, 5, 123, 0.16)", padding: "8px 10px", borderRadius: "10px", border: "1px solid rgba(188, 111, 241, 0.12)" }}>
+                  <div style={{ color: "#94A3B8", fontSize: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
+                    <Server size={10} color="#BC6FF1" /> Server / CDN
+                  </div>
+                  <div style={{ color: "#FFFFFF", fontWeight: 600, marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {[selectedTarget.cdn, selectedTarget.server].filter(Boolean).join(" • ") || "Direct / Hidden"}
+                  </div>
+                </div>
+
+                <div style={{ background: "rgba(82, 5, 123, 0.16)", padding: "8px 10px", borderRadius: "10px", border: "1px solid rgba(188, 111, 241, 0.12)" }}>
+                  <div style={{ color: "#94A3B8", fontSize: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
+                    <Lock size={10} color="#22C55E" /> TLS Certificate
+                  </div>
+                  <div style={{ color: "#FFFFFF", fontWeight: 600, marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {selectedTarget.tls ? `${selectedTarget.tls.issuer || "TLS"} (${selectedTarget.tls.daysRemaining}d)` : "No TLS / N/A"}
                   </div>
                 </div>
 
@@ -287,6 +307,29 @@ function TargetGeoMapPanel({ targetLocations = [] }) {
                   </div>
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => navigate("/scans", { state: { targetUrl: selectedTarget.targetUrl } })}
+                style={{
+                  marginTop: "10px",
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                  padding: "7px 10px",
+                  borderRadius: "10px",
+                  border: "1px solid rgba(188, 111, 241, 0.35)",
+                  background: "rgba(137, 44, 220, 0.25)",
+                  color: "#FFFFFF",
+                  fontSize: "11.5px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                <RotateCw size={12} /> Retest Target
+              </button>
             </div>
           ) : (
             <div

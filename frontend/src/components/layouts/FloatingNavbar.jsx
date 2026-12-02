@@ -6,7 +6,6 @@ import { FloatingNav } from "@/components/ui/floating-navbar";
 import { useAuth } from "../../contexts/AuthContext";
 import {
   LayoutGrid,
-  Globe,
   Scan,
   ShieldAlert,
   SquareActivity,
@@ -18,7 +17,6 @@ import {
 
 const menuItems = [
   { name: "Overview", path: "/", icon: LayoutGrid },
-  { name: "Targets & Assets", path: "/targets", icon: Globe },
   { name: "API Discovery", path: "/inventory", icon: Scan },
   { name: "Vulnerabilities", path: "/vulnerabilities", icon: ShieldAlert },
   { name: "Security Testing", path: "/scans", icon: SquareActivity },

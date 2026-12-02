@@ -116,6 +116,10 @@ const scanSchema = new mongoose.Schema(
       isp: { type: String, default: "" },
       org: { type: String, default: "" },
       asn: { type: String, default: "" },
+      server: { type: String, default: "" },
+      cdn: { type: String, default: "" },
+      dns: { type: mongoose.Schema.Types.Mixed, default: null },
+      tls: { type: mongoose.Schema.Types.Mixed, default: null },
     },
 
     vulnerabilities: [

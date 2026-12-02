@@ -82,8 +82,6 @@ export default function MainLayout() {
     switch (path) {
       case "/":
         return "Overview";
-      case "/targets":
-        return "Targets & Assets";
       case "/inventory":
         return "API Discovery";
       case "/vulnerabilities":
