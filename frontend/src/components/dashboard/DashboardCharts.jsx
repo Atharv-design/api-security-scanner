@@ -1,6 +1,7 @@
 import { memo } from "react";
 import ScanTrendChart from "./ScanTrendChart";
 import SeverityChart from "./SeverityChart";
+import TargetRiskSummaryCard from "./TargetRiskSummaryCard";
 import { styles } from "../../styles/dashboardStyles";
 
 function DashboardCharts({
@@ -8,6 +9,7 @@ function DashboardCharts({
   severityDistribution,
   trendRange,
   setTrendRange,
+  activeScan,
 }) {
   return (
     <div className="dashboard-charts-grid" style={styles.gridCharts}>
@@ -18,6 +20,8 @@ function DashboardCharts({
       />
 
       <SeverityChart data={severityDistribution} />
+
+      <TargetRiskSummaryCard activeScan={activeScan} />
     </div>
   );
 }

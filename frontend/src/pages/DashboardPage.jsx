@@ -30,7 +30,6 @@ export default function DashboardPage() {
     selectedVulnerability,
     setSelectedVulnerability,
     criticalFindings,
-    criticalCount,
     complianceData,
     page,
     setPage,
@@ -112,17 +111,6 @@ export default function DashboardPage() {
     );
   }, [activeScan, activeHost, criticalFindings]);
 
-  const selectedCriticalCount = useMemo(() => {
-    if (!activeScan) return criticalCount;
-    const vulns = activeScan.vulnerabilities || [];
-    if (vulns.length > 0) {
-      return vulns.filter(
-        (v) => (v.severity || "").toLowerCase() === "critical",
-      ).length;
-    }
-    return activeScan.criticalCount ?? 0;
-  }, [activeScan, criticalCount]);
-
   const selectedSecurityTrend = useMemo(() => {
     if (!activeScan) return dashboardData?.securityTrend || [];
 
@@ -203,8 +191,7 @@ export default function DashboardPage() {
         severityDistribution={selectedSeverityDistribution}
         trendRange={trendRange}
         setTrendRange={setTrendRange}
-        criticalCount={selectedCriticalCount}
-        criticalFindings={selectedCriticalFindings}
+        activeScan={activeScan}
       />
 
       <TargetGeoMapPanel
