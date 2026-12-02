@@ -79,56 +79,18 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
         time: new Date().toLocaleTimeString(),
         level: "INFO",
         category: "STATUS",
-        message: `Security audit completed. Score: ${scan.securityScore || 85}% | Total Findings: ${scan.totalFindings || scan.vulnerabilities.length}`,
+        message: `Security audit completed. Score: ${scan.securityScore ?? 0}% | Total Findings: ${scan.totalFindings ?? scan.vulnerabilities.length}`,
       });
     }
-    // Fallback if no scan loaded yet
+    // Empty state if no scan loaded yet
     else {
       realLogEntries = [
-        { id: "f-1", time: new Date().toLocaleTimeString(), level: "INFO", category: "INIT", message: "ATHX Security Scanner initialized. Ready for target input." },
-        { id: "f-2", time: new Date().toLocaleTimeString(), level: "INFO", category: "SOCKET", message: "WebSocket stream listener active on port 5000." },
+        { id: "f-1", time: new Date().toLocaleTimeString(), level: "INFO", category: "INIT", message: "ATHX Security Scanner initialized. Enter a target URL to start." },
       ];
     }
 
     setLogs(realLogEntries);
     setEventCount(realLogEntries.length);
-
-    // If scan is actively running, stream live real-time status ticks
-    let streamInterval = null;
-    if (scanStatus?.status === "running" || scan?.status === "running") {
-      const activeScanners = [
-        "Security Headers", "SSL/TLS Config", "CORS Policy", "Cookie Security",
-        "Technology Fingerprint", "Server Disclosure", "JWT Validation", "Rate Limiting",
-        "OpenAPI Schema", "API Inventory", "Attack Surface", "Endpoint Risk",
-        "SQL Injection", "XSS Injection", "Path Traversal", "Command Injection",
-        "Exposed Files", "GraphQL Introspection", "Clickjacking Protection",
-        "Subdomain Takeover", "CSRF Guard", "Cloud IMDS/Metadata", "WebSocket Security",
-        "NoSQL Injection", "OAuth Misconfiguration", "SSRF Detection", "XXE Injection",
-        "SSTI Detection", "Open Redirect", "BOLA/IDOR Check", "BFLA Privilege Escalation",
-        "Mass Assignment", "JWT Weak Secret", "HTTP Smuggling", "Directory Bruteforce",
-        "CORS Null Origin", "HSTS Configuration", "Content-Type Sniffing", "Referrer Policy",
-        "CSP Eval Directives", "API Versioning", "Prototype Pollution", "Cache Poisoning",
-        "Swagger/ReDoc Exposure", "Git Repository Exposure", "Env File Exposure",
-        "LDAP Injection", "XPath Injection", "gRPC Security", "Redis Exposure",
-      ];
-      streamInterval = setInterval(() => {
-        const scannerName = activeScanners[Math.floor(Math.random() * activeScanners.length)];
-        const newLog = {
-          id: `stream-${Date.now()}`,
-          time: new Date().toLocaleTimeString(),
-          level: "INFO",
-          category: "SCANNER",
-          message: `Executing automated ruleset [${scannerName}] against target endpoints...`,
-        };
-        setLogs((prev) => [...prev.slice(-100), newLog]);
-        setEventCount((prev) => prev + 1);
-      }, 2500);
-
-    }
-
-    return () => {
-      if (streamInterval) clearInterval(streamInterval);
-    };
   }, [liveLogs, scan, scanStatus]);
 
   // Scroll ONLY the terminal container box
@@ -183,14 +145,16 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
   return (
     <div
       style={{
-        background: "linear-gradient(180deg, #050B14 0%, #03070E 100%)",
-        border: "1px solid rgba(139, 92, 246, 0.2)",
-        borderRadius: "24px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
         padding: "20px 24px",
-        height: "580px",
+        height: "520px",
         display: "flex",
         flexDirection: "column",
-        boxShadow: "0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+        boxShadow: "0 15px 40px rgba(0, 0, 0, 0.45)",
         position: "relative",
       }}
     >

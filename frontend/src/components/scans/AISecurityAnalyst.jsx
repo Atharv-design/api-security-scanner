@@ -54,9 +54,11 @@ export default function AISecurityAnalyst({
   return (
     <div
       style={{
-        background: "#071126",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
         padding: "18px",
         height: "100%",
         maxHeight: "100%",

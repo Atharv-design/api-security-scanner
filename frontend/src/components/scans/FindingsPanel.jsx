@@ -211,9 +211,9 @@ export default function FindingsPanel({ scan, scanStatus, selectedVuln, onSelect
                 cursor: "pointer",
                 border: item.expanded
                   ? `1px solid ${getColor(item.severity)}`
-                  : "1px solid rgba(255,255,255,.06)",
+                  : "1px solid rgba(188, 111, 241, 0.16)",
 
-                background: "#0B1220",
+                background: "rgba(0, 0, 0, 0.45)",
                 borderRadius: "14px",
                 padding: "14px",
 

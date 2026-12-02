@@ -11,16 +11,28 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-const getInspectorData = (vuln) => {
+const getInspectorData = (vuln, scan) => {
   if (!vuln) {
+    return null;
+  }
+
+  const targetHost = (() => {
+    const raw = scan?.targetUrl || scan?.assetName || "";
+    if (!raw) return "target-host";
+    return String(raw).replace(/^https?:\/\//i, "").split("/")[0];
+  })();
+  const epPath = vuln.endpoint || "/";
+  const method = vuln.method || "GET";
+
+  if (vuln.request || vuln.response || vuln.evidence) {
     return {
-      request: `GET /api/users/123 HTTP/1.1\nHost: api.example.com\nAuthorization: Bearer *********\nAccept: application/json`,
-      response: `HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  "id": 123,\n  "name": "John Doe",\n  "email": "john.doe@example.com",\n  "role": "admin"\n}`,
+      request: vuln.request || `${method} ${epPath} HTTP/1.1\nHost: ${targetHost}\nAccept: application/json`,
+      response: vuln.response || (typeof vuln.evidence === "string" ? vuln.evidence : JSON.stringify(vuln.evidence, null, 2)),
       insights: [
-        { icon: <ShieldAlert size={14} />, text: "Potential BOLA vulnerability detected" },
-        { icon: <User size={14} />, text: "Personally identifiable information exposed" },
-        { icon: <Lock size={14} />, text: "Authorization validation missing" },
-      ]
+        { icon: <ShieldAlert size={14} />, text: vuln.title || "Security finding detected" },
+        ...(vuln.owasp ? [{ icon: <Lock size={14} />, text: `OWASP: ${vuln.owasp}` }] : []),
+        ...(vuln.cwe ? [{ icon: <User size={14} />, text: `CWE: ${vuln.cwe}` }] : []),
+      ],
     };
   }
 
@@ -28,8 +40,8 @@ const getInspectorData = (vuln) => {
   
   if (title.includes("frame") || title.includes("x-frame")) {
     return {
-      request: `GET / HTTP/1.1\nHost: target.com\nUser-Agent: Mozilla/5.0\nAccept: text/html`,
-      response: `HTTP/1.1 200 OK\nContent-Type: text/html\nServer: Nginx\nConnection: keep-alive\n\n<!DOCTYPE html>\n<html>\n  <!-- Missing X-Frame-Options header allows clickjacking inside frames -->\n</html>`,
+      request: `${method} ${epPath} HTTP/1.1\nHost: ${targetHost}\nAccept: text/html`,
+      response: `HTTP/1.1 200 OK\nContent-Type: text/html\n\n<!-- Missing X-Frame-Options header on ${targetHost} -->`,
       insights: [
         { icon: <ShieldAlert size={14} />, text: "Missing X-Frame-Options security header" },
         { icon: <Lock size={14} />, text: "Vulnerable to Clickjacking attack vectors" },
@@ -39,8 +51,8 @@ const getInspectorData = (vuln) => {
   
   if (title.includes("csp") || title.includes("content-security-policy")) {
     return {
-      request: `GET / HTTP/1.1\nHost: target.com\nAccept: text/html`,
-      response: `HTTP/1.1 200 OK\nContent-Type: text/html\nServer: Nginx\n\n<!DOCTYPE html>\n<html>\n  <script>eval(window.location.hash);</script>\n</html>`,
+      request: `${method} ${epPath} HTTP/1.1\nHost: ${targetHost}\nAccept: text/html`,
+      response: `HTTP/1.1 200 OK\nContent-Type: text/html\n\n<!-- Missing Content-Security-Policy header on ${targetHost} -->`,
       insights: [
         { icon: <ShieldAlert size={14} />, text: "Missing Content-Security-Policy (CSP) header" },
         { icon: <Lock size={14} />, text: "Vulnerable to Cross-Site Scripting (XSS) injection" },
@@ -91,12 +103,12 @@ const getInspectorData = (vuln) => {
   };
 };
 
-export default function RequestResponseInspector({ selectedVuln }) {
+export default function RequestResponseInspector({ scan, selectedVuln }) {
   const [tab, setTab] = useState("pretty");
-  const data = getInspectorData(selectedVuln);
-  const requestData = data.request;
-  const rawResponse = data.response;
-  const insights = data.insights;
+  const currentData = getInspectorData(selectedVuln, scan);
+  const requestData = currentData?.request || "";
+  const rawResponse = currentData?.response || "";
+  const insights = currentData?.insights || [];
 
   const getFormattedResponse = () => {
     switch (tab) {
@@ -134,10 +146,12 @@ export default function RequestResponseInspector({ selectedVuln }) {
   return (
     <div
       style={{
-        background: "#071126",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
-        padding: "24px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
+        padding: "22px",
         height: "100%",
         maxHeight: "100%",
         display: "flex",
@@ -146,24 +160,62 @@ export default function RequestResponseInspector({ selectedVuln }) {
       }}
     >
       {/* 1. Updated Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
         <div>
-          <h3 style={{ margin: 0, color: "#FFFFFF", fontSize: "20px", fontWeight: "700" }}>
+          <h3 style={{ margin: 0, color: "#FFFFFF", fontSize: "18px", fontWeight: "800" }}>
             Request / Response Inspector
           </h3>
-          <div style={{ color: "#64748B", fontSize: "12px", marginTop: "4px" }}>
-            Analyze API traffic, payloads & security exposure
+          <div style={{ color: "#94A3B8", fontSize: "12px", marginTop: "3px" }}>
+            {selectedVuln
+              ? `Inspecting ${selectedVuln.method || "GET"} ${selectedVuln.endpoint || "/"}`
+              : "Select a finding to inspect captured evidence"}
           </div>
         </div>
-        <select 
-          onChange={(e) => toast.success(`Selected request route: ${e.target.value}`)}
-          style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.08)", color: "#FFFFFF", borderRadius: "10px", padding: "8px 12px", outline: "none", cursor: "pointer" }}
-        >
-          <option>GET /api/users/123</option>
-          <option>POST /api/auth/login</option>
-          <option>GET /api/orders</option>
-        </select>
+        {selectedVuln && (
+          <span
+            style={{
+              background: "rgba(137, 44, 220, 0.16)",
+              border: "1px solid rgba(188, 111, 241, 0.3)",
+              color: "#BC6FF1",
+              borderRadius: "8px",
+              padding: "5px 10px",
+              fontSize: "11px",
+              fontWeight: 700,
+              fontFamily: "monospace",
+              maxWidth: "190px",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {selectedVuln.endpoint || "/"}
+          </span>
+        )}
       </div>
+
+      {!currentData ? (
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            color: "#94A3B8",
+            fontSize: "13px",
+            padding: "24px",
+            border: "1px dashed rgba(188, 111, 241, 0.2)",
+            borderRadius: "14px",
+            background: "rgba(0, 0, 0, 0.3)",
+          }}
+        >
+          <FileJson size={28} color="#BC6FF1" style={{ marginBottom: "10px" }} />
+          <div style={{ color: "#FFFFFF", fontWeight: 700, marginBottom: "4px" }}>No Finding Selected</div>
+          <div>Click any vulnerability in the Findings panel to inspect its HTTP request, response, and evidence.</div>
+        </div>
+      ) : (
+        <>
 
       {/* ... badges ... */}
 
@@ -241,11 +293,11 @@ export default function RequestResponseInspector({ selectedVuln }) {
           </pre>
         </div>
 
-      <div style={{ marginTop: "16px", background: "#0B1220", border: "1px solid rgba(255,255,255,.08)", borderRadius: "14px", padding: "12px" }}>
-        <div style={{ color: "#F97316", fontWeight: "700", marginBottom: "12px" }}>Security Insights</div>
+      <div style={{ marginTop: "16px", background: "rgba(0, 0, 0, 0.45)", border: "1px solid rgba(188, 111, 241, 0.16)", borderRadius: "14px", padding: "12px" }}>
+        <div style={{ color: "#BC6FF1", fontWeight: "700", marginBottom: "12px" }}>Security Insights</div>
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {insights.map((item) => (
-            <div key={item.text} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "10px", background: "#111827", color: "#CBD5E1", fontSize: "13px" }}>
+            <div key={item.text} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "10px", background: "rgba(82, 5, 123, 0.14)", color: "#CBD5E1", fontSize: "13px" }}>
               {item.icon}
               <span>{item.text}</span>
               <div style={{ marginLeft: "auto" }}><ChevronRight size={14} /></div>
@@ -266,21 +318,23 @@ export default function RequestResponseInspector({ selectedVuln }) {
               height: "38px",
               padding: "0 14px",
               borderRadius: "10px",
-              border: "1px solid rgba(255,255,255,.08)",
-              background: tab === item ? "linear-gradient(90deg,#7C3AED,#9333EA)" : "#0B1220",
+              border: "1px solid rgba(188, 111, 241, 0.22)",
+              background: tab === item ? "linear-gradient(135deg,#52057B,#892CDC)" : "rgba(0, 0, 0, 0.55)",
               color: "#FFFFFF",
               cursor: "pointer",
               fontWeight: "600",
               fontSize: "12px",
               minWidth: "70px",
               transition: "all .25s ease",
-              boxShadow: tab === item ? "0 0 14px rgba(124,58,237,.25)" : "none",
+              boxShadow: tab === item ? "0 0 14px rgba(137, 44, 220, 0.35)" : "none",
             }}
           >
             {item.toUpperCase()}
           </button>
         ))}
       </div>
+        </>
+      )}
     </div>
   );
 }

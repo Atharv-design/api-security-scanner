@@ -88,21 +88,23 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
   return (
     <div
       style={{
-        background: "linear-gradient(180deg, #070D1A 0%, #03070E 100%)",
-        border: "1px solid rgba(255, 255, 255, 0.05)",
-        borderRadius: "22px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.22)",
+        borderRadius: "20px",
         padding: "22px",
-        height: "560px",
+        height: "520px",
         display: "flex",
         flexDirection: "column",
-        boxShadow: "0 20px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        boxShadow: "0 15px 40px rgba(0, 0, 0, 0.45)",
       }}
     >
       {/* Header */}
       <div
         style={{
           display: "flex",
-          justify: "space-between",
+          justifyContent: "space-between",
           alignItems: "center",
           marginBottom: "18px",
           gap: "12px",
