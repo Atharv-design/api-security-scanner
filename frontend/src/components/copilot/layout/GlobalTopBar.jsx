@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Shield, Sparkles, Bell, Settings, Search, LogOut, ChevronDown, User, Globe, Cpu } from "lucide-react";
+import { Shield, Sparkles, Bell, Search, LogOut, ChevronDown, User, Globe, Cpu } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import toast from "react-hot-toast";
 
-export default function GlobalTopBar({ onOpenSettings, onOpenCommandPalette, isScanning, activeModel, theme, setTheme }) {
+export default function GlobalTopBar({ onOpenCommandPalette, isScanning, activeModel, theme, setTheme }) {
   const { currentUser, user, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -15,7 +15,6 @@ export default function GlobalTopBar({ onOpenSettings, onOpenCommandPalette, isS
     currentUser?.providerData?.[0]?.photoURL ||
     user?.photoURL ||
     localStorage.getItem("athx_google_avatar") ||
-    localStorage.getItem("athx_settings_avatar") ||
     null;
   
   return (
@@ -223,11 +222,6 @@ export default function GlobalTopBar({ onOpenSettings, onOpenCommandPalette, isS
             <Bell size={14} />
           </button>
 
-          {/* Settings button */}
-          <button className="topbar-btn" style={{ width: "36px", padding: 0, justifyContent: "center" }} onClick={onOpenSettings}>
-            <Settings size={14} />
-          </button>
-
           {/* Profile Dropdown Menu */}
           <div style={{ position: "relative" }}>
             <button 
@@ -295,10 +289,6 @@ export default function GlobalTopBar({ onOpenSettings, onOpenCommandPalette, isS
                   </div>
 
                   {/* Actions */}
-                  <div className="profile-dd-item" onClick={() => { setDropdownOpen(false); onOpenSettings(); }}>
-                    <Settings size={13} />
-                    <span>Account Settings</span>
-                  </div>
                   <div className="profile-dd-item" onClick={() => { setDropdownOpen(false); logout(); }} style={{ color: "#EF4444" }}>
                     <LogOut size={13} />
                     <span>Sign Out</span>

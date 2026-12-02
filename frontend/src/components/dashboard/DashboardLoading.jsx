@@ -1,24 +1,20 @@
 export default function DashboardLoading() {
-  const shimmerStyle = {
-    background: "linear-gradient(90deg, rgba(139,92,246,0.05) 25%, rgba(167,139,250,0.18) 50%, rgba(139,92,246,0.05) 75%)",
-    backgroundSize: "200% 100%",
-    animation: "shimmer 1.6s infinite linear",
-    borderRadius: "12px",
-  };
-
   const cardBase = {
-    background: "rgba(22,30,49,0.9)",
-    border: "1px solid rgba(139,92,246,0.15)",
+    background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.55) 100%)",
+    backdropFilter: "blur(12px)",
+    WebkitBackdropFilter: "blur(12px)",
+    border: "1px solid rgba(188, 111, 241, 0.18)",
     borderRadius: "14px",
     padding: "20px",
     overflow: "hidden",
     position: "relative",
+    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.45)",
   };
 
   return (
     <div style={{
       padding: "28px",
-      background: "linear-gradient(135deg, #070d19 0%, #020510 100%)",
+      background: "transparent",
       minHeight: "100vh",
       fontFamily: "'Outfit', 'Inter', sans-serif"
     }}>
@@ -33,7 +29,7 @@ export default function DashboardLoading() {
         }
         .skeleton-item {
           animation: fadeIn 0.4s ease forwards, shimmer 1.6s infinite linear;
-          background: linear-gradient(90deg, rgba(139,92,246,0.05) 25%, rgba(167,139,250,0.18) 50%, rgba(139,92,246,0.05) 75%);
+          background: linear-gradient(90deg, rgba(82, 5, 123, 0.22) 25%, rgba(188, 111, 241, 0.28) 50%, rgba(82, 5, 123, 0.22) 75%);
           background-size: 200% 100%;
           border-radius: 8px;
         }
@@ -105,15 +101,15 @@ export default function DashboardLoading() {
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: "32px", gap: "10px" }}>
         <div style={{
           width: "8px", height: "8px", borderRadius: "50%",
-          background: "#C084FC", animation: "pulse 1.4s ease-in-out infinite"
+          background: "#BC6FF1", animation: "pulse 1.4s ease-in-out infinite"
         }} />
         <div style={{
           width: "8px", height: "8px", borderRadius: "50%",
-          background: "#A78BFA", animation: "pulse 1.4s ease-in-out 0.2s infinite"
+          background: "#892CDC", animation: "pulse 1.4s ease-in-out 0.2s infinite"
         }} />
         <div style={{
           width: "8px", height: "8px", borderRadius: "50%",
-          background: "#8B5CF6", animation: "pulse 1.4s ease-in-out 0.4s infinite"
+          background: "#52057B", animation: "pulse 1.4s ease-in-out 0.4s infinite"
         }} />
         <style>{`@keyframes pulse { 0%,100% { opacity:0.3; transform:scale(0.8); } 50% { opacity:1; transform:scale(1.2); } }`}</style>
       </div>

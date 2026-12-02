@@ -55,10 +55,7 @@ const { scanGRPCSecurity } = require("../scanner/grpc-security.scanner");
 const { scanRedisExposure } = require("../scanner/redis-exposure.scanner");
 
 const { calculateSecurityScore } = require("../engines/security-score.engine");
-
-const {
-  dispatchScanNotification,
-} = require("../settings/notification.service");
+const { resolveTargetGeo } = require("../../utils/geoip.util");
 
 // Active Scanners & Crawler
 const { crawlTarget } = require("../scanner/web-crawler.service");
@@ -105,6 +102,15 @@ const createScan = async (userId, targetUrl, teamId = null, profile = "Full Secu
   });
 
   const scanIdString = scan._id.toString();
+
+  // Resolve target IP & geolocation asynchronously without blocking scan launch
+  resolveTargetGeo(targetUrl)
+    .then((geo) => {
+      if (geo) {
+        return Scan.updateOne({ _id: scan._id }, { $set: { targetGeo: geo } });
+      }
+    })
+    .catch(() => {});
 
   // ──────────────────────────────────────────────────────────
   // QUEUE MODE: offload to BullMQ worker when Redis is live
@@ -631,11 +637,6 @@ const runInProcess = (scan, targetUrl, scanIdString) => {
         console.error("[scan.service] API Inventory auto-ingestion failed:", err.message)
       );
 
-      // Trigger workspace integrations (Slack, Jira, Discord)
-      dispatchScanNotification(dbScan).catch((err) =>
-        console.error("Notification dispatch failed:", err.message),
-      );
-
       try {
         await createReport(dbScan, finalFindings);
       } catch (error) {
@@ -686,11 +687,6 @@ const runInProcess = (scan, targetUrl, scanIdString) => {
           (dbScan.completedAt - dbScan.startedAt) / 1000,
         );
         await dbScan.save();
-
-        // Trigger workspace notifications for failed scans
-        dispatchScanNotification(dbScan).catch((err) =>
-          console.error("Notification dispatch failed:", err.message),
-        );
 
         scanEmitter.emitScanFailed(scanIdString, dbScan.userId.toString(), {
           scanId: scan.scanId,

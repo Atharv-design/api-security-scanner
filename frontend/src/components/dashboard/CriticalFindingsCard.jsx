@@ -1,6 +1,8 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { styles, SIZE } from "../../styles/dashboardStyles";
+import api from "../../services/api";
+import toast from "react-hot-toast";
+import { styles } from "../../styles/dashboardStyles";
 import { formatDate, getStatus } from "../../utils/dashboardUtils";
 
 function CriticalFindingsCard({
@@ -10,6 +12,21 @@ function CriticalFindingsCard({
   handleVulnerabilityClick,
 }) {
   const navigate = useNavigate();
+  const [statusOverrides, setStatusOverrides] = useState({});
+
+  const cycleStatus = async (e, item) => {
+    e.stopPropagation();
+    const current = (statusOverrides[item._id] || item.status || "open").toLowerCase();
+    const next = current === "open" ? "in_progress" : current === "in_progress" ? "resolved" : "open";
+    setStatusOverrides((prev) => ({ ...prev, [item._id]: next }));
+    try {
+      await api.patch(`/vulnerabilities/${item._id}/status`, { status: next });
+      toast.success(`Marked as ${next.replace("_", " ")}`);
+    } catch {
+      setStatusOverrides((prev) => ({ ...prev, [item._id]: current }));
+      toast.error("Failed to update finding status");
+    }
+  };
 
   // Findings Source
   const findings = selectedScan?.vulnerabilities || [];
@@ -303,28 +320,38 @@ function CriticalFindingsCard({
                 </div>
 
                 <div>
-                  <span
+                  <button
+                    type="button"
+                    onClick={(e) => cycleStatus(e, item)}
+                    title="Click to cycle triage status (Open -> In Progress -> Resolved)"
                     style={{
                       padding: "4px 10px",
                       borderRadius: "10px",
                       fontSize: "11px",
                       fontWeight: "600",
-                      background: status === "open" 
-                        ? "rgba(239,68,68,.15)" 
-                        : "rgba(34,197,94,.15)",
-                      color: status === "open" 
-                        ? "#EF4444" 
-                        : "#22C55E",
-                      border: status === "open"
-                        ? "1px solid rgba(239,68,68,.3)"
-                        : "1px solid rgba(34,197,94,.3)",
-                      boxShadow: status === "open"
-                        ? "0 0 8px rgba(239,68,68,.4)"
-                        : "0 0 8px rgba(34,197,94,.4)",
+                      cursor: "pointer",
+                      background:
+                        (statusOverrides[item._id] || status) === "resolved"
+                          ? "rgba(34,197,94,.15)"
+                          : (statusOverrides[item._id] || status) === "in_progress"
+                            ? "rgba(249,115,22,.15)"
+                            : "rgba(239,68,68,.15)",
+                      color:
+                        (statusOverrides[item._id] || status) === "resolved"
+                          ? "#22C55E"
+                          : (statusOverrides[item._id] || status) === "in_progress"
+                            ? "#F97316"
+                            : "#EF4444",
+                      border:
+                        (statusOverrides[item._id] || status) === "resolved"
+                          ? "1px solid rgba(34,197,94,.3)"
+                          : (statusOverrides[item._id] || status) === "in_progress"
+                            ? "1px solid rgba(249,115,22,.3)"
+                            : "1px solid rgba(239,68,68,.3)",
                     }}
                   >
-                    {getStatus(item)}
-                  </span>
+                    {getStatus({ ...item, status: statusOverrides[item._id] || item.status })}
+                  </button>
                 </div>
 
                 <div

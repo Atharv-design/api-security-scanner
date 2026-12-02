@@ -13,7 +13,11 @@ const normalizedAllowedOrigins = allowedOrigins.map(normalizeUrl);
 const isOriginAllowed = (origin) => {
   if (!origin) return true;
   const normalized = normalizeUrl(origin);
-  return normalizedAllowedOrigins.includes(normalized);
+  if (normalizedAllowedOrigins.includes(normalized)) return true;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalized)) {
+    return true;
+  }
+  return false;
 };
 
 module.exports = {

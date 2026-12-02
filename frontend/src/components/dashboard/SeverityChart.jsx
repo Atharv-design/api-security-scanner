@@ -242,8 +242,9 @@ export default function SeverityChart({ data = {} }) {
           marginTop: "12px"
         }}
       >
-        <span style={{ color: "#64748B" }}>
-          Threat Ratio: <strong style={{ color: threatScore > 20 ? "#EF4444" : "#EAB308" }}>{threatScore}% Actionable</strong>
+        <span style={{ color: "#94A3B8" }}>
+          Crit+High: <strong style={{ color: threatScore > 20 ? "#EF4444" : "#EAB308" }}>{threatScore}%</strong>
+          <span style={{ color: "#64748B", marginLeft: "8px" }}>• Info: {data.info || 0}</span>
         </span>
         <span
           style={{

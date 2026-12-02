@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import api from "../../services/api";
+import useSocketEvent from "../../sockets/useSocketEvent";
 import { Terminal, ShieldAlert, CheckCircle, Info, RefreshCw } from "lucide-react";
 
 export default function LiveThreatFeed() {
@@ -11,34 +12,54 @@ export default function LiveThreatFeed() {
     const fetchRealLogs = async () => {
       try {
         const res = await api.get("/dashboard/activity-logs");
-        const fetchedLogs = res.data.logs || [];
-
-        // If no records in database, fall back to mock security telemetry
-        if (fetchedLogs.length === 0) {
-          const now = Date.now();
-          setLogs([
-            { id: 1, time: new Date(now - 10000).toTimeString().split(" ")[0], type: "info", text: "Security Scanner engine loaded..." },
-            { id: 2, time: new Date(now - 5000).toTimeString().split(" ")[0], type: "pass", text: "Secure TLS connection established with target." }
-          ]);
-        } else {
-          setLogs(fetchedLogs);
-        }
-      } catch (err) {
-        // Silent fallback in case of API failure
-        setLogs([
-          { id: 1, time: "00:00:00", type: "info", text: "Scanner telemetry gateway connected." }
-        ]);
+        setLogs(res.data.logs || []);
+      } catch {
+        setLogs([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchRealLogs();
-    
-    // Refresh feed every 15 seconds to fetch new scan events
-    const refreshTimer = setInterval(fetchRealLogs, 15000);
+    const refreshTimer = setInterval(fetchRealLogs, 30000);
     return () => clearInterval(refreshTimer);
   }, []);
+
+  useSocketEvent("scan:started", (data) => {
+    setLogs((prev) => [
+      ...prev.slice(-24),
+      {
+        id: `start-${Date.now()}`,
+        time: new Date().toTimeString().split(" ")[0],
+        type: "info",
+        text: `Scan started for ${data?.targetUrl || data?.scanId || "target"}`,
+      },
+    ]);
+  });
+
+  useSocketEvent("scan:completed", (data) => {
+    setLogs((prev) => [
+      ...prev.slice(-24),
+      {
+        id: `done-${Date.now()}`,
+        time: new Date().toTimeString().split(" ")[0],
+        type: (data?.summary?.criticalCount || 0) > 0 ? "alert" : "pass",
+        text: `Scan completed (${data?.summary?.totalFindings ?? 0} findings, score ${data?.summary?.securityScore ?? 0}%)`,
+      },
+    ]);
+  });
+
+  useSocketEvent("scan:failed", (data) => {
+    setLogs((prev) => [
+      ...prev.slice(-24),
+      {
+        id: `fail-${Date.now()}`,
+        time: new Date().toTimeString().split(" ")[0],
+        type: "warn",
+        text: `Scan failed: ${data?.reason || "Engine error"}`,
+      },
+    ]);
+  });
 
   // Auto scroll to bottom
   useEffect(() => {

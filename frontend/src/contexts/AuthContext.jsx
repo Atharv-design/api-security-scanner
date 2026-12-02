@@ -59,6 +59,7 @@ export const AuthProvider = ({ children }) => {
 
       if (res.data && res.data.accessToken) {
         localStorage.setItem("token", res.data.accessToken);
+        window.dispatchEvent(new Event("athx-token-updated"));
       }
 
       return result;
@@ -86,6 +87,7 @@ export const AuthProvider = ({ children }) => {
           });
           if (res.data && res.data.accessToken) {
             localStorage.setItem("token", res.data.accessToken);
+            window.dispatchEvent(new Event("athx-token-updated"));
           }
         } catch (err) {
           console.warn("Auth session sync warning (backend cold start / offline):", err.message);
@@ -94,19 +96,10 @@ export const AuthProvider = ({ children }) => {
         setCurrentUser(user);
         setLoading(false);
       } else {
-        const token = localStorage.getItem("token");
-        if (import.meta.env.DEV && token) {
-          setCurrentUser({
-            displayName: "Dev User",
-            email: "dev@example.com",
-            uid: "dev-user-id",
-          });
-          setLoading(false);
-        } else {
-          localStorage.removeItem("token");
-          setCurrentUser(null);
-          setLoading(false);
-        }
+        localStorage.removeItem("token");
+        localStorage.removeItem("athx_google_avatar");
+        setCurrentUser(null);
+        setLoading(false);
       }
     });
 

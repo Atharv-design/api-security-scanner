@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Search, Terminal, Settings, MessageSquare, Play, ShieldAlert, Sparkles } from "lucide-react";
+import { Search, Terminal, MessageSquare, Play, ShieldAlert, Sparkles } from "lucide-react";
 
 export default function CommandPalette({ isOpen, onClose, actions }) {
   const [search, setSearch] = useState("");
@@ -9,7 +9,6 @@ export default function CommandPalette({ isOpen, onClose, actions }) {
   const commandItems = [
     { icon: <PlusIcon />, name: "New Conversation", desc: "Start a clean AI chat session", action: "new-chat" },
     { icon: <ScanIcon />, name: "Scan Target URL", desc: "Trigger audit on the target server", action: "scan-url" },
-    { icon: <SettingsIcon />, name: "Account settings", desc: "Open profile and webhooks panel", action: "settings" },
     { icon: <ClearIcon />, name: "Clear conversation logs", desc: "Permanently delete chat history", action: "clear-chats" },
     { icon: <ReportIcon />, name: "Export PDF report", desc: "Download compliance documentation", action: "export-pdf" },
   ];
@@ -195,6 +194,5 @@ export default function CommandPalette({ isOpen, onClose, actions }) {
 // Icon wrappers
 const PlusIcon = () => <MessageSquare size={13} />;
 const ScanIcon = () => <Play size={13} />;
-const SettingsIcon = () => <Settings size={13} />;
 const ClearIcon = () => <ShieldAlert size={13} />;
 const ReportIcon = () => <Sparkles size={13} />;

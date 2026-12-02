@@ -13,15 +13,17 @@ const SOCKET_URL = getSocketURL();
 
 export const socket = io(SOCKET_URL, {
   autoConnect: false,
+  transports: ["websocket", "polling"],
   auth: (cb) => {
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
     cb({ token });
   },
   reconnection: true,
-  reconnectionAttempts: 5,
-  reconnectionDelay: 3000,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000,
   reconnectionDelayMax: 10000,
-  timeout: 10000,
+  randomizationFactor: 0.5,
+  timeout: 45000,
 });
 
 export default socket;

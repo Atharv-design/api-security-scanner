@@ -11,7 +11,6 @@ const {
   CopilotTrainingPair,
 } = require("./copilot.model");
 const Scan = require("../scans/scan.model");
-const Setting = require("../settings/setting.model");
 const { SYSTEM_PROMPT } = require("./copilot.prompts");
 const { searchWeb, cleanSearchQuery } = require("./search.service");
 const AdmZip = require("adm-zip");
@@ -1586,10 +1585,7 @@ const handleChatRequest = async (req, res) => {
     // 4b2. Gather user few-shot training pairs
     const userTrainings = await CopilotTrainingPair.find({ userId });
 
-    // 4c. Fetch user custom system prompt settings
-    const userSettings = await Setting.findOne({ userId });
-    const promptTemplate =
-      userSettings?.customSystemPrompt?.trim() || SYSTEM_PROMPT;
+    const promptTemplate = SYSTEM_PROMPT;
 
     // 4d. Query security prompt knowledge base dynamically (RAG)
     const kbPromptContext = queryKnowledgeBase(userQuery);

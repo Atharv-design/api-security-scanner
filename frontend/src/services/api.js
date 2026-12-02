@@ -35,8 +35,29 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
+const MAX_RETRIES = 2;
+
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(error)
+  async (error) => {
+    const config = error.config;
+    if (!config) return Promise.reject(error);
+
+    const method = (config.method || "get").toLowerCase();
+    const isAuthSync = config.url?.includes("/auth/google-login");
+    const isRetryableMethod = method === "get" || isAuthSync;
+    const status = error.response?.status;
+    const isTransient = !error.response || status === 502 || status === 503 || status === 504;
+
+    config.__retryCount = config.__retryCount || 0;
+    if (isRetryableMethod && isTransient && config.__retryCount < MAX_RETRIES) {
+      config.__retryCount += 1;
+      const delayMs = config.__retryCount === 1 ? 800 : 1800;
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      return api(config);
+    }
+
+    return Promise.reject(error);
+  },
 );
 export default api;

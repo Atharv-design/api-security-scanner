@@ -1,11 +1,22 @@
-import { useState, useEffect, useRef } from "react";
-import Sidebar from "../components/layouts/Sidebar";
-import ParticleBackground from "../components/layouts/ParticleBackground";
+import { useEffect, useRef, useState } from "react";
+import FloatingNavbar from "../components/layouts/FloatingNavbar";
+import { FlightAirportMap } from "@/components/ui/flightcn-flight-airport";
 import { Outlet, useLocation } from "react-router-dom";
 import SocketProvider from "../sockets/SocketProvider";
 import useSocketEvent from "../sockets/useSocketEvent";
+import api from "../services/api";
 import toast from "react-hot-toast";
-import { Menu, X } from "lucide-react";
+
+const BACKGROUND_ROUTES = [
+  { from: "JFK", to: "LHR", color: "#BC6FF1" },
+  { from: "LHR", to: "DEL", color: "#892CDC" },
+  { from: "DEL", to: "SIN", color: "#BC6FF1" },
+  { from: "SIN", to: "HND", color: "#892CDC" },
+  { from: "BOM", to: "DXB", color: "#BC6FF1" },
+  { from: "GRU", to: "FRA", color: "#892CDC", dashed: true },
+  { from: "SFO", to: "ICN", color: "#BC6FF1" },
+  { from: "DXB", to: "NBO", color: "#892CDC" },
+];
 
 function GlobalSocketListener() {
   useSocketEvent("scan:completed", (data) => {
@@ -34,10 +45,30 @@ export default function MainLayout() {
   const location = useLocation();
   const mainRef = useRef(null);
   const layoutRef = useRef(null);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [apiHealth, setApiHealth] = useState({ ok: null, latencyMs: null });
 
   useEffect(() => {
-    setIsMobileOpen(false);
+    let cancelled = false;
+    const pingHealth = async () => {
+      const start = performance.now();
+      try {
+        const base = api.defaults.baseURL?.replace(/\/api\/?$/, "") || "http://localhost:5000";
+        const res = await fetch(`${base}/health`);
+        const ms = Math.round(performance.now() - start);
+        if (!cancelled) setApiHealth({ ok: res.ok, latencyMs: ms });
+      } catch {
+        if (!cancelled) setApiHealth({ ok: false, latencyMs: null });
+      }
+    };
+    pingHealth();
+    const timer = setInterval(pingHealth, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -59,12 +90,8 @@ export default function MainLayout() {
         return "Threat Intelligence Center";
       case "/reports":
         return "Compliance & Audit Reports";
-      case "/settings":
-        return "System Settings";
       case "/copilot":
         return "AI Security Copilot";
-      case "/queue":
-        return "Task Queue Monitor";
       default:
         return "API Security Console";
     }
@@ -73,57 +100,45 @@ export default function MainLayout() {
   return (
     <SocketProvider>
       <GlobalSocketListener />
-      <ParticleBackground />
       <div
         ref={layoutRef}
+        className="flex h-screen w-screen flex-col overflow-hidden bg-[#000000] md:flex-row"
         style={{
-          height: "100vh",
-          width: "100vw",
-          display: "flex",
-          background: "#030712",
-          overflow: "hidden",
           position: "relative",
         }}
       >
-      {/* Premium glowing background mesh spots */}
+      {/* Blurred Interactive World Map Background (same as LoginPage) */}
       <div
         style={{
           position: "fixed",
-          top: "-15%",
-          left: "15%",
-          width: "45vw",
-          height: "45vw",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%)",
-          filter: "blur(80px)",
+          inset: 0,
           zIndex: 0,
-          pointerEvents: "none",
+          filter: "blur(10px)",
+          transform: "scale(1.06)",
+          opacity: 0.26,
+          pointerEvents: "auto",
         }}
-      />
-      <div
-        style={{
-          position: "fixed",
-          bottom: "-10%",
-          right: "5%",
-          width: "40vw",
-          height: "40vw",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(239, 68, 68, 0.05) 0%, transparent 70%)",
-          filter: "blur(70px)",
-          zIndex: 0,
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Mobile Drawer Overlay Backdrop */}
-      {isMobileOpen && (
-        <div
-          className="sidebar-backdrop"
-          onClick={() => setIsMobileOpen(false)}
+      >
+        <FlightAirportMap
+          routes={BACKGROUND_ROUTES}
+          center={[18, 20]}
+          zoom={1.85}
+          interactive
+          showControls={false}
         />
-      )}
+      </div>
 
-      <Sidebar isMobileOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
+      {/* Dark vignette over blurred map so foreground UI stays crisp */}
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 1,
+          pointerEvents: "none",
+          background:
+            "radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.84) 100%)",
+        }}
+      />
 
       {/* Right Column Container */}
       <div
@@ -134,7 +149,8 @@ export default function MainLayout() {
           height: "100%",
           overflow: "hidden",
           position: "relative",
-          zIndex: 1,
+          zIndex: 2,
+          background: "transparent",
         }}
       >
         {/* Top Navigation Bar Header */}
@@ -142,8 +158,10 @@ export default function MainLayout() {
           style={{
             height: "70px",
             minHeight: "70px",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
-            background: "linear-gradient(90deg, #070d19 0%, #030710 100%)",
+            borderBottom: "1px solid rgba(188, 111, 241, 0.16)",
+            background: "rgba(9, 1, 18, 0.45)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -153,28 +171,8 @@ export default function MainLayout() {
             zIndex: 10,
           }}
         >
-          {/* Left: Hamburger & Dynamic Title */}
+          {/* Left: Dynamic Title */}
           <div style={{ display: "flex", alignItems: "center" }}>
-            <button
-              className="mobile-nav-toggle"
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
-              style={{
-                display: "none",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                color: "#FFF",
-                borderRadius: "8px",
-                padding: "8px",
-                cursor: "pointer",
-                marginRight: "12px",
-              }}
-              aria-label="Toggle Navigation"
-            >
-              {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
             <h2
               style={{
                 fontSize: "18px",
@@ -190,16 +188,21 @@ export default function MainLayout() {
           </div>
 
 
-          {/* Right: Security Status Info */}
-          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-            {/* Status Indicator */}
+          {/* Right: Live API Engine Status */}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
-                background: "rgba(16, 185, 129, 0.05)",
-                border: "1px solid rgba(16, 185, 129, 0.15)",
+                background:
+                  apiHealth.ok === false
+                    ? "rgba(239, 68, 68, 0.1)"
+                    : "rgba(188, 111, 241, 0.08)",
+                border:
+                  apiHealth.ok === false
+                    ? "1px solid rgba(239, 68, 68, 0.3)"
+                    : "1px solid rgba(188, 111, 241, 0.25)",
                 padding: "6px 12px",
                 borderRadius: "8px",
               }}
@@ -209,35 +212,41 @@ export default function MainLayout() {
                   width: "8px",
                   height: "8px",
                   borderRadius: "50%",
-                  background: "#10B981",
-                  boxShadow: "0 0 8px #10B981",
+                  background:
+                    apiHealth.ok === false
+                      ? "#EF4444"
+                      : apiHealth.ok === true
+                        ? "#22C55E"
+                        : "#BC6FF1",
+                  boxShadow:
+                    apiHealth.ok === false
+                      ? "0 0 8px #EF4444"
+                      : apiHealth.ok === true
+                        ? "0 0 8px #22C55E"
+                        : "0 0 8px #BC6FF1",
                   display: "inline-block",
-                  animation: "pulse 2s infinite",
                 }}
               />
               <span
                 style={{
                   fontSize: "11px",
                   fontWeight: "800",
-                  color: "#10B981",
+                  color:
+                    apiHealth.ok === false
+                      ? "#FCA5A5"
+                      : apiHealth.ok === true
+                        ? "#22C55E"
+                        : "#BC6FF1",
                   fontFamily: "monospace",
                   letterSpacing: "0.5px",
                 }}
               >
-                SHIELD://SECURE_MODE
+                {apiHealth.ok === true
+                  ? `API: ONLINE${apiHealth.latencyMs !== null ? ` • ${apiHealth.latencyMs}ms` : ""}`
+                  : apiHealth.ok === false
+                    ? "API: STANDBY"
+                    : "API: CHECKING"}
               </span>
-            </div>
-
-            {/* Engine version */}
-            <div
-              style={{
-                fontSize: "11px",
-                color: "#64748B",
-                fontFamily: "monospace",
-                fontWeight: "700",
-              }}
-            >
-              ENGINE: v2.4.8_ACTIVE
             </div>
           </div>
         </header>
@@ -250,7 +259,7 @@ export default function MainLayout() {
             boxSizing: "border-box",
             overflowY: location.pathname === "/copilot" ? "hidden" : "auto",
             overflowX: "hidden",
-            padding: location.pathname === "/copilot" ? "0" : "16px 20px",
+            padding: location.pathname === "/copilot" ? "0" : "16px 20px 92px",
             minWidth: 0,
             position: "relative",
             background: "transparent",
@@ -262,6 +271,8 @@ export default function MainLayout() {
           <Outlet />
         </main>
       </div>
+
+      <FloatingNavbar />
       </div>
     </SocketProvider>
   );

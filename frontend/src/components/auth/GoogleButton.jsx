@@ -33,7 +33,7 @@ export default function GoogleButton() {
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = "translateY(-2px)";
-        e.currentTarget.style.boxShadow = "0 8px 30px rgba(249,115,22,0.2)";
+        e.currentTarget.style.boxShadow = "0 8px 30px rgba(132, 94, 194, 0.35)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = "translateY(0)";

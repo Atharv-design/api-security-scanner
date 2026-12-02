@@ -2,14 +2,17 @@
 
 /* Color palette */
 :root {
-  --color-primary: hsl(220, 90%, 55%); /* premium blue */
-  --color-primary-dark: hsl(220, 90%, 45%);
-  --color-accent: hsl(160, 70%, 45%); /* for security */
-  --color-surface: rgba(255, 255, 255, 0.08);
-  --color-surface-dark: rgba(0, 0, 0, 0.6);
-  --color-text-primary: hsl(0, 0%, 95%);
-  --color-text-secondary: hsl(0, 0%, 70%);
-  --color-border: rgba(255, 255, 255, 0.12);
+  --color-primary: #892CDC;
+  --color-primary-dark: #52057B;
+  --color-accent: #BC6FF1;
+  --color-danger: #EF4444;
+  --color-slate: #14081E;
+  --color-lavender: #BC6FF1;
+  --color-surface: rgba(82, 5, 123, 0.24);
+  --color-surface-dark: #000000;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #BC6FF1;
+  --color-border: rgba(188, 111, 241, 0.22);
 }
 
 /* Spacing */

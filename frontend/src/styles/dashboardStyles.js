@@ -12,11 +12,11 @@ export const COLORS = {
   darker: "#020617",
   darkGray: "#111827",
   textSecondary: "#64748B",
-  purple: "#8B5CF6",
-  purpleGradient: "#7C3AED",
-  skeleton: "#1e293b",
-  skeletonHighlight: "#334155",
-  borderButton: "#334155",
+  purple: "#892CDC",
+  purpleGradient: "#52057B",
+  skeleton: "rgba(82, 5, 123, 0.28)",
+  skeletonHighlight: "rgba(188, 111, 241, 0.32)",
+  borderButton: "rgba(188, 111, 241, 0.25)",
 };
 
 // ✅ Design Tokens - RGBA Backgrounds

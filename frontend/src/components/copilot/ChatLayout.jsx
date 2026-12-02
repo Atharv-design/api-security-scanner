@@ -219,7 +219,6 @@ export default function ChatLayout({ children }) {
             <span>Scanner</span>
             <span>Model</span>
             <span>Memory</span>
-            <span>Settings</span>
           </div>
         </div>
 

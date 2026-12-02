@@ -104,6 +104,22 @@ export default function useDashboard() {
     fetchDashboard(page);
   }, [fetchDashboard, page]);
 
+  // ✅ Auto-recover from offline/degraded mode when connection returns
+  useEffect(() => {
+    if (!dashboardData?.isOffline) return;
+
+    const retry = () => fetchDashboard(page);
+    const interval = setInterval(retry, 12000);
+    window.addEventListener("online", retry);
+    window.addEventListener("athx-token-updated", retry);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("online", retry);
+      window.removeEventListener("athx-token-updated", retry);
+    };
+  }, [dashboardData?.isOffline, fetchDashboard, page]);
+
   // ✅ Return object
   return {
     dashboardData,

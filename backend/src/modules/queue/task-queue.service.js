@@ -1,8 +1,7 @@
 /**
  * task-queue.service.js (Sprint 65 & 67 — Multi-Task Queue System & Dependency Sequence)
- * Extends task-graph parallel queue processing and sequence dependencies auto-triggering notification.service.js.
+ * Extends task-graph parallel queue processing and sequence dependencies.
  */
-const { dispatchScanNotification } = require("../settings/notification.service");
 
 class TaskQueueService {
   constructor() {
@@ -57,19 +56,10 @@ class TaskQueueService {
       this.runTask(parentTaskId, dep.taskId);
     }
 
-    // If all tasks complete, dispatch completion notification
+    // If all tasks complete, log completion
     const allCompleted = graphState.tasks.every((t) => t.status === "completed");
     if (allCompleted) {
-      console.log(`[TaskQueueService] Task graph ${parentTaskId} completed cleanly. Triggering auto-notification...`);
-      try {
-        await dispatchScanNotification(
-          { scanId: parentTaskId, targetUrl: "Multi-Task Queue System" },
-          "Task Graph Completed",
-          "All queued multi-task workflows finished processing successfully."
-        );
-      } catch (err) {
-        /* notification fallback */
-      }
+      console.log(`[TaskQueueService] Task graph ${parentTaskId} completed cleanly.`);
     }
   }
 

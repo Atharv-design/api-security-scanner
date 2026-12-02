@@ -9,15 +9,18 @@ export const SocketProvider = ({ children }) => {
   const [latency, setLatency] = useState(0);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (currentUser && token) {
-      socket.auth = { token };
-      if (!socket.connected) {
-        socket.connect();
+    const ensureConnected = () => {
+      const token = localStorage.getItem("token");
+      if (currentUser && token) {
+        if (!socket.connected) {
+          socket.connect();
+        }
+      } else if (socket.connected) {
+        socket.disconnect();
       }
-    } else {
-      socket.disconnect();
-    }
+    };
+
+    ensureConnected();
 
     const onConnect = () => {
       setIsConnected(true);
@@ -28,29 +31,40 @@ export const SocketProvider = ({ children }) => {
       setLatency(0);
     };
 
-    const onConnectError = (err) => {
+    const onConnectError = () => {
       setIsConnected(false);
       setLatency(0);
+    };
+
+    const onHeartbeat = (data) => {
+      if (data && data.ts) {
+        const ping = Date.now() - new Date(data.ts).getTime();
+        setLatency(Math.max(0, ping));
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        ensureConnected();
+      }
     };
 
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
     socket.on("connect_error", onConnectError);
-
-    
-    // Listen to system:heartbeat to compute latency
-    socket.on("system:heartbeat", (data) => {
-      if (data && data.ts) {
-        const ping = Date.now() - new Date(data.ts).getTime();
-        setLatency(Math.max(0, ping));
-      }
-    });
+    socket.on("system:heartbeat", onHeartbeat);
+    window.addEventListener("athx-token-updated", ensureConnected);
+    window.addEventListener("online", ensureConnected);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
       socket.off("connect_error", onConnectError);
-      socket.off("system:heartbeat");
+      socket.off("system:heartbeat", onHeartbeat);
+      window.removeEventListener("athx-token-updated", ensureConnected);
+      window.removeEventListener("online", ensureConnected);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [currentUser]);
 

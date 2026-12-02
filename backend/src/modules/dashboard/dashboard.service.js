@@ -1,6 +1,7 @@
 const Scan = require("../scans/scan.model");
 const Vulnerability = require("../vulnerabilities/vulnerability.model");
 const mongoose = require("mongoose");
+const { resolveTargetGeo } = require("../../utils/geoip.util");
 
 // ✅ Fix 2 & 3: Updated imports
 const {
@@ -341,6 +342,12 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
     high: severityDistribution.high,
     medium: severityDistribution.medium,
     low: severityDistribution.low,
+    info: severityDistribution.info,
+    actionableTotal:
+      severityDistribution.critical +
+      severityDistribution.high +
+      severityDistribution.medium +
+      severityDistribution.low,
     total:
       severityDistribution.critical +
       severityDistribution.high +
@@ -422,7 +429,56 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
   const allVulnerabilities = await Vulnerability.find({
     scanId: { $in: userScanIds },
   }).lean();
+
+  // Compute real Triage & MTTR metrics
+  let openCount = 0;
+  let inProgressCount = 0;
+  let resolvedCount = 0;
+  let openCritical = 0;
+  let openHigh = 0;
+  let resolvedDurationSumMs = 0;
+  let resolvedDurationCount = 0;
+
+  const exposureSummary = {
+    authIssues: 0,
+    exposedFiles: 0,
+    misconfigs: 0,
+    injection: 0,
+  };
+
   allVulnerabilities.forEach((v) => {
+    const st = (v.status || "open").toLowerCase();
+    const sev = (v.severity || "").toLowerCase();
+    if (st === "resolved") {
+      resolvedCount += 1;
+      if (v.updatedAt && v.createdAt) {
+        const diff = new Date(v.updatedAt).getTime() - new Date(v.createdAt).getTime();
+        if (diff >= 0) {
+          resolvedDurationSumMs += diff;
+          resolvedDurationCount += 1;
+        }
+      }
+    } else if (st === "in_progress") {
+      inProgressCount += 1;
+    } else {
+      openCount += 1;
+      if (sev === "critical") openCritical += 1;
+      if (sev === "high") openHigh += 1;
+    }
+
+    if (st !== "resolved") {
+      const text = `${v.title || ""} ${v.category || ""} ${v.owasp || ""}`;
+      if (/auth|bola|idor|jwt|token|session|bfla/i.test(text)) {
+        exposureSummary.authIssues += 1;
+      } else if (/\.env|\.git|openapi|swagger|exposed|disclosure/i.test(text)) {
+        exposureSummary.exposedFiles += 1;
+      } else if (/cors|header|ssl|tls|cookie|csp|hsts/i.test(text)) {
+        exposureSummary.misconfigs += 1;
+      } else if (/sql|xss|ssrf|injection|traversal|command|xxe/i.test(text)) {
+        exposureSummary.injection += 1;
+      }
+    }
+
     const owaspStr = String(v.owasp || "").toUpperCase();
     let index = -1;
     for (let i = 1; i <= 10; i++) {
@@ -439,15 +495,124 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
     }
     if (index !== -1) {
       let deduction = 5;
-      if (v.severity?.toLowerCase() === "critical") deduction = 25;
-      else if (v.severity?.toLowerCase() === "high") deduction = 15;
-      else if (v.severity?.toLowerCase() === "medium") deduction = 10;
+      if (sev === "critical") deduction = 25;
+      else if (sev === "high") deduction = 15;
+      else if (sev === "medium") deduction = 10;
       complianceRadarData[index].value = Math.max(
         30,
         complianceRadarData[index].value - deduction,
       );
     }
   });
+
+  const triageSummary = {
+    open: openCount,
+    inProgress: inProgressCount,
+    resolved: resolvedCount,
+    openCritical,
+    openHigh,
+    mttrHours:
+      resolvedDurationCount > 0
+        ? Number((resolvedDurationSumMs / resolvedDurationCount / 3600000).toFixed(1))
+        : null,
+  };
+
+  // Compute real deltas from latest 2 scans
+  const sortedScans = [...scans].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+  const latestS = sortedScans[0];
+  const prevS = sortedScans[1];
+  const realDeltas = {
+    scoreDelta:
+      latestS && prevS
+        ? Math.round((latestS.securityScore || 0) - (prevS.securityScore || 0))
+        : null,
+    criticalDelta:
+      latestS && prevS
+        ? (latestS.criticalCount || 0) - (prevS.criticalCount || 0)
+        : null,
+    findingsDelta:
+      latestS && prevS
+        ? (latestS.totalFindings || 0) - (prevS.totalFindings || 0)
+        : null,
+  };
+
+  // Compute Top Riskiest Targets (latest scan per host, weighted by severity)
+  const hostLatestMap = new Map();
+  sortedScans.forEach((s) => {
+    let host = s.targetUrl || "unknown";
+    try {
+      host = new URL(s.targetUrl).hostname;
+    } catch {
+      // keep raw targetUrl
+    }
+    if (!hostLatestMap.has(host)) {
+      const crit = s.criticalCount || 0;
+      const high = s.highCount || 0;
+      const med = s.mediumCount || 0;
+      const low = s.lowCount || 0;
+      const riskScore = crit * 10 + high * 5 + med * 2 + low;
+      hostLatestMap.set(host, {
+        _id: s._id,
+        host,
+        targetUrl: s.targetUrl,
+        securityScore: s.securityScore ?? 0,
+        grade: s.grade || "F",
+        riskLevel: s.riskLevel || "Low",
+        criticalCount: crit,
+        highCount: high,
+        totalFindings: s.totalFindings || 0,
+        riskScore,
+        targetGeo: s.targetGeo || null,
+        createdAt: s.createdAt,
+      });
+    }
+  });
+  const uniqueHostTargets = Array.from(hostLatestMap.values());
+  const topRiskyTargets = [...uniqueHostTargets]
+    .sort((a, b) => b.riskScore - a.riskScore)
+    .slice(0, 5);
+
+  // Resolve Geo-IP for up to 10 unique scanned targets
+  const targetLocations = await Promise.all(
+    uniqueHostTargets.slice(0, 10).map(async (item) => {
+      let geo = item.targetGeo;
+      if (!geo || !geo.ip || geo.ip === "Unresolved" || typeof geo.lat !== "number") {
+        geo = await resolveTargetGeo(item.targetUrl);
+        if (geo && geo.ip && geo.ip !== "Unresolved" && item._id) {
+          Scan.updateOne({ _id: item._id }, { $set: { targetGeo: geo } }).catch(() => {});
+        }
+      }
+      return {
+        host: item.host,
+        targetUrl: item.targetUrl,
+        securityScore: item.securityScore,
+        grade: item.grade,
+        riskLevel: item.riskLevel,
+        criticalCount: item.criticalCount,
+        highCount: item.highCount,
+        totalFindings: item.totalFindings,
+        lastScannedAt: item.createdAt,
+        ip: geo?.ip || "Unresolved",
+        city: geo?.city || "",
+        region: geo?.region || "",
+        country: geo?.country || "",
+        countryCode: geo?.countryCode || "",
+        lat: typeof geo?.lat === "number" ? geo.lat : null,
+        lon: typeof geo?.lon === "number" ? geo.lon : null,
+        isp: geo?.isp || "",
+        org: geo?.org || "",
+        asn: geo?.asn || "",
+      };
+    }),
+  );
+
+  // Sorted OWASP breakdown for UI widget
+  const owaspBreakdown = Object.entries(owaspDistribution)
+    .map(([category, count]) => ({ category, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
 
   const response = {
     totalScans,
@@ -457,12 +622,18 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
     executiveSummary,
     averageCvss,
     owaspDistribution,
+    owaspBreakdown,
     cweDistribution,
     severityDistribution,
     riskDistribution,
     gradeDistribution,
     topFindings,
     criticalFindings,
+    triageSummary,
+    exposureSummary,
+    realDeltas,
+    topRiskyTargets,
+    targetLocations,
     complianceOverview: {
       score: complianceScore,
       passed,

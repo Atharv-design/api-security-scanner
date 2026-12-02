@@ -26,8 +26,20 @@ const createSocketServer = (httpServer) => {
       credentials: true,
       methods: ["GET", "POST"],
     },
-    pingTimeout: 20000,
-    pingInterval: 20000,
+    pingTimeout: 60000,
+    pingInterval: 25000,
+    connectTimeout: 45000,
+    transports: ["websocket", "polling"],
+    allowUpgrades: true,
+    maxHttpBufferSize: 1e6,
+    connectionStateRecovery: {
+      maxDisconnectionDuration: 2 * 60 * 1000,
+      skipMiddlewares: true,
+    },
+  });
+
+  io.engine.on("connection_error", (err) => {
+    logger.error(`Socket engine connection error (${err.code}): ${err.message}`);
   });
 
   /*
@@ -62,6 +74,10 @@ const createSocketServer = (httpServer) => {
 
     // Register event listeners
     registerSocketEvents(io, socket);
+
+    socket.on("error", (err) => {
+      logger.error(`Socket error (${socket.id}): ${err.message}`);
+    });
 
     // Handle disconnect
     socket.on("disconnect", () => {

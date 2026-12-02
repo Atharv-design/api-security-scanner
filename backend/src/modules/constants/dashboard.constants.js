@@ -1,7 +1,8 @@
 // ✅ Sprint 5.6: Dashboard Constants - Centralized configuration
 
 // Projection constants for MongoDB queries
-const SCAN_FIELDS = "targetUrl securityScore riskLevel grade createdAt";
+const SCAN_FIELDS =
+  "targetUrl securityScore riskLevel grade criticalCount highCount mediumCount lowCount totalFindings targetGeo createdAt";
 
 const LATEST_SCAN_FIELDS =
   "_id targetUrl securityScore grade riskLevel createdAt";

@@ -1,12 +1,19 @@
 const app = require("./src/app");
 const connectDB = require("./src/config/db");
 const env = require("./src/config/env");
-const scheduler = require("./src/modules/scheduler/scheduler.service");
 const {
   getRedisClient,
   isRedisAvailable,
 } = require("./src/queue/redis.client");
 const { startScanWorker } = require("./src/queue/scan.worker");
+
+process.on("unhandledRejection", (reason) => {
+  console.error("⚠️ Unhandled Promise Rejection:", reason);
+});
+
+process.on("uncaughtException", (err) => {
+  console.error("⚠️ Uncaught Exception:", err);
+});
 
 const startServer = async () => {
   try {
@@ -20,9 +27,6 @@ const startServer = async () => {
     externalSources.syncGitHubAdvisories().catch((e) =>
       console.error("GitHub advisory sync failed:", e.message),
     );
-
-    // Start automated background scanner service
-    scheduler.start();
 
     // Bootstrap Redis client (lazy — does not block if Redis is unavailable)
     const redis = getRedisClient();
@@ -42,6 +46,12 @@ const startServer = async () => {
     const http = require("http");
     const { createSocketServer } = require("./src/sockets");
     const server = http.createServer(app);
+
+    // Harden HTTP keep-alive & request timeouts so proxies/browsers don't drop idle or long-running connections
+    server.keepAliveTimeout = 65000;
+    server.headersTimeout = 66000;
+    server.requestTimeout = 180000;
+
     createSocketServer(server);
 
     server.on("error", (err) => {
@@ -58,6 +68,14 @@ const startServer = async () => {
         `⚡ Scan mode: ${isRedisAvailable() ? "BullMQ queue" : "in-process"}`,
       );
     });
+
+    const shutdown = (signal) => {
+      console.log(`🛑 ${signal} received, closing HTTP server gracefully...`);
+      server.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 10000).unref();
+    };
+    process.on("SIGTERM", () => shutdown("SIGTERM"));
+    process.on("SIGINT", () => shutdown("SIGINT"));
   } catch (error) {
     console.error("❌ Server startup failed");
     console.error(error);

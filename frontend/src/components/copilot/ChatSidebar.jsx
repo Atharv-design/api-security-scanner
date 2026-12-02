@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { 
   Plus, Trash2, Archive, Pin, Edit2, Check, X, Search, 
   MessageSquare, Copy, Download, Clock, ChevronRight, 
-  ChevronDown, Folder, Sparkles, Settings, MoreHorizontal,
+  ChevronDown, Folder, Sparkles, MoreHorizontal,
   Command, Hash
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -524,13 +524,6 @@ export default function ChatSidebar({
               <span style={{ fontSize: "10px" }}>{conversations.length} sessions</span>
             </div>
           </div>
-          <button 
-            style={{ background: "none", border: "none", color: THEME.colors.textSubtle, cursor: "pointer", padding: "4px", display: "flex", borderRadius: THEME.radius.sm }}
-            onMouseEnter={(e) => e.currentTarget.style.color = THEME.colors.text}
-            onMouseLeave={(e) => e.currentTarget.style.color = THEME.colors.textSubtle}
-          >
-            <Settings size={14} />
-          </button>
         </div>
       </div>
 

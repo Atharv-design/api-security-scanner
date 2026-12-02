@@ -13,7 +13,6 @@ const Scan = require("../modules/scans/scan.model");
 const Vulnerability = require("../modules/vulnerabilities/vulnerability.model");
 const { createReport } = require("../modules/reports/report.service");
 const scanEmitter = require("../sockets/emitters/scan.emitter");
-const { dispatchScanNotification } = require("../modules/settings/notification.service");
 
 const {
   scanSecurityHeaders,
@@ -318,12 +317,6 @@ const processScanJob = async (job) => {
     await createReport(dbScan, finalFindings);
   } catch (err) {
     console.error("[Worker] Report generation failed:", err.message);
-  }
-
-  try {
-    await dispatchScanNotification(dbScan);
-  } catch (err) {
-    console.error("[Worker] Notification dispatch failed:", err.message);
   }
 
   await job.updateProgress(100);

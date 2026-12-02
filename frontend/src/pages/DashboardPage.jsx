@@ -2,6 +2,7 @@ import VulnerabilityPanel from "../components/dashboard/VulnerabilityPanel";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardKPIs from "../components/dashboard/DashboardKPIs";
 import DashboardCharts from "../components/dashboard/DashboardCharts";
+import TargetGeoMapPanel from "../components/dashboard/TargetGeoMapPanel";
 import DashboardTables from "../components/dashboard/DashboardTables";
 import DashboardLoading from "../components/dashboard/DashboardLoading";
 import DashboardError from "../components/dashboard/DashboardError";
@@ -88,6 +89,10 @@ export default function DashboardPage() {
         setTrendRange={setTrendRange}
         criticalCount={criticalCount}
         criticalFindings={criticalFindings}
+      />
+
+      <TargetGeoMapPanel
+        targetLocations={dashboardData.targetLocations || []}
       />
 
       {/* Tables Section */}

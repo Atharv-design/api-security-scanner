@@ -11,35 +11,12 @@ import ScanExecutionPage from "./pages/ScanExecutionPage";
 import ScanHistoryPage from "./pages/ScanHistoryPage";
 import VulnerabilitiesPage from "./pages/VulnerabilitiesPage";
 import ReportsPage from "./pages/ReportsPage";
-import SettingsPage from "./pages/SettingsPage";
 import CopilotPage from "./pages/CopilotPage";
-import QueueMonitorPage from "./pages/QueueMonitorPage";
 import WorkspacePage from "./pages/WorkspacePage";
 import DownloadsPage from "./pages/DownloadsPage";
 import ApiInventoryPage from "./pages/ApiInventoryPage";
 
-import { useEffect } from "react";
-
 function App() {
-  useEffect(() => {
-    function applyGlobalSettings() {
-      const theme = localStorage.getItem("athx_settings_theme") || "dark_midnight";
-      const accent = localStorage.getItem("athx_settings_accent") || "#F97316";
-      const compact = localStorage.getItem("athx_settings_compact") === "true";
-
-      document.documentElement.setAttribute("data-theme", theme);
-      document.documentElement.style.setProperty("--brand-accent", accent);
-      if (compact) {
-        document.body.classList.add("compact-density");
-      } else {
-        document.body.classList.remove("compact-density");
-      }
-    }
-    applyGlobalSettings();
-    window.addEventListener("athx-settings-updated", applyGlobalSettings);
-    return () => window.removeEventListener("athx-settings-updated", applyGlobalSettings);
-  }, []);
-
   return (
     <BrowserRouter>
       <Toaster 
@@ -83,11 +60,9 @@ function App() {
           <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
           <Route path="/inventory" element={<ApiInventoryPage />} />
           <Route path="/reports" element={<ReportsPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/copilot" element={<CopilotPage />} />
           <Route path="/workspace" element={<WorkspacePage />} />
           <Route path="/downloads" element={<DownloadsPage />} />
-          <Route path="/queue" element={<QueueMonitorPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

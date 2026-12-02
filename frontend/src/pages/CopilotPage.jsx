@@ -8,7 +8,7 @@ import { ChatSidebar } from "../components/copilot/sidebar";
 import { ChatWorkspace } from "../components/copilot/workspace";
 import { ChatWindow, PromptInput } from "../components/copilot/chat";
 import { ContextPanel } from "../components/copilot/panels";
-import { GlobalSettingsModal, CommandPalette } from "../components/copilot/modals";
+import { CommandPalette } from "../components/copilot/modals";
 
 const DEFAULT_MODEL = "gemini";
 const DEFAULT_TEMPERATURE = 0.7;
@@ -68,7 +68,6 @@ export default function CopilotPage() {
   const [contextPanelCollapsed, setContextPanelCollapsed] = useState(false);
 
   // Modals Toggles
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   // 3D Robot Mascot interactive overlays
@@ -233,7 +232,6 @@ export default function CopilotPage() {
       setContextPanelCollapsed(false);
       toast.success("Scanner context panel opened");
     },
-    "settings": () => setIsSettingsOpen(true),
     "clear-chats": () => handleClearAll(),
     "export-pdf": () => {
       if (activeConversationId) {
@@ -975,7 +973,6 @@ export default function CopilotPage() {
 
         {/* Top Header bar */}
         <GlobalTopBar 
-          onOpenSettings={() => setIsSettingsOpen(true)}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
           isScanning={loading}
           activeModel={selectedModel}
@@ -1045,11 +1042,6 @@ export default function CopilotPage() {
         />
 
         {/* Global Action Modals */}
-        <GlobalSettingsModal 
-          isOpen={isSettingsOpen}
-          onClose={() => setIsSettingsOpen(false)}
-        />
-        
         <CommandPalette 
           isOpen={isCommandPaletteOpen}
           onClose={() => setIsCommandPaletteOpen(false)}

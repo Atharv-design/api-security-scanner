@@ -105,6 +105,19 @@ const scanSchema = new mongoose.Schema(
       default: 0,
     },
 
+    targetGeo: {
+      ip: { type: String, default: "" },
+      city: { type: String, default: "" },
+      region: { type: String, default: "" },
+      country: { type: String, default: "" },
+      countryCode: { type: String, default: "" },
+      lat: { type: Number, default: null },
+      lon: { type: Number, default: null },
+      isp: { type: String, default: "" },
+      org: { type: String, default: "" },
+      asn: { type: String, default: "" },
+    },
+
     vulnerabilities: [
       {
         title: String,

@@ -13,10 +13,8 @@ const dashboardRoutes = require("./modules/dashboard/dashboard.routes");
 const vulnerabilityRoutes = require("./modules/vulnerabilities/vulnerability.routes");
 const aiRoutes = require("./modules/ai/ai.routes");
 const reportRoutes = require("./modules/reports/report.routes"); // ✅ Moved to top
-const settingRoutes = require("./modules/settings/setting.routes");
 const copilotRoutes = require("./modules/copilot/copilot.routes");
 const historyRoutes = require("./modules/history/history.routes");
-const queueRoutes = require("./modules/queue/queue.routes");
 const teamRoutes = require("./modules/teams/team.routes");
 const autonomousRoutes = require("./modules/llm/autonomous/autonomous.routes");
 const workflowRoutes = require("./modules/workflows/workflow.routes");
@@ -101,10 +99,8 @@ app.use("/api/vulnerabilities", vulnerabilityRoutes);
 
 app.use("/api/ai", aiRoutes);
 
-app.use("/api/settings", settingRoutes);
 app.use("/api/copilot", copilotRoutes);
 app.use("/api/history", historyRoutes);
-app.use("/api/queue", queueRoutes);
 app.use("/api/teams", teamRoutes);
 app.use("/api/autonomous", autonomousRoutes);
 app.use("/api/workflows", workflowRoutes);
