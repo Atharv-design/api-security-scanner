@@ -24,20 +24,22 @@ const T = {
   success:  "#22C55E",
   successLight: "#4ADE80",
   yellow:   "#FACC15",
-  dark:     "#0F172A",
-  darkAlt:  "#071126",
-  darker:   "#020617",
-  darkGray: "#111827",
-  purple:   "#8B5CF6",
-  purpleGrad: "#7C3AED",
-  border:   "rgba(255,255,255,0.08)",
-  skeleton: "#1e293b",
+  dark:     "#0D0318",
+  darkAlt:  "#0A0212",
+  darker:   "#000000",
+  darkGray: "#12031E",
+  purple:   "#BC6FF1",
+  purpleGrad: "#892CDC",
+  border:   "rgba(188, 111, 241, 0.22)",
+  skeleton: "#1E0833",
 };
 
 const card = (extra = {}) => ({
-  background: "#080c14",
-  border: "1px solid rgba(255,255,255,0.06)",
-  borderRadius: "12px",
+  background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+  border: "1px solid rgba(188, 111, 241, 0.22)",
+  borderRadius: "20px",
   padding: "20px 22px",
   color: T.white,
   ...extra,
@@ -121,7 +123,7 @@ const CSS = `
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   .sh-search-container:focus-within {
-    border-color: rgba(139,92,246,0.3) !important;
+    border-color: rgba(188, 111, 241,0.3) !important;
     background-color: rgba(255,255,255,0.04) !important;
   }
   ::-webkit-scrollbar { width:4px; height:4px; }
@@ -170,7 +172,7 @@ function StatCard({ icon, title, value, trend, trendColor = "#8B5CF6", id = "sc"
       style={{
         position: "relative",
         borderRadius: "16px",
-        background: "linear-gradient(135deg, rgba(15,23,42,0.95), rgba(3,7,18,0.98))",
+        background: "linear-gradient(135deg, rgba(18, 3, 30,0.95), rgba(0, 0, 0,0.98))",
         border: `1px solid ${hovered ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)"}`,
         padding: "22px 24px",
         cursor: "default",
@@ -238,7 +240,7 @@ function StatCard({ icon, title, value, trend, trendColor = "#8B5CF6", id = "sc"
 function StatusBadge({ status }) {
   const m = {
     completed: { color: T.success },
-    running:   { color: "#60A5FA" },
+    running:   { color: "#BC6FF1" },
     failed:    { color: T.critical },
     pending:   { color: T.yellow },
   };
@@ -470,7 +472,7 @@ export default function ScanHistoryPage() {
       id:"k1", icon:<Activity size={20}/>, title:"TOTAL SCANS",
       value: summary?.totalScans ?? totalScans,
       trend: summary?.recentScans ? `+${summary.recentScans}` : null,
-      trendColor:"#60A5FA",
+      trendColor:"#BC6FF1",
       sparkline:"M0 40 C30 36,50 32,80 28 C110 24,130 30,160 22 C190 14,210 26,240 18",
     },
     {
@@ -569,7 +571,7 @@ export default function ScanHistoryPage() {
           ...card({ padding:"24px 34px", textAlign:"center", display:"flex", flexDirection:"column",
             alignItems:"center", justifyContent:"center", minWidth:"160px" }),
           borderColor: `${gradeC}35`,
-          background: "linear-gradient(135deg, rgba(15,23,42,0.95), rgba(3,7,18,0.98))",
+          background: "linear-gradient(135deg, rgba(18, 3, 30,0.95), rgba(0, 0, 0,0.98))",
           boxShadow: `0 10px 30px rgba(0,0,0,0.4), inset 0 0 20px ${gradeC}10`,
           borderRadius: "20px",
           position: "relative",
@@ -603,8 +605,8 @@ export default function ScanHistoryPage() {
         {/* RAG AI insight panel */}
         <div style={{
           ...card({ padding:"24px" }),
-          background: "linear-gradient(135deg, rgba(139,92,246,0.1), rgba(15,23,42,0.95))",
-          borderColor: "rgba(139,92,246,0.22)",
+          background: "linear-gradient(135deg, rgba(188, 111, 241,0.1), rgba(18, 3, 30,0.95))",
+          borderColor: "rgba(188, 111, 241,0.22)",
           borderRadius: "20px",
           boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
         }}>
@@ -612,8 +614,8 @@ export default function ScanHistoryPage() {
             <div style={{ display:"flex", alignItems:"center", gap:"12px" }}>
               <div style={{
                 width:"40px", height:"40px", borderRadius:"12px",
-                background:"rgba(139,92,246,0.15)", display:"flex", alignItems:"center", justifyContent:"center",
-                border:"1px solid rgba(139,92,246,0.3)",
+                background:"rgba(188, 111, 241,0.15)", display:"flex", alignItems:"center", justifyContent:"center",
+                border:"1px solid rgba(188, 111, 241,0.3)",
               }}>
                 <Brain size={18} color={T.purple} />
               </div>
@@ -629,8 +631,8 @@ export default function ScanHistoryPage() {
             <div style={{
               display:"flex", alignItems:"center", gap:"6px",
               padding:"5px 12px", borderRadius:"999px", fontSize:"10px", fontWeight:"800",
-              background:"rgba(139,92,246,0.12)", color:T.purple,
-              border:"1px solid rgba(139,92,246,0.25)",
+              background:"rgba(188, 111, 241,0.12)", color:T.purple,
+              border:"1px solid rgba(188, 111, 241,0.25)",
             }}>
               <span className="queue-pulse-active" style={{ width:"6px", height:"6px", borderRadius:"50%", background:T.purple }} />
               LIVE
@@ -682,7 +684,7 @@ export default function ScanHistoryPage() {
       {trendData.length > 0 && (
         <div style={{
           ...card({ padding: "24px" }),
-          background: "linear-gradient(135deg, rgba(15,23,42,0.95), rgba(3,7,18,0.98))",
+          background: "linear-gradient(135deg, rgba(18, 3, 30,0.95), rgba(0, 0, 0,0.98))",
           borderColor: "rgba(255,255,255,0.08)",
           borderRadius: "20px",
           boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
@@ -730,12 +732,12 @@ export default function ScanHistoryPage() {
         <div style={{
           ...card({ padding:"14px 20px" }),
           borderColor: "rgba(96,165,250,0.15)",
-          background: "#080c14",
+          background: "#0A0212",
           animation: "floatup 0.4s ease",
         }}>
           <div style={{ display:"flex", alignItems:"center", gap:"10px", marginBottom:"12px" }}>
-            <Radio size={14} color="#60A5FA" style={{animation:"blink 1s ease infinite"}}/>
-            <span style={{ color:"#60A5FA", fontSize:"10px", fontWeight:"800", letterSpacing:"1.2px" }}>
+            <Radio size={14} color="#BC6FF1" style={{animation:"blink 1s ease infinite"}}/>
+            <span style={{ color:"#BC6FF1", fontSize:"10px", fontWeight:"800", letterSpacing:"1.2px" }}>
               LIVE ACTIVE SCANS
             </span>
           </div>
@@ -751,11 +753,11 @@ export default function ScanHistoryPage() {
                 <div style={{
                   height:"100%", borderRadius:"2px",
                   width:`${sc.progress||0}%`,
-                  background:`linear-gradient(90deg,#60A5FA,${T.purple})`,
+                  background:`linear-gradient(90deg,#BC6FF1,${T.purple})`,
                   transition:"width 0.5s ease",
                 }}/>
               </div>
-              <span style={{ color:"#60A5FA", fontSize:"11px", fontWeight:"700", flexShrink:0 }}>
+              <span style={{ color:"#BC6FF1", fontSize:"11px", fontWeight:"700", flexShrink:0 }}>
                 {sc.progress||0}%
               </span>
             </div>
@@ -763,7 +765,7 @@ export default function ScanHistoryPage() {
         </div>
       )}
       <div style={{
-        background: "#080c14",
+        background: "#0A0212",
         border: "1px solid rgba(255,255,255,0.08)",
         borderRadius: "16px",
         overflow: "hidden",
@@ -778,10 +780,10 @@ export default function ScanHistoryPage() {
               <button key={f} className="sh-btn sh-filter-pill"
                 onClick={() => { setActiveFilter(f); setPage(1); }}
                 style={{
-                  border: activeFilter===f ? "1px solid rgba(139,92,246,.5)" : "1px solid rgba(255,255,255,.07)",
-                  background: activeFilter===f ? "rgba(139,92,246,.15)" : "rgba(255,255,255,0.02)",
+                  border: activeFilter===f ? "1px solid rgba(188, 111, 241,.5)" : "1px solid rgba(255,255,255,.07)",
+                  background: activeFilter===f ? "rgba(188, 111, 241,.15)" : "rgba(255,255,255,0.02)",
                   color: activeFilter===f ? T.purple : T.dimmed,
-                  boxShadow: activeFilter===f ? "0 0 14px rgba(139,92,246,0.2)" : "none",
+                  boxShadow: activeFilter===f ? "0 0 14px rgba(188, 111, 241,0.2)" : "none",
                 }}>
                 {f==="all" ? `All ${totalScans>0?`(${totalScans})`:""}`  : f.charAt(0).toUpperCase()+f.slice(1)}
               </button>
@@ -903,7 +905,7 @@ export default function ScanHistoryPage() {
                   ? "linear-gradient(90deg, #F97316, #EF4444)" 
                   : risk >= 5 
                     ? "linear-gradient(90deg, #F59E0B, #F97316)" 
-                    : "linear-gradient(90deg, #10B981, #06B6D4)";
+                    : "linear-gradient(90deg, #10B981, #892CDC)";
                 const riskShadow = risk >= 8 
                   ? "0 0 8px rgba(239, 68, 68, 0.5)" 
                   : risk >= 5 
@@ -934,7 +936,7 @@ export default function ScanHistoryPage() {
                         <div style={{height:"2px",background:"rgba(255,255,255,.04)",borderRadius:"1px",
                           marginTop:"6px",overflow:"hidden",width:"100px"}}>
                           <div style={{height:"100%",width:`${sc.progress||30}%`,
-                            background:`linear-gradient(90deg,#60A5FA,${T.purple})`,transition:"width 0.5s"}}/>
+                            background:`linear-gradient(90deg,#BC6FF1,${T.purple})`,transition:"width 0.5s"}}/>
                         </div>
                       )}
                     </td>
@@ -1058,8 +1060,8 @@ export default function ScanHistoryPage() {
               return (
                 <button key={p} onClick={()=>setPage(p)}
                   style={{width:"32px",height:"32px",borderRadius:"8px",fontSize:"12px",fontWeight:"700",
-                    border:page===p?"1px solid rgba(139,92,246,0.3)":"1px solid rgba(255,255,255,0.08)",
-                    background:page===p?"rgba(139,92,246,0.1)":"rgba(255,255,255,0.02)",
+                    border:page===p?"1px solid rgba(188, 111, 241,0.3)":"1px solid rgba(255,255,255,0.08)",
+                    background:page===p?"rgba(188, 111, 241,0.1)":"rgba(255,255,255,0.02)",
                     color:page===p?"#A78BFA":T.muted,cursor:"pointer",
                     transition:"background 0.15s ease, border-color 0.15s ease"}}>
                   {p}
