@@ -1,4 +1,64 @@
 const axios = require("axios");
+const { execFile } = require("child_process");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { promisify } = require("util");
+const { isBlockedHost } = require("../security/safe-http.client");
+
+const execFileAsync = promisify(execFile);
+const LOCAL_KATANA_BIN = path.resolve(__dirname, "../../../tools/katana/v1.9.0/katana.exe");
+
+/**
+ * Run ProjectDiscovery Katana for deep JS-aware endpoint crawling when available.
+ * Fails gracefully so the primary axios crawler is never disrupted.
+ */
+async function runKatanaCrawl(targetUrl, origin, addEndpoint) {
+  try {
+    const parsed = new URL(origin);
+    if (isBlockedHost(parsed.hostname, false)) return;
+  } catch {
+    return;
+  }
+
+  const katanaBin = process.env.KATANA_BIN || (fs.existsSync(LOCAL_KATANA_BIN) ? LOCAL_KATANA_BIN : null);
+  if (!katanaBin) return;
+
+  try {
+    const { stdout } = await execFileAsync(
+      katanaBin,
+      ["-u", targetUrl, "-d", "2", "-jc", "-silent", "-jsonl", "-timeout", "8", "-c", "10"],
+      {
+        timeout: 25000,
+        maxBuffer: 5 * 1024 * 1024,
+        env: { ...process.env, HOME: os.tmpdir(), APPDATA: os.tmpdir(), LOCALAPPDATA: os.tmpdir() },
+      },
+    );
+
+    if (!stdout) return;
+    const lines = stdout.split(/\r?\n/).filter(Boolean);
+    for (const line of lines) {
+      let endpointUrl = "";
+      let method = "GET";
+      try {
+        const entry = JSON.parse(line);
+        endpointUrl = entry?.request?.endpoint || entry?.endpoint || entry?.url || "";
+        method = entry?.request?.method || entry?.method || "GET";
+      } catch {
+        endpointUrl = line.trim();
+      }
+      if (!endpointUrl) continue;
+
+      if (endpointUrl.startsWith(origin)) {
+        addEndpoint(endpointUrl.replace(origin, "") || "/", method, "Katana Crawler");
+      } else if (endpointUrl.startsWith("/")) {
+        addEndpoint(endpointUrl, method, "Katana Crawler");
+      }
+    }
+  } catch (err) {
+    console.warn("[WebCrawler] Katana crawl skipped/failed:", err.message);
+  }
+}
 
 /**
  * Smart HTTP Method Inferrer Engine.
@@ -141,6 +201,9 @@ const crawlTarget = async (targetUrl) => {
       }
     }
   } catch (e) {}
+
+  // 2b. Deep JS-aware crawl via Katana (if installed)
+  await runKatanaCrawl(targetUrl, origin, addEndpoint);
 
   // 3. Fallbacks if site returned minimal endpoints
   if (uniquePaths.size === 0) {

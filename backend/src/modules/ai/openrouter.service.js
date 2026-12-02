@@ -5,6 +5,7 @@ const config = require("../../config/env");
 const SECURITY_PROMPT = require("../../prompts/security-analysis.prompt");
 
 const OUTPUT_SCHEMA = require("./output.schema");
+const { enrichVulnerabilityIntelligence } = require("../threat-intel/epss-kev.service");
 
 const getRelevantReferences = (vuln) => {
   const title = (vuln?.title || "").toLowerCase();
@@ -274,6 +275,13 @@ We recommend implementing the following defense-in-depth measures:
 };
 
 const analyzeWithAI = async (vulnerability) => {
+  let intel = null;
+  try {
+    intel = await enrichVulnerabilityIntelligence(vulnerability);
+  } catch (intelErr) {
+    console.warn("[ai] Vulnerability intelligence enrichment skipped:", intelErr.message);
+  }
+
   try {
     const llmRegistry = require("../llm/llm.registry");
     const adapter = llmRegistry.getAdapter("gemini"); // Target Gemini Flash / Groq LLM Engine
@@ -303,6 +311,9 @@ Respond strictly with a JSON object following this exact schema structure:
 
 Finding details:
 ${JSON.stringify(vulnerability, null, 2)}
+
+Enriched Vulnerability Intelligence (NVD / CVE / CWE / OWASP API Top 10 2023 / EPSS / CISA KEV):
+${JSON.stringify(intel || {}, null, 2)}
 `;
 
     const res = await adapter.generate([{ role: "user", content: prompt }], { temperature: 0.2 });
@@ -314,12 +325,22 @@ ${JSON.stringify(vulnerability, null, 2)}
       content = content.split("```")[1].split("```")[0].trim();
     }
 
-    // Validate JSON structure
-    JSON.parse(content);
-    return content;
+    // Validate JSON structure and attach deterministic intelligence metadata
+    const parsed = JSON.parse(content);
+    if (intel) {
+      parsed.intelligence = intel;
+    }
+    return JSON.stringify(parsed);
   } catch (error) {
     console.warn("⚠️ Primary LLM Engine analysis failed/returned invalid format. Generating fallback security report.", error.message);
-    return generateLocalSecurityReport(vulnerability);
+    const fallback = JSON.parse(generateLocalSecurityReport(vulnerability));
+    if (intel) {
+      fallback.intelligence = intel;
+      if (intel.owaspApi2023) {
+        fallback.owaspContext = `${intel.owaspApi2023} (${fallback.metadata?.cwe || intel.cwe})`;
+      }
+    }
+    return JSON.stringify(fallback, null, 2);
   }
 };
 

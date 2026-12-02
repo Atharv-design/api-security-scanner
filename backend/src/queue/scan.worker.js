@@ -49,6 +49,14 @@ const {
 const {
   scanExposedFiles,
 } = require("../modules/scanner/exposed-files.scanner");
+const { scanNuclei } = require("../modules/scanner/nuclei.scanner");
+const { scanArjun } = require("../modules/scanner/arjun.scanner");
+const { scanSchemathesis } = require("../modules/scanner/schemathesis.scanner");
+const { scanSubfinder, scanDnsx, scanHttpx } = require("../modules/scanner/attack-surface-pd.scanner");
+const { scanZAP } = require("../modules/scanner/zap.scanner");
+const { scanNaabu } = require("../modules/scanner/naabu.scanner");
+const { scanRESTler } = require("../modules/scanner/restler.scanner");
+const { scanContractAudit } = require("../modules/scanner/contract-audit.scanner");
 
 const QUEUE_NAME = "scan-queue";
 const WORKER_SCAN_PROFILES = {
@@ -70,6 +78,16 @@ const WORKER_SCAN_PROFILES = {
     { name: "path-traversal", fn: scanPathTraversal, needsTargetUrl: true },
     { name: "command-injection", fn: scanCommandInjection, needsTargetUrl: true },
     { name: "exposed-files", fn: scanExposedFiles, needsTargetUrl: true },
+    { name: "nuclei", fn: scanNuclei, needsTargetUrl: true },
+    { name: "arjun", fn: scanArjun, needsTargetUrl: true },
+    { name: "schemathesis", fn: scanSchemathesis, needsTargetUrl: true },
+    { name: "subfinder", fn: scanSubfinder, needsTargetUrl: true },
+    { name: "dnsx", fn: scanDnsx, needsTargetUrl: true },
+    { name: "httpx", fn: scanHttpx, needsTargetUrl: true },
+    { name: "zap", fn: scanZAP, needsTargetUrl: true },
+    { name: "naabu", fn: scanNaabu, needsTargetUrl: true },
+    { name: "restler", fn: scanRESTler, needsTargetUrl: true },
+    { name: "contract-audit", fn: scanContractAudit, needsTargetUrl: true },
   ],
   "API Vulnerability Audit": [
     { name: "jwt", fn: scanJWT },
@@ -81,6 +99,16 @@ const WORKER_SCAN_PROFILES = {
     { name: "xss", fn: scanXSS, needsTargetUrl: true },
     { name: "path-traversal", fn: scanPathTraversal, needsTargetUrl: true },
     { name: "command-injection", fn: scanCommandInjection, needsTargetUrl: true },
+    { name: "nuclei", fn: scanNuclei, needsTargetUrl: true },
+    { name: "arjun", fn: scanArjun, needsTargetUrl: true },
+    { name: "schemathesis", fn: scanSchemathesis, needsTargetUrl: true },
+    { name: "subfinder", fn: scanSubfinder, needsTargetUrl: true },
+    { name: "dnsx", fn: scanDnsx, needsTargetUrl: true },
+    { name: "httpx", fn: scanHttpx, needsTargetUrl: true },
+    { name: "zap", fn: scanZAP, needsTargetUrl: true },
+    { name: "naabu", fn: scanNaabu, needsTargetUrl: true },
+    { name: "restler", fn: scanRESTler, needsTargetUrl: true },
+    { name: "contract-audit", fn: scanContractAudit, needsTargetUrl: true },
   ],
   "Quick Header Verification": [
     { name: "security-header", fn: scanSecurityHeaders },

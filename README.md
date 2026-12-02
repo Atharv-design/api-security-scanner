@@ -70,6 +70,7 @@ The core of ATHX — **52 specialized Dynamic Application Security Testing probe
 | **Network** | SSL/TLS Config, Redis Exposure, Cloud Metadata, Subdomain Takeover, Rate Limiting |
 | **API Specific** | GraphQL Introspection, gRPC Security, WebSockets, API Versioning, Cookie Security |
 | **Discovery** | Attack Surface Mapping, Endpoint Risk Scoring, Directory Bruteforce, Tech Fingerprinting |
+| **External Discovery & DAST** | Katana (JS crawl), Arjun (hidden params), Subfinder, dnsx, httpx, Naabu/TCP port check, Nuclei, Schemathesis, OpenAPI Contract Audit (42Crunch-style/`42c`), OWASP ZAP (`ZAP_API_URL`), RESTler (`RESTLER_BIN`) |
 
 ```
 Every finding includes:
@@ -90,6 +91,8 @@ Every finding includes:
 | 🟠 **Shodan** | Open ports, exposed services, host-level CVEs | Catalog |
 | 🟢 **VirusTotal** | Domain/URL/IP malware & reputation (70+ engines) | Catalog |
 | 🔵 **NVD NIST** | Authoritative CVSS v3.1 for every CVE (background) | — |
+| 🟣 **EPSS & CISA KEV** | Exploitation probability (`api.first.org`) & active-exploitation catalog (`cisa.gov`) | Graceful skip |
+| 🛡️ **OWASP API Top 10 (2023)** | Automatic `API1:2023`–`API10:2023` & CWE classification for AI analysis | Catalog mapping |
 | 📁 **Internal Catalog** | 8,137+ entries — instant, always available | Primary fallback |
 
 **New Endpoints:**

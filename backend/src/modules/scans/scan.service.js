@@ -66,6 +66,14 @@ const {
   scanCommandInjection,
 } = require("../scanner/command-injection.scanner");
 const { scanExposedFiles } = require("../scanner/exposed-files.scanner");
+const { scanNuclei } = require("../scanner/nuclei.scanner");
+const { scanArjun } = require("../scanner/arjun.scanner");
+const { scanSchemathesis } = require("../scanner/schemathesis.scanner");
+const { scanSubfinder, scanDnsx, scanHttpx } = require("../scanner/attack-surface-pd.scanner");
+const { scanZAP } = require("../scanner/zap.scanner");
+const { scanNaabu } = require("../scanner/naabu.scanner");
+const { scanRESTler } = require("../scanner/restler.scanner");
+const { scanContractAudit } = require("../scanner/contract-audit.scanner");
 
 // ✅ FIX 2: Added random suffix to prevent duplicate scanIds
 const activeScans = new Map();
@@ -201,6 +209,16 @@ const SCAN_PROFILES = {
     { name: "xpath-injection", fn: scanXPathInjection, needsTargetUrl: true },
     { name: "grpc-security", fn: scanGRPCSecurity, needsTargetUrl: true },
     { name: "redis-exposure", fn: scanRedisExposure, needsTargetUrl: true },
+    { name: "nuclei", fn: scanNuclei, needsTargetUrl: true },
+    { name: "arjun", fn: scanArjun, needsTargetUrl: true },
+    { name: "schemathesis", fn: scanSchemathesis, needsTargetUrl: true },
+    { name: "subfinder", fn: scanSubfinder, needsTargetUrl: true },
+    { name: "dnsx", fn: scanDnsx, needsTargetUrl: true },
+    { name: "httpx", fn: scanHttpx, needsTargetUrl: true },
+    { name: "zap", fn: scanZAP, needsTargetUrl: true },
+    { name: "naabu", fn: scanNaabu, needsTargetUrl: true },
+    { name: "restler", fn: scanRESTler, needsTargetUrl: true },
+    { name: "contract-audit", fn: scanContractAudit, needsTargetUrl: true },
   ],
   "API Vulnerability Audit": [
     { name: "openapi", fn: scanOpenAPI },
@@ -225,6 +243,16 @@ const SCAN_PROFILES = {
     { name: "grpc-security", fn: scanGRPCSecurity, needsTargetUrl: true },
     { name: "ldap-injection", fn: scanLDAPInjection, needsTargetUrl: true },
     { name: "xpath-injection", fn: scanXPathInjection, needsTargetUrl: true },
+    { name: "nuclei", fn: scanNuclei, needsTargetUrl: true },
+    { name: "arjun", fn: scanArjun, needsTargetUrl: true },
+    { name: "schemathesis", fn: scanSchemathesis, needsTargetUrl: true },
+    { name: "subfinder", fn: scanSubfinder, needsTargetUrl: true },
+    { name: "dnsx", fn: scanDnsx, needsTargetUrl: true },
+    { name: "httpx", fn: scanHttpx, needsTargetUrl: true },
+    { name: "zap", fn: scanZAP, needsTargetUrl: true },
+    { name: "naabu", fn: scanNaabu, needsTargetUrl: true },
+    { name: "restler", fn: scanRESTler, needsTargetUrl: true },
+    { name: "contract-audit", fn: scanContractAudit, needsTargetUrl: true },
   ],
   "Quick Header Verification": [
     { name: "security-header", fn: scanSecurityHeaders },
