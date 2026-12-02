@@ -16,6 +16,7 @@ function DashboardTables({
   fetchScanDetails,
   selectedSeverity,
   setSelectedSeverity,
+  activeHost,
 }) {
   return (
     <div className="dashboard-tables-grid" style={styles.gridTables}>
@@ -37,7 +38,7 @@ function DashboardTables({
         setSelectedSeverity={setSelectedSeverity}
       />
 
-      <LiveThreatFeed />
+      <LiveThreatFeed activeHost={activeHost} />
     </div>
   );
 }

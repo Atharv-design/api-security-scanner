@@ -10,16 +10,18 @@ import {
 } from "@/components/ui/flightcn-flight-airport";
 import { Globe, MapPin, Server, ShieldAlert, Network, Compass, Lock, RotateCw } from "lucide-react";
 
+const WORLD_ZOOM = 1.45;
+
 function MapFlyController({ selected }) {
   const { map, isLoaded } = useMap();
 
   useEffect(() => {
     if (!map || !isLoaded || !selected) return;
     if (typeof selected.lon === "number" && typeof selected.lat === "number") {
-      map.flyTo({
+      map.easeTo({
         center: [selected.lon, selected.lat],
-        zoom: 4.2,
-        duration: 900,
+        zoom: WORLD_ZOOM,
+        duration: 600,
         essential: true,
       });
     }
@@ -38,9 +40,18 @@ function getPinColor(target) {
   return "#BC6FF1";
 }
 
-function TargetGeoMapPanel({ targetLocations = [] }) {
+function TargetGeoMapPanel({ targetLocations = [], activeHost = null }) {
   const navigate = useNavigate();
-  const [selectedHost, setSelectedHost] = useState(null);
+  const [manualSelection, setManualSelection] = useState(null);
+
+  const selectedHost =
+    manualSelection && manualSelection.forActive === activeHost
+      ? manualSelection.host
+      : activeHost;
+
+  const setSelectedHost = (host) => {
+    setManualSelection({ forActive: activeHost, host });
+  };
 
   const mappableTargets = useMemo(
     () =>
@@ -145,8 +156,15 @@ function TargetGeoMapPanel({ targetLocations = [] }) {
             background: "#000000",
           }}
         >
-          <GeoMap theme="dark" center={initialCenter} zoom={mappableTargets.length ? 2.4 : 1.6}>
-            <MapControls showZoom showLocate={false} position="bottom-right" />
+          <GeoMap
+            theme="dark"
+            center={initialCenter}
+            zoom={WORLD_ZOOM}
+            minZoom={1}
+            maxZoom={1.7}
+            scrollZoom={false}
+          >
+            <MapControls showZoom={false} showLocate={false} position="bottom-right" />
             <MapFlyController selected={selectedTarget} />
 
             {mappableTargets.map((target) => {

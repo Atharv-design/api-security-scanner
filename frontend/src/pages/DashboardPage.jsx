@@ -8,7 +8,17 @@ import DashboardLoading from "../components/dashboard/DashboardLoading";
 import DashboardError from "../components/dashboard/DashboardError";
 import useDashboard from "../hooks/useDashboard";
 import { styles } from "../styles/dashboardStyles";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+
+function normalizeHost(url) {
+  if (!url) return "";
+  try {
+    const withProto = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    return new URL(withProto).hostname.toLowerCase();
+  } catch {
+    return String(url).replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+  }
+}
 
 export default function DashboardPage() {
   const {
@@ -36,6 +46,105 @@ export default function DashboardPage() {
 
   // ✅ Active severity filter (ye local rahega)
   const [selectedSeverity, setSelectedSeverity] = useState("all");
+
+  const activeScan = useMemo(() => {
+    return (
+      selectedScan ||
+      dashboardData?.latestScans?.[0] ||
+      dashboardData?.targetLocations?.[0] ||
+      null
+    );
+  }, [selectedScan, dashboardData]);
+
+  const activeHost = useMemo(() => {
+    return normalizeHost(activeScan?.host || activeScan?.targetUrl);
+  }, [activeScan]);
+
+  const selectedSeverityDistribution = useMemo(() => {
+    if (!activeScan) {
+      return dashboardData?.severityDistribution || {
+        critical: 0,
+        high: 0,
+        medium: 0,
+        low: 0,
+        info: 0,
+      };
+    }
+
+    const vulns = activeScan.vulnerabilities || [];
+    if (vulns.length > 0) {
+      const counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+      vulns.forEach((v) => {
+        const sev = (v.severity || "").toLowerCase();
+        if (sev in counts) counts[sev] += 1;
+      });
+      return counts;
+    }
+
+    return {
+      critical: activeScan.criticalCount || 0,
+      high: activeScan.highCount || 0,
+      medium: activeScan.mediumCount || 0,
+      low: activeScan.lowCount || 0,
+      info: activeScan.infoCount || 0,
+    };
+  }, [activeScan, dashboardData]);
+
+  const selectedCriticalFindings = useMemo(() => {
+    if (!activeScan) return criticalFindings;
+
+    const vulns = activeScan.vulnerabilities || [];
+    if (vulns.length > 0) {
+      return vulns
+        .filter((v) => {
+          const sev = (v.severity || "").toLowerCase();
+          return sev === "critical" || sev === "high";
+        })
+        .sort((a, b) => {
+          const rank = (s) => ((s || "").toLowerCase() === "critical" ? 0 : 1);
+          return rank(a.severity) - rank(b.severity);
+        });
+    }
+
+    if (!activeHost) return criticalFindings;
+    return criticalFindings.filter(
+      (f) => normalizeHost(f.targetUrl) === activeHost,
+    );
+  }, [activeScan, activeHost, criticalFindings]);
+
+  const selectedCriticalCount = useMemo(() => {
+    if (!activeScan) return criticalCount;
+    const vulns = activeScan.vulnerabilities || [];
+    if (vulns.length > 0) {
+      return vulns.filter(
+        (v) => (v.severity || "").toLowerCase() === "critical",
+      ).length;
+    }
+    return activeScan.criticalCount ?? 0;
+  }, [activeScan, criticalCount]);
+
+  const selectedSecurityTrend = useMemo(() => {
+    if (!activeScan) return dashboardData?.securityTrend || [];
+
+    const matchingScans = (dashboardData?.latestScans || [])
+      .filter((s) => normalizeHost(s.targetUrl) === activeHost)
+      .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+      .map((s) => ({
+        date: s.createdAt,
+        score: Math.max(0, Math.min(100, Math.round(s.securityScore ?? 0))),
+      }));
+
+    if (matchingScans.length >= 2) {
+      return matchingScans;
+    }
+
+    const basePoint = matchingScans[0] || {
+      date: activeScan.createdAt || activeScan.lastScannedAt || new Date().toISOString(),
+      score: Math.max(0, Math.min(100, Math.round(activeScan.securityScore ?? 0))),
+    };
+    const prevDate = new Date(new Date(basePoint.date).getTime() - 24 * 60 * 60 * 1000).toISOString();
+    return [{ date: prevDate, score: basePoint.score }, basePoint];
+  }, [activeScan, activeHost, dashboardData]);
 
   if (loading) {
     return <DashboardLoading />;
@@ -90,22 +199,23 @@ export default function DashboardPage() {
 
       {/* Charts Section */}
       <DashboardCharts
-        securityTrend={dashboardData.securityTrend}
-        severityDistribution={dashboardData.severityDistribution}
+        securityTrend={selectedSecurityTrend}
+        severityDistribution={selectedSeverityDistribution}
         trendRange={trendRange}
         setTrendRange={setTrendRange}
-        criticalCount={criticalCount}
-        criticalFindings={criticalFindings}
+        criticalCount={selectedCriticalCount}
+        criticalFindings={selectedCriticalFindings}
       />
 
       <TargetGeoMapPanel
         targetLocations={dashboardData.targetLocations || []}
+        activeHost={activeHost}
       />
 
       {/* Tables Section */}
       <DashboardTables
         latestScans={dashboardData.latestScans}
-        criticalFindings={criticalFindings}
+        criticalFindings={selectedCriticalFindings}
         handleVulnerabilityClick={handleVulnerabilityClick}
         complianceOverview={dashboardData.complianceOverview}
         complianceData={complianceData}
@@ -119,6 +229,7 @@ export default function DashboardPage() {
 
         selectedSeverity={selectedSeverity}
         setSelectedSeverity={setSelectedSeverity}
+        activeHost={activeHost}
       />
 
       {/* Vulnerability Panel */}

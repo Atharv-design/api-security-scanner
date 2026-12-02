@@ -68,10 +68,14 @@ function humanizeThreatLog(log) {
   };
 }
 
-export default function LiveThreatFeed() {
+export default function LiveThreatFeed({ activeHost = "" }) {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const logContainerRef = useRef(null);
+
+  const visibleLogs = activeHost
+    ? logs.filter((l) => String(l.text || "").toLowerCase().includes(activeHost.toLowerCase()))
+    : logs;
 
   useEffect(() => {
     let cancelled = false;
@@ -237,12 +241,14 @@ export default function LiveThreatFeed() {
           paddingRight: "4px",
         }}
       >
-        {logs.length === 0 ? (
+        {visibleLogs.length === 0 ? (
           <div style={{ color: "#94A3B8", fontSize: "12.5px", textAlign: "center", margin: "auto" }}>
-            No recent security alerts. Start a scan to see plain-English updates here.
+            {activeHost
+              ? `No recent security alerts for ${activeHost}.`
+              : "No recent security alerts. Start a scan to see plain-English updates here."}
           </div>
         ) : (
-          logs.map((log) => {
+          visibleLogs.map((log) => {
             const parsed = humanizeThreatLog(log);
             return (
               <div
