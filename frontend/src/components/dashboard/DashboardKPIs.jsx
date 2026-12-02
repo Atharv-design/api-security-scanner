@@ -3,9 +3,35 @@ import StatCard from "./StatCard";
 import { ShieldCheck, AlertTriangle, ShieldAlert, Layers, Activity, Hash, Globe } from "lucide-react";
 import { styles } from "../../styles/dashboardStyles";
 
+function normalizeHost(url) {
+  if (!url) return "";
+  try {
+    const withProto = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    return new URL(withProto).hostname.toLowerCase();
+  } catch {
+    return String(url).replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+  }
+}
+
 function DashboardKPIs({ dashboardData, selectedScan, onSelectScan }) {
-  const scans = useMemo(() => dashboardData?.latestScans || [], [dashboardData]);
-  const activeScan = selectedScan || scans[0] || null;
+  const uniqueWebsites = useMemo(() => {
+    const map = new Map();
+    const candidates = [
+      ...(dashboardData?.latestScans || []),
+      ...(dashboardData?.targetLocations || []),
+    ];
+    candidates.forEach((s) => {
+      if (!s?._id) return;
+      const host = normalizeHost(s.host || s.targetUrl);
+      if (!host) return;
+      if (!map.has(host)) {
+        map.set(host, { ...s, host });
+      }
+    });
+    return Array.from(map.values());
+  }, [dashboardData]);
+
+  const activeScan = selectedScan || uniqueWebsites[0] || null;
 
   const computedCounts = useMemo(() => {
     const vulns = activeScan?.vulnerabilities || [];
@@ -99,11 +125,11 @@ function DashboardKPIs({ dashboardData, selectedScan, onSelectScan }) {
           </span>
         </div>
 
-        {scans.length > 0 && (
+        {uniqueWebsites.length > 0 && (
           <select
-            value={activeScan?._id || ""}
+            value={uniqueWebsites.find((w) => w.host === activeHost)?._id || activeScan?._id || ""}
             onChange={(e) => {
-              const found = scans.find((s) => s._id === e.target.value);
+              const found = uniqueWebsites.find((s) => s._id === e.target.value);
               if (found && onSelectScan) onSelectScan(found);
             }}
             style={{
@@ -119,14 +145,11 @@ function DashboardKPIs({ dashboardData, selectedScan, onSelectScan }) {
               maxWidth: "280px",
             }}
           >
-            {scans.map((s) => {
-              const host = s.targetUrl?.replace(/^https?:\/\//i, "") || s.scanId;
-              return (
-                <option key={s._id} value={s._id}>
-                  {host} ({s.securityScore ?? 0}%)
-                </option>
-              );
-            })}
+            {uniqueWebsites.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.host} ({s.securityScore ?? 0}%)
+              </option>
+            ))}
           </select>
         )}
       </div>

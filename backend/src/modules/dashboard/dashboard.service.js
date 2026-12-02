@@ -549,6 +549,7 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
         }
       }
       return {
+        _id: item._id,
         host: item.host,
         targetUrl: item.targetUrl,
         securityScore: item.securityScore,
