@@ -81,19 +81,25 @@ export default function MainLayout() {
   const getPageTitle = (path) => {
     switch (path) {
       case "/":
-        return "Dashboard Console";
-      case "/scans":
-        return "Vulnerability Scanner";
-      case "/history":
-        return "Scan History Ledger";
+        return "Overview";
+      case "/targets":
+        return "Targets & Assets";
+      case "/inventory":
+        return "API Discovery";
       case "/vulnerabilities":
-        return "Threat Intelligence Center";
+        return "Vulnerability Management";
+      case "/scans":
+        return "Security Testing";
+      case "/history":
+        return "Scan History";
       case "/reports":
-        return "Compliance & Audit Reports";
+        return "Reports & Evidence";
+      case "/settings":
+        return "Settings";
       case "/copilot":
         return "AI Security Copilot";
       default:
-        return "API Security Console";
+        return "API Security Scanner";
     }
   };
 

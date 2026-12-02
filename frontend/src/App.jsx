@@ -15,6 +15,8 @@ import CopilotPage from "./pages/CopilotPage";
 import WorkspacePage from "./pages/WorkspacePage";
 import DownloadsPage from "./pages/DownloadsPage";
 import ApiInventoryPage from "./pages/ApiInventoryPage";
+import TargetsAssetsPage from "./pages/TargetsAssetsPage";
+import SettingsPage from "./pages/SettingsPage";
 
 function App() {
   return (
@@ -59,7 +61,9 @@ function App() {
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
           <Route path="/inventory" element={<ApiInventoryPage />} />
+          <Route path="/targets" element={<TargetsAssetsPage />} />
           <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/copilot" element={<CopilotPage />} />
           <Route path="/workspace" element={<WorkspacePage />} />
           <Route path="/downloads" element={<DownloadsPage />} />

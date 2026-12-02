@@ -5,24 +5,26 @@ import toast from "react-hot-toast";
 import { FloatingNav } from "@/components/ui/floating-navbar";
 import { useAuth } from "../../contexts/AuthContext";
 import {
-  LayoutDashboard,
-  Search,
-  History,
-  ShieldAlert,
+  LayoutGrid,
   Globe,
+  Scan,
+  ShieldAlert,
+  SquareActivity,
+  History,
   FileText,
-  Bot,
+  Settings,
   LogOut,
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Dashboard", path: "/", icon: LayoutDashboard },
-  { name: "Scans", path: "/scans", icon: Search },
-  { name: "History", path: "/history", icon: History },
-  { name: "Threats", path: "/vulnerabilities", icon: ShieldAlert },
-  { name: "Inventory", path: "/inventory", icon: Globe },
+  { name: "Overview", path: "/", icon: LayoutGrid },
+  { name: "Targets & Assets", path: "/targets", icon: Globe },
+  { name: "API Discovery", path: "/inventory", icon: Scan },
+  { name: "Vulnerabilities", path: "/vulnerabilities", icon: ShieldAlert },
+  { name: "Security Testing", path: "/scans", icon: SquareActivity },
+  { name: "Scan History", path: "/history", icon: History },
   { name: "Reports", path: "/reports", icon: FileText },
-  { name: "Copilot", path: "/copilot", icon: Bot },
+  { name: "Settings", path: "/settings", icon: Settings },
 ];
 
 export default function FloatingNavbar() {
