@@ -77,7 +77,7 @@ export default function RiskDistribution() {
   ];
 
   const attackSurfaceData = [
-    { name: "APIs", value: 84, color: "#3B82F6" },
+    { name: "APIs", value: 84, color: "#BC6FF1" },
     { name: "Web Apps", value: 67, color: "#A855F7" },
     { name: "Authentication", value: 92, color: "#22C55E" },
     { name: "Admin Panels", value: 71, color: "#FACC15" },
@@ -209,12 +209,12 @@ export default function RiskDistribution() {
         {[
           { label: "Security Score", value: "72", sub: "/ 100", color: "#22C55E", Icon: Shield },
           { label: "Critical Open", value: "18", sub: "Findings", color: "#EF4444", Icon: AlertTriangle },
-          { label: "Remediation", value: "84%", sub: "Rate", color: "#3B82F6", Icon: CheckCircle2 },
+          { label: "Remediation", value: "84%", sub: "Rate", color: "#BC6FF1", Icon: CheckCircle2 },
         ].map((item) => (
           <div
             key={item.label}
             style={{
-              background: "#0B1220",
+              background: "#0D0318",
               border: "1px solid rgba(255,255,255,.06)",
               borderRadius: "14px",
               padding: "16px",
@@ -272,7 +272,7 @@ export default function RiskDistribution() {
             flex: 1,
             height: "260px",
             position: "relative",
-            background: "#0B1220",
+            background: "#0D0318",
             borderRadius: "16px",
             border: "1px solid rgba(255,255,255,.06)",
             padding: "10px",
@@ -342,7 +342,7 @@ export default function RiskDistribution() {
               <div
                 key={item.name}
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   border: "1px solid rgba(255,255,255,.06)",
                   borderRadius: "12px",
                   padding: "14px 18px",
@@ -413,7 +413,7 @@ export default function RiskDistribution() {
             <div
               key={item.name}
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 border: "1px solid rgba(255,255,255,.06)",
                 borderRadius: "12px",
                 padding: "14px",
@@ -540,7 +540,7 @@ export default function RiskDistribution() {
         {/* OWASP Mapping */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "18px",
@@ -594,7 +594,7 @@ export default function RiskDistribution() {
         {/* Remediation Priority Queue */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "18px",
@@ -660,7 +660,7 @@ export default function RiskDistribution() {
         {/* Attack Surface Coverage */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "18px",
@@ -668,7 +668,7 @@ export default function RiskDistribution() {
         >
           <div
             style={{
-              color: "#3B82F6",
+              color: "#BC6FF1",
               fontSize: "10px",
               fontWeight: "800",
               letterSpacing: "1px",
@@ -717,7 +717,7 @@ export default function RiskDistribution() {
         {/* Severity Momentum */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "18px",
@@ -790,8 +790,8 @@ export default function RiskDistribution() {
       {/* ─── AI Risk Projection (NEW) ───────────────────────────────────── */}
       <div
         style={{
-          background: "linear-gradient(135deg, rgba(59,130,246,.08) 0%, rgba(168,85,247,.05) 100%)",
-          border: "1px solid rgba(59,130,246,.25)",
+          background: "linear-gradient(135deg, rgba(188, 111, 241,.08) 0%, rgba(168,85,247,.05) 100%)",
+          border: "1px solid rgba(188, 111, 241,.25)",
           borderRadius: "14px",
           padding: "22px",
           position: "relative",
@@ -818,7 +818,7 @@ export default function RiskDistribution() {
             left: "30%",
             width: "120px",
             height: "120px",
-            background: "radial-gradient(circle, rgba(59,130,246,.12) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(188, 111, 241,.12) 0%, transparent 70%)",
             borderRadius: "50%",
             pointerEvents: "none",
           }}

@@ -37,7 +37,7 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
       icon: <Clock3 size={16} />,
       label: "Duration",
       value: durationString,
-      accent: "#3B82F6",
+      accent: "#BC6FF1",
     },
     {
       icon: <CalendarDays size={16} />,
@@ -137,7 +137,7 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
       return {
         color: "#10B981",
         labelColor: "#059669",
-        bg: "linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.05))",
+        bg: "linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(188, 111, 241, 0.05))",
         border: "1px solid rgba(16, 185, 129, 0.35)",
         iconBg: "rgba(16, 185, 129, 0.15)",
         glow: "rgba(16, 185, 129, 0.12)",
@@ -198,7 +198,7 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
   return (
     <div
       style={{
-        background: "linear-gradient(180deg, #070D1A 0%, #03070E 100%)",
+        background: "linear-gradient(180deg, #0A0212 0%, #000000 100%)",
         border: "1px solid rgba(255, 255, 255, 0.05)",
         borderRadius: "22px",
         padding: "26px",
@@ -282,13 +282,13 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
               style={{
                 padding: "5px 12px",
                 borderRadius: "999px",
-                background: "rgba(59,130,246,.12)",
-                color: "#3B82F6",
+                background: "rgba(188, 111, 241,.12)",
+                color: "#BC6FF1",
                 fontWeight: "800",
                 fontSize: "11px",
                 letterSpacing: "0.5px",
                 textTransform: "uppercase",
-                border: "1px solid rgba(59,130,246,.25)",
+                border: "1px solid rgba(188, 111, 241,.25)",
               }}
             >
               {scan ? `${scan.totalFindings} FINDINGS` : "127 ENDPOINTS"}
@@ -418,7 +418,7 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
               <span>Assessment Completed</span>
             </div>
           ) : activeStageItem ? (
-            <div style={{ color: "#F97316", fontWeight: "800", fontSize: "12px", background: "linear-gradient(90deg, rgba(249, 115, 22, 0.15), rgba(6, 182, 212, 0.15))", padding: "5px 12px", borderRadius: "8px", border: "1px solid rgba(249, 115, 22, 0.4)", display: "flex", alignItems: "center", gap: "8px", boxShadow: "0 0 12px rgba(249, 115, 22, 0.15)" }}>
+            <div style={{ color: "#F97316", fontWeight: "800", fontSize: "12px", background: "linear-gradient(90deg, rgba(249, 115, 22, 0.15), rgba(188, 111, 241, 0.15))", padding: "5px 12px", borderRadius: "8px", border: "1px solid rgba(249, 115, 22, 0.4)", display: "flex", alignItems: "center", gap: "8px", boxShadow: "0 0 12px rgba(249, 115, 22, 0.15)" }}>
               <span className="pipeline-running-dot" />
               <span>{activeStageItem.label} {activeStageItem.status === "running" ? "Active" : "Queued"}</span>
             </div>
@@ -628,8 +628,8 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
             box-shadow: 0 0 18px rgba(249, 115, 22, 0.3), inset 0 0 10px rgba(249, 115, 22, 0.15);
           }
           100% {
-            border-color: rgba(6, 182, 212, 0.8);
-            box-shadow: 0 0 28px rgba(6, 182, 212, 0.45), inset 0 0 15px rgba(6, 182, 212, 0.25);
+            border-color: rgba(188, 111, 241, 0.8);
+            box-shadow: 0 0 28px rgba(188, 111, 241, 0.45), inset 0 0 15px rgba(188, 111, 241, 0.25);
           }
         }
 
@@ -643,7 +643,7 @@ export default function ScanStatusCard({ scan, scanStatus, onSelectStage }) {
         }
 
         .pipeline-laser-connector.active-laser {
-          background: linear-gradient(90deg, #10B981, #06B6D4, #3B82F6, #10B981);
+          background: linear-gradient(90deg, #10B981, #BC6FF1, #BC6FF1, #10B981);
           background-size: 200% 100%;
           animation: laserEnergyFlow 1.8s linear infinite;
           box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);

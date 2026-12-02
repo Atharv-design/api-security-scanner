@@ -158,7 +158,7 @@ export default function RiskTrendChart() {
       label: "Security Score",
       value: "84%",
       trend: "↑ 12%",
-      color: "#3B82F6",
+      color: "#BC6FF1",
       trendColor: "#22C55E",
       Icon: AwardIcon,
     },
@@ -254,7 +254,7 @@ export default function RiskTrendChart() {
           {[
             { label: "MONTHLY VERIFIED", color: "#A855F7", bg: "rgba(168,85,247,.1)" },
             { label: "RISK DECLINING", color: "#22C55E", bg: "rgba(34,197,94,.1)" },
-            { label: "REMEDIATION ACTIVE", color: "#3B82F6", bg: "rgba(59,130,246,.1)" },
+            { label: "REMEDIATION ACTIVE", color: "#BC6FF1", bg: "rgba(188, 111, 241,.1)" },
           ].map((chip) => (
             <div
               key={chip.label}
@@ -695,15 +695,15 @@ export default function RiskTrendChart() {
         <div
           style={{
             background:
-              "linear-gradient(135deg, rgba(59,130,246,.12) 0%, rgba(59,130,246,.04) 100%)",
-            border: "1px solid rgba(59,130,246,.3)",
+              "linear-gradient(135deg, rgba(188, 111, 241,.12) 0%, rgba(188, 111, 241,.04) 100%)",
+            border: "1px solid rgba(188, 111, 241,.3)",
             borderRadius: "14px",
             padding: "18px",
           }}
         >
           <div
             style={{
-              color: "#3B82F6",
+              color: "#BC6FF1",
               fontSize: "10px",
               fontWeight: "800",
               letterSpacing: "1px",
@@ -729,7 +729,7 @@ export default function RiskTrendChart() {
               </span>
               <span
                 style={{
-                  color: "#3B82F6",
+                  color: "#BC6FF1",
                   fontSize: "14px",
                   fontWeight: "800",
                 }}
@@ -806,7 +806,7 @@ export default function RiskTrendChart() {
                 bottom: 0,
                 width: "84%",
                 background:
-                  "linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%)",
+                  "linear-gradient(90deg, #BC6FF1 0%, #BC6FF1 100%)",
                 borderRadius: "4px",
               }}
             />

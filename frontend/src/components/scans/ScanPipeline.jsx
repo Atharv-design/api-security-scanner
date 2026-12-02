@@ -119,7 +119,7 @@ export default function ScanPipeline() {
         }}
       >
         {[
-          { label: "127 Endpoints", color: "#3B82F6" },
+          { label: "127 Endpoints", color: "#BC6FF1" },
           { label: "52 Findings", color: "#EF4444" },
           { label: "67% Coverage", color: "#22C55E" },
           { label: "12m Runtime", color: "#A855F7" },
@@ -163,7 +163,7 @@ export default function ScanPipeline() {
             <div
               style={{
                 minWidth: "120px",
-                background: "#0B1220",
+                background: "#0D0318",
                 border: `1px solid ${getColor(stage.status)}40`,
                 borderRadius: "14px",
                 padding: "12px",

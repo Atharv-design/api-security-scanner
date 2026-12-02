@@ -48,7 +48,7 @@ const AnimatedCyberEdge = ({
     targetPosition,
   });
 
-  const strokeColor = style.stroke || "#38BDF8";
+  const strokeColor = style.stroke || "#BC6FF1";
 
   return (
     <>
@@ -354,8 +354,8 @@ export default function AttackSurfaceMap({ scan }) {
         type: "cyberEdge",
         source: "internet",
         target: "gateway",
-        style: { stroke: "#38BDF8", strokeWidth: 2.5 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#38BDF8" },
+        style: { stroke: "#BC6FF1", strokeWidth: 2.5 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#BC6FF1" },
         data: { speed: "2.5s" },
       },
     ];
@@ -569,7 +569,7 @@ export default function AttackSurfaceMap({ scan }) {
                 top: "16px",
                 right: "16px",
                 width: "270px",
-                background: "rgba(10, 17, 34, 0.95)",
+                background: "rgba(12, 2, 22, 0.95)",
                 border: "1px solid rgba(139, 92, 246, 0.4)",
                 borderRadius: "16px",
                 padding: "16px",

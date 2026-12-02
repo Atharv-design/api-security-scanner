@@ -234,13 +234,13 @@ export default function RequestResponseInspector({ scan, selectedVuln }) {
         }}
       >
         {/* 2. Request Panel — boxShadow + emoji title + icon buttons */}
-        <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.08)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 0 20px rgba(59,130,246,.08)" }}>
+        <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,.08)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 0 20px rgba(188, 111, 241,.08)" }}>
           <div style={{ padding: "14px", borderBottom: "1px solid rgba(255,255,255,.08)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ color: "#FFFFFF", fontWeight: "600" }}>📤 Request Payload</span>
             <div style={{ display: "flex", gap: "8px" }}>
               <button 
                 onClick={() => handleCopy(requestData)}
-                style={{ background: "#111827", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                style={{ background: "#12031E", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
                 title="Copy Request"
               >
                 <Copy size={14} />
@@ -255,7 +255,7 @@ export default function RequestResponseInspector({ scan, selectedVuln }) {
                   a.click();
                   toast.success("Request downloaded!");
                 }}
-                style={{ background: "#111827", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                style={{ background: "#12031E", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
                 title="Download Request"
               >
                 <Download size={14} />
@@ -268,13 +268,13 @@ export default function RequestResponseInspector({ scan, selectedVuln }) {
         </div>
 
         {/* 3. Response Panel — boxShadow + emoji title + icon buttons */}
-        <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.08)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 0 20px rgba(34,197,94,.08)" }}>
+        <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,.08)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 0 20px rgba(34,197,94,.08)" }}>
           <div style={{ padding: "14px", borderBottom: "1px solid rgba(255,255,255,.08)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ color: "#22C55E", fontWeight: "600" }}>✅ Response Payload ({tab.toUpperCase()})</span>
             <div style={{ display: "flex", gap: "8px" }}>
               <button 
                 onClick={() => handleCopy(getFormattedResponse())}
-                style={{ background: "#111827", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                style={{ background: "#12031E", border: "1px solid rgba(255,255,255,.08)", color: "#fff", borderRadius: "8px", width: "34px", height: "34px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
                 title="Copy Response"
               >
                 <Copy size={14} />

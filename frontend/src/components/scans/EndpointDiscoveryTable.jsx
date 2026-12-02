@@ -123,8 +123,8 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
             Endpoint Discovery
           </h2>
           <span style={{
-            background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.3)",
-            color: "#38BDF8", borderRadius: "12px", padding: "2px 8px", fontSize: "11px", fontWeight: "800",
+            background: "rgba(188, 111, 241,0.12)", border: "1px solid rgba(188, 111, 241,0.3)",
+            color: "#BC6FF1", borderRadius: "12px", padding: "2px 8px", fontSize: "11px", fontWeight: "800",
           }}>
             {allEndpoints.length} Discovered
           </span>
@@ -236,10 +236,10 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
       {/* Full Modal for View All Endpoints */}
       {isViewAllModalOpen && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 99999 }}>
-          <div style={{ background: "#071126", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "20px", width: "90%", maxWidth: "850px", maxHeight: "85vh", display: "flex", flexDirection: "column", padding: "24px", boxShadow: "0 25px 60px rgba(0,0,0,0.7)" }}>
+          <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "20px", width: "90%", maxWidth: "850px", maxHeight: "85vh", display: "flex", flexDirection: "column", padding: "24px", boxShadow: "0 25px 60px rgba(0,0,0,0.7)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: "14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <Globe size={20} color="#38BDF8" />
+                <Globe size={20} color="#BC6FF1" />
                 <h3 style={{ margin: 0, color: "#FFFFFF", fontSize: "18px", fontWeight: "800" }}>
                   All Discovered Target API Endpoints ({allEndpoints.length})
                 </h3>
@@ -258,13 +258,13 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
                   placeholder="Search endpoint path..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  style={{ width: "100%", background: "#0B1220", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "8px 12px 8px 36px", color: "#FFFFFF", fontSize: "13px", outline: "none" }}
+                  style={{ width: "100%", background: "#0D0318", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "8px 12px 8px 36px", color: "#FFFFFF", fontSize: "13px", outline: "none" }}
                 />
               </div>
               <select
                 value={selectedMethodFilter}
                 onChange={(e) => setSelectedMethodFilter(e.target.value)}
-                style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,0.1)", color: "#FFFFFF", borderRadius: "8px", padding: "0 12px", fontSize: "13px" }}
+                style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,0.1)", color: "#FFFFFF", borderRadius: "8px", padding: "0 12px", fontSize: "13px" }}
               >
                 <option value="ALL">All Methods</option>
                 <option value="GET">GET</option>
@@ -275,7 +275,7 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
             </div>
 
             {/* Modal Endpoint List */}
-            <div style={{ flex: 1, overflowY: "auto", background: "#030814", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.06)", padding: "12px" }}>
+            <div style={{ flex: 1, overflowY: "auto", background: "#000000", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.06)", padding: "12px" }}>
               <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: "0 6px" }}>
                 <thead>
                   <tr style={{ color: "#64748B", fontSize: "11px", textAlign: "left" }}>
@@ -307,7 +307,7 @@ export default function EndpointDiscoveryTable({ scan, scanStatus }) {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "16px" }}>
               <span style={{ fontSize: "12px", color: "#94A3B8" }}>Showing {filteredEndpoints.length} of {allEndpoints.length} total endpoints</span>
-              <button onClick={() => setIsViewAllModalOpen(false)} style={{ background: "rgba(56,189,248,0.15)", border: "1px solid rgba(56,189,248,0.4)", color: "#38BDF8", padding: "8px 20px", borderRadius: "8px", fontWeight: "700", cursor: "pointer" }}>
+              <button onClick={() => setIsViewAllModalOpen(false)} style={{ background: "rgba(188, 111, 241,0.15)", border: "1px solid rgba(188, 111, 241,0.4)", color: "#BC6FF1", padding: "8px 20px", borderRadius: "8px", fontWeight: "700", cursor: "pointer" }}>
                 Close
               </button>
             </div>

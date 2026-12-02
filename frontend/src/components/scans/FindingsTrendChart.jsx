@@ -177,21 +177,21 @@ export default function FindingsTrendChart() {
 
       {/* ─── Current State Metrics (Replaces Executive Cards) ──────────── */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "12px", marginBottom: "20px" }}>
-        <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
             <div style={{ color: "#64748B", fontSize: "11px", fontWeight: "600", textTransform: "uppercase" }}>Current Critical</div>
             <div style={{ color: "#EF4444", fontSize: "24px", fontWeight: "800", marginTop: "4px" }}>3</div>
           </div>
           <ShieldAlert size={20} color="#EF4444" opacity={0.5} />
         </div>
-        <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
             <div style={{ color: "#64748B", fontSize: "11px", fontWeight: "600", textTransform: "uppercase" }}>High Risk</div>
             <div style={{ color: "#F97316", fontSize: "24px", fontWeight: "800", marginTop: "4px" }}>8</div>
           </div>
           <AlertTriangle size={20} color="#F97316" opacity={0.5} />
         </div>
-        <div style={{ background: "#0B1220", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ background: "#0D0318", border: "1px solid rgba(255,255,255,.06)", borderRadius: "12px", padding: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
             <div style={{ color: "#64748B", fontSize: "11px", fontWeight: "600", textTransform: "uppercase" }}>Medium Risk</div>
             <div style={{ color: "#FACC15", fontSize: "24px", fontWeight: "800", marginTop: "4px" }}>18</div>

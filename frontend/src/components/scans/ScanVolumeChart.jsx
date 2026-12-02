@@ -58,8 +58,8 @@ const CustomTooltip = ({ active, payload, label }) => {
               width: "10px",
               height: "10px",
               borderRadius: "50%",
-              background: isPeak ? "#06B6D4" : "#3B82F6",
-              boxShadow: `0 0 10px ${isPeak ? "#06B6D4" : "#3B82F6"}`,
+              background: isPeak ? "#BC6FF1" : "#BC6FF1",
+              boxShadow: `0 0 10px ${isPeak ? "#BC6FF1" : "#BC6FF1"}`,
             }}
           />
           <span style={{ color: "#FFFFFF", fontSize: "18px", fontWeight: "800" }}>
@@ -68,7 +68,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         </div>
 
         {isPeak && (
-          <div style={{ color: "#06B6D4", fontSize: "11px", fontWeight: "700", marginBottom: "6px" }}>
+          <div style={{ color: "#BC6FF1", fontSize: "11px", fontWeight: "700", marginBottom: "6px" }}>
             🏆 Peak Activity Day
           </div>
         )}
@@ -95,10 +95,10 @@ export default function ScanVolumeChart() {
   ];
 
   const kpiItems = [
-    { label: "Peak Day", value: "Thu", color: "#3B82F6", trend: "↑ 2 vs last week", trendColor: "#22C55E", Icon: Calendar },
+    { label: "Peak Day", value: "Thu", color: "#BC6FF1", trend: "↑ 2 vs last week", trendColor: "#22C55E", Icon: Calendar },
     { label: "Average Daily", value: "19.6", color: "#22C55E", trend: "↑ 1.4%", trendColor: "#22C55E", Icon: Activity },
     { label: "Growth Rate", value: "+14%", color: "#8B5CF6", trend: "Stable", trendColor: "#94A3B8", Icon: TrendingUp },
-    { label: "Success Rate", value: "98.7%", color: "#06B6D4", trend: "Excellent", trendColor: "#22C55E", Icon: ShieldCheck },
+    { label: "Success Rate", value: "98.7%", color: "#BC6FF1", trend: "Excellent", trendColor: "#22C55E", Icon: ShieldCheck },
   ];
 
   return (
@@ -165,19 +165,19 @@ export default function ScanVolumeChart() {
           <div
             style={{
               textAlign: "right",
-              background: "rgba(59,130,246,.08)",
-              border: "1px solid rgba(59,130,246,.3)",
+              background: "rgba(188, 111, 241,.08)",
+              border: "1px solid rgba(188, 111, 241,.3)",
               borderRadius: "14px",
               padding: "12px 20px",
-              boxShadow: "0 0 24px rgba(59,130,246,.15)",
+              boxShadow: "0 0 24px rgba(188, 111, 241,.15)",
             }}
           >
             <div
               style={{
-                color: "#3B82F6",
+                color: "#BC6FF1",
                 fontSize: "28px",
                 fontWeight: "800",
-                textShadow: "0 0 15px rgba(59,130,246,.5)",
+                textShadow: "0 0 15px rgba(188, 111, 241,.5)",
                 lineHeight: 1,
               }}
             >
@@ -198,7 +198,7 @@ export default function ScanVolumeChart() {
         {[
           { label: "AI VERIFIED", color: "#A855F7", bg: "rgba(168,85,247,.1)" },
           { label: "HIGH CAPACITY", color: "#22C55E", bg: "rgba(34,197,94,.1)" },
-          { label: "TREND POSITIVE", color: "#3B82F6", bg: "rgba(59,130,246,.1)" },
+          { label: "TREND POSITIVE", color: "#BC6FF1", bg: "rgba(188, 111, 241,.1)" },
         ].map((chip) => (
           <div
             key={chip.label}
@@ -293,7 +293,7 @@ export default function ScanVolumeChart() {
         </div>
         <div style={{ display: "flex", gap: "20px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "linear-gradient(180deg, #3B82F6, #06B6D4)" }} />
+            <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "linear-gradient(180deg, #BC6FF1, #BC6FF1)" }} />
             <span style={{ color: "#94A3B8", fontSize: "11px", fontWeight: "600" }}>Scan Volume</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -308,12 +308,12 @@ export default function ScanVolumeChart() {
         <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="scanGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3B82F6" stopOpacity={1} />
-              <stop offset="100%" stopColor="#06B6D4" stopOpacity={0.7} />
+              <stop offset="0%" stopColor="#BC6FF1" stopOpacity={1} />
+              <stop offset="100%" stopColor="#BC6FF1" stopOpacity={0.7} />
             </linearGradient>
             <linearGradient id="peakGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#06B6D4" stopOpacity={1} />
-              <stop offset="100%" stopColor="#22D3EE" stopOpacity={0.9} />
+              <stop offset="0%" stopColor="#BC6FF1" stopOpacity={1} />
+              <stop offset="100%" stopColor="#BC6FF1" stopOpacity={0.9} />
             </linearGradient>
           </defs>
           
@@ -409,15 +409,15 @@ export default function ScanVolumeChart() {
         {/* Capacity Utilization (Blue) */}
         <div
           style={{
-            background: "linear-gradient(135deg, rgba(59,130,246,.12) 0%, rgba(59,130,246,.04) 100%)",
-            border: "1px solid rgba(59,130,246,.3)",
+            background: "linear-gradient(135deg, rgba(188, 111, 241,.12) 0%, rgba(188, 111, 241,.04) 100%)",
+            border: "1px solid rgba(188, 111, 241,.3)",
             borderRadius: "14px",
             padding: "18px",
           }}
         >
           <div
             style={{
-              color: "#3B82F6",
+              color: "#BC6FF1",
               fontSize: "10px",
               fontWeight: "800",
               letterSpacing: "1px",
@@ -449,9 +449,9 @@ export default function ScanVolumeChart() {
               style={{
                 width: "73%",
                 height: "100%",
-                background: "linear-gradient(90deg, #3B82F6, #06B6D4)",
+                background: "linear-gradient(90deg, #BC6FF1, #BC6FF1)",
                 borderRadius: "4px",
-                boxShadow: "0 0 8px rgba(6,182,212,.4)",
+                boxShadow: "0 0 8px rgba(188, 111, 241,.4)",
               }}
             />
           </div>
@@ -507,7 +507,7 @@ export default function ScanVolumeChart() {
       <div
         style={{
           marginTop: "16px",
-          background: "linear-gradient(90deg, rgba(139,92,246,.15) 0%, rgba(59,130,246,.08) 100%)",
+          background: "linear-gradient(90deg, rgba(139,92,246,.15) 0%, rgba(188, 111, 241,.08) 100%)",
           border: "1px solid rgba(139,92,246,.3)",
           borderRadius: "14px",
           padding: "18px 24px",

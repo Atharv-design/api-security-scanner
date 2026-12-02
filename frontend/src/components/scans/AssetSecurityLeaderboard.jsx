@@ -13,8 +13,8 @@ import {
 const getGrade = (score) => {
   if (score >= 95) return { grade: "A+", color: "#22C55E" };
   if (score >= 90) return { grade: "A", color: "#22C55E" };
-  if (score >= 85) return { grade: "B+", color: "#3B82F6" };
-  if (score >= 80) return { grade: "B", color: "#3B82F6" };
+  if (score >= 85) return { grade: "B+", color: "#BC6FF1" };
+  if (score >= 80) return { grade: "B", color: "#BC6FF1" };
   if (score >= 75) return { grade: "C+", color: "#FACC15" };
   if (score >= 70) return { grade: "C", color: "#FACC15" };
   if (score >= 60) return { grade: "D", color: "#F97316" };
@@ -23,7 +23,7 @@ const getGrade = (score) => {
 
 const getScoreColor = (score) => {
   if (score >= 90) return "#22C55E";
-  if (score >= 80) return "#3B82F6";
+  if (score >= 80) return "#BC6FF1";
   if (score >= 70) return "#FACC15";
   return "#EF4444";
 };
@@ -32,7 +32,7 @@ const getCriticalityStyle = (level) => {
   const styles = {
     "Mission Critical": { bg: "rgba(239,68,68,.12)", color: "#EF4444", border: "rgba(239,68,68,.25)" },
     "Business Critical": { bg: "rgba(249,115,22,.12)", color: "#F97316", border: "rgba(249,115,22,.25)" },
-    Internal: { bg: "rgba(59,130,246,.12)", color: "#3B82F6", border: "rgba(59,130,246,.25)" },
+    Internal: { bg: "rgba(188, 111, 241,.12)", color: "#BC6FF1", border: "rgba(188, 111, 241,.25)" },
     "Low Impact": { bg: "rgba(100,116,139,.12)", color: "#94A3B8", border: "rgba(100,116,139,.25)" },
   };
   return styles[level] || styles["Internal"];
@@ -235,7 +235,7 @@ export default function AssetSecurityLeaderboard() {
         }}
       >
         {[
-          { label: "Top 5 Avg Score", value: "79", color: "#3B82F6" },
+          { label: "Top 5 Avg Score", value: "79", color: "#BC6FF1" },
           { label: "Improving Assets", value: "18", color: "#22C55E" },
           { label: "At Risk Assets", value: "4", color: "#EF4444" },
           { label: "Protected Assets", value: "24", color: "#A855F7" },
@@ -243,7 +243,7 @@ export default function AssetSecurityLeaderboard() {
           <div
             key={item.label}
             style={{
-              background: "#0B1220",
+              background: "#0D0318",
               border: "1px solid rgba(255,255,255,.06)",
               borderRadius: "12px",
               padding: "12px",
@@ -351,7 +351,7 @@ export default function AssetSecurityLeaderboard() {
         >
           {[
             { label: "Security Score", value: topAsset.score, color: "#22C55E" },
-            { label: "Open Findings", value: topAsset.findings, color: "#60A5FA" },
+            { label: "Open Findings", value: topAsset.findings, color: "#BC6FF1" },
             { label: "MTTR", value: topAsset.mttr, color: "#A855F7" },
             { label: "Compliance", value: `${topAsset.compliance}%`, color: "#FACC15" },
           ].map((stat) => (
@@ -409,7 +409,7 @@ export default function AssetSecurityLeaderboard() {
             <div
               key={item.asset}
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 border: "1px solid rgba(255,255,255,.06)",
                 borderRadius: "14px",
                 padding: "14px",
@@ -437,7 +437,7 @@ export default function AssetSecurityLeaderboard() {
                           ? "rgba(148,163,184,.15)"
                           : item.rank === 3
                           ? "rgba(217,119,6,.15)"
-                          : "rgba(59,130,246,.12)",
+                          : "rgba(188, 111, 241,.12)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -448,7 +448,7 @@ export default function AssetSecurityLeaderboard() {
                           ? "#CBD5E1"
                           : item.rank === 3
                           ? "#F59E0B"
-                          : "#60A5FA",
+                          : "#BC6FF1",
                       fontWeight: "800",
                       fontSize: "13px",
                     }}
@@ -575,7 +575,7 @@ export default function AssetSecurityLeaderboard() {
       {/* ─── AI Security Champion ───────────────────────────────────────── */}
       <div
         style={{
-          background: "linear-gradient(135deg, rgba(168,85,247,.12) 0%, rgba(59,130,246,.06) 100%)",
+          background: "linear-gradient(135deg, rgba(168,85,247,.12) 0%, rgba(188, 111, 241,.06) 100%)",
           border: "1px solid rgba(168,85,247,.3)",
           borderRadius: "14px",
           padding: "16px",
@@ -641,7 +641,7 @@ export default function AssetSecurityLeaderboard() {
       {/* ─── Leaderboard Insights (Replaces Footer) ─────────────────────── */}
       <div
         style={{
-          background: "#0B1220",
+          background: "#0D0318",
           border: "1px solid rgba(255,255,255,.06)",
           borderRadius: "14px",
           padding: "16px",

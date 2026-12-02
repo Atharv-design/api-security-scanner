@@ -45,7 +45,7 @@ export default function HistoryKPICards() {
       category: "OPERATIONS",
       title: "Total Scans",
       value: summary?.totalScans || 0,
-      color: "#3B82F6",
+      color: "#BC6FF1",
       icon: <Activity size={18} />,
       status: "Total",
       progress: 100,
@@ -227,7 +227,7 @@ export default function HistoryKPICards() {
               style={{
                 marginTop: "12px",
                 height: "4px",
-                background: "#1E293B",
+                background: "#1E0833",
                 borderRadius: "999px",
                 overflow: "hidden",
               }}

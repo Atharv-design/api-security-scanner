@@ -55,7 +55,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
       return { icon: "⬇", color: "#22C55E", bg: "rgba(34,197,94,.12)" };
     if (trend === "Increased")
       return { icon: "⬆", color: "#EF4444", bg: "rgba(239,68,68,.12)" };
-    return { icon: "➡", color: "#3B82F6", bg: "rgba(59,130,246,.12)" };
+    return { icon: "➡", color: "#BC6FF1", bg: "rgba(188, 111, 241,.12)" };
   };
 
   const getAiVerdict = (risk) => {
@@ -90,9 +90,9 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
       };
     if (profile.includes("Auth"))
       return {
-        bg: "rgba(59,130,246,.12)",
-        color: "#3B82F6",
-        border: "rgba(59,130,246,.25)",
+        bg: "rgba(188, 111, 241,.12)",
+        color: "#BC6FF1",
+        border: "rgba(188, 111, 241,.25)",
       };
     if (profile.includes("OWASP"))
       return {
@@ -189,7 +189,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
     <div
       onClick={onClick}
       style={{
-        background: "#0B1220",
+        background: "#0D0318",
         border: "1px solid rgba(255,255,255,.08)",
         borderRadius: "8px",
         padding: "8px",
@@ -204,7 +204,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
         e.currentTarget.style.borderColor = color;
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.background = "#0B1220";
+        e.currentTarget.style.background = "#0D0318";
         e.currentTarget.style.borderColor = "rgba(255,255,255,.08)";
       }}
     >
@@ -222,14 +222,14 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
         borderRadius: "10px",
         border: primary ? "none" : "1px solid rgba(255,255,255,.08)",
         background: primary
-          ? "linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)"
-          : "#0B1220",
+          ? "linear-gradient(135deg, #BC6FF1 0%, #892CDC 100%)"
+          : "#0D0318",
         color: primary ? "#FFFFFF" : "#94A3B8",
         fontSize: "12px",
         fontWeight: "600",
         cursor: "pointer",
         transition: "all 0.2s ease",
-        boxShadow: primary ? "0 4px 12px rgba(59,130,246,.3)" : "none",
+        boxShadow: primary ? "0 4px 12px rgba(188, 111, 241,.3)" : "none",
       }}
       onMouseEnter={(e) => {
         if (!primary) {
@@ -239,7 +239,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
       }}
       onMouseLeave={(e) => {
         if (!primary) {
-          e.currentTarget.style.background = "#0B1220";
+          e.currentTarget.style.background = "#0D0318";
           e.currentTarget.style.color = "#94A3B8";
         }
       }}
@@ -291,7 +291,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
         </div>
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.08)",
             borderRadius: "12px",
             padding: "8px 14px",
@@ -331,7 +331,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
               width: "100%",
-              background: "#0B1220",
+              background: "#0D0318",
               border: "1px solid rgba(255,255,255,.08)",
               borderRadius: "12px",
               padding: "10px 14px 10px 40px",
@@ -341,7 +341,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
               transition: "border-color 0.2s ease",
             }}
             onFocus={(e) =>
-              (e.target.style.borderColor = "rgba(59,130,246,.5)")
+              (e.target.style.borderColor = "rgba(188, 111, 241,.5)")
             }
             onBlur={(e) =>
               (e.target.style.borderColor = "rgba(255,255,255,.08)")
@@ -382,7 +382,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
             label: "Average Findings",
             value: "12.4",
             trend: "↑ 1.8",
-            color: "#60A5FA",
+            color: "#BC6FF1",
             trendColor: "#EF4444",
           },
           {
@@ -396,7 +396,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
           <div
             key={item.label}
             style={{
-              background: "#0B1220",
+              background: "#0D0318",
               border: "1px solid rgba(255,255,255,.06)",
               borderRadius: "14px",
               padding: "16px",
@@ -505,7 +505,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                         ? "rgba(255,255,255,0.03)"
                         : "transparent",
                       boxShadow: isHovered
-                        ? "inset 4px 0 0 0 #3B82F6"
+                        ? "inset 4px 0 0 0 #BC6FF1"
                         : "inset 4px 0 0 0 transparent",
                       transition: "all 0.2s ease",
                     }}
@@ -640,7 +640,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                         style={{
                           background: "rgba(96,165,250,.12)",
                           border: "1px solid rgba(96,165,250,.25)",
-                          color: "#60A5FA",
+                          color: "#BC6FF1",
                           padding: "5px 10px",
                           borderRadius: "999px",
                           fontSize: "11px",
@@ -724,7 +724,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                       >
                         <ActionButton
                           icon={Eye}
-                          color="#60A5FA"
+                          color="#BC6FF1"
                           onClick={() => onView(scan)}
                         />
                         <ActionButton
@@ -771,7 +771,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                                 gap: "8px",
                               }}
                             >
-                              <FileText size={16} color="#60A5FA" /> Executive
+                              <FileText size={16} color="#BC6FF1" /> Executive
                               Summary
                             </h4>
                             <p
@@ -814,7 +814,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                                       display: "flex",
                                       justifyContent: "space-between",
                                       alignItems: "center",
-                                      background: "#0B1220",
+                                      background: "#0D0318",
                                       padding: "10px 12px",
                                       borderRadius: "8px",
                                       border: "1px solid rgba(255,255,255,.05)",
@@ -835,7 +835,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                                             ? "#EF4444"
                                             : f.severity === "High"
                                               ? "#F97316"
-                                              : "#60A5FA",
+                                              : "#BC6FF1",
                                         fontSize: "10px",
                                         fontWeight: "700",
                                         background: "rgba(255,255,255,.05)",
@@ -868,7 +868,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                             </h4>
                             <div
                               style={{
-                                background: "#0B1220",
+                                background: "#0D0318",
                                 padding: "16px",
                                 borderRadius: "12px",
                                 border: "1px solid rgba(255,255,255,.05)",
@@ -981,7 +981,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                                   <div
                                     key={i}
                                     style={{
-                                      background: "#0B1220",
+                                      background: "#0D0318",
                                       padding: "12px",
                                       borderRadius: "8px",
                                       border: "1px solid rgba(255,255,255,.05)",
@@ -1007,7 +1007,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
                                               ? "#F97316"
                                               : ep.status === "Secure"
                                                 ? "#22C55E"
-                                                : "#60A5FA",
+                                                : "#BC6FF1",
                                         fontSize: "10px",
                                         fontWeight: "700",
                                         background: "rgba(255,255,255,.05)",
@@ -1054,7 +1054,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             style={{
-              background: "#0B1220",
+              background: "#0D0318",
               border: "1px solid rgba(255,255,255,.08)",
               borderRadius: "8px",
               padding: "8px 16px",
@@ -1068,7 +1068,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
           </button>
           <button
             style={{
-              background: "linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)",
+              background: "linear-gradient(135deg, #BC6FF1 0%, #892CDC 100%)",
               border: "none",
               borderRadius: "8px",
               padding: "8px 16px",
@@ -1076,7 +1076,7 @@ export default function ScanHistoryTable({ onView, onExport, onRerun }) {
               fontSize: "12px",
               fontWeight: "600",
               cursor: "pointer",
-              boxShadow: "0 4px 12px rgba(59,130,246,.3)",
+              boxShadow: "0 4px 12px rgba(188, 111, 241,.3)",
             }}
           >
             Next

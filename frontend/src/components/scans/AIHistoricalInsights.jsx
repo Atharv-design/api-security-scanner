@@ -181,7 +181,7 @@ export default function AIHistoricalInsights() {
         {/* 1. Recovery Velocity */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -270,7 +270,7 @@ export default function AIHistoricalInsights() {
         {/* 2. Trend Predictor */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -355,7 +355,7 @@ export default function AIHistoricalInsights() {
         {/* 3. Threat Intelligence */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -436,7 +436,7 @@ export default function AIHistoricalInsights() {
         {/* 4. Fix Quality */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -460,14 +460,14 @@ export default function AIHistoricalInsights() {
                 fontSize: "13px",
               }}
             >
-              <ShieldCheck size={16} color="#3B82F6" /> Fix Quality
+              <ShieldCheck size={16} color="#BC6FF1" /> Fix Quality
             </div>
             <span
               style={{
-                color: "#3B82F6",
+                color: "#BC6FF1",
                 fontSize: "10px",
                 fontWeight: "700",
-                background: "rgba(59,130,246,.15)",
+                background: "rgba(188, 111, 241,.15)",
                 padding: "2px 6px",
                 borderRadius: "4px",
               }}
@@ -484,7 +484,7 @@ export default function AIHistoricalInsights() {
             }}
           >
             <span
-              style={{ color: "#3B82F6", fontSize: "24px", fontWeight: "800" }}
+              style={{ color: "#BC6FF1", fontSize: "24px", fontWeight: "800" }}
             >
               89%
             </span>
@@ -509,7 +509,7 @@ export default function AIHistoricalInsights() {
       {/* ─── Attack Surface Intelligence ────────────────────────────────── */}
       <div
         style={{
-          background: "#0B1220",
+          background: "#0D0318",
           border: "1px solid rgba(255,255,255,.06)",
           borderRadius: "14px",
           padding: "16px",
@@ -527,7 +527,7 @@ export default function AIHistoricalInsights() {
             marginBottom: "14px",
           }}
         >
-          <Globe size={16} color="#60A5FA" /> Attack Surface Intelligence
+          <Globe size={16} color="#BC6FF1" /> Attack Surface Intelligence
         </div>
         <div
           style={{
@@ -724,7 +724,7 @@ export default function AIHistoricalInsights() {
       {/* ─── Root Cause Breakdown ───────────────────────────────────────── */}
       <div
         style={{
-          background: "#0B1220",
+          background: "#0D0318",
           border: "1px solid rgba(255,255,255,.06)",
           borderRadius: "14px",
           padding: "16px",
@@ -798,7 +798,7 @@ export default function AIHistoricalInsights() {
       {/* ─── AI Action Plan (Recommendations) ───────────────────────────── */}
       <div
         style={{
-          background: "#0B1220",
+          background: "#0D0318",
           border: "1px solid rgba(255,255,255,.06)",
           borderRadius: "14px",
           padding: "16px",
@@ -841,8 +841,8 @@ export default function AIHistoricalInsights() {
             {
               priority: "LOW",
               text: "Increase endpoint coverage for sensitive assets",
-              color: "#3B82F6",
-              bg: "rgba(59,130,246,.12)",
+              color: "#BC6FF1",
+              bg: "rgba(188, 111, 241,.12)",
             },
           ].map((rec, i) => (
             <div
@@ -885,8 +885,8 @@ export default function AIHistoricalInsights() {
       <div
         style={{
           background:
-            "linear-gradient(135deg, rgba(59,130,246,.08) 0%, rgba(59,130,246,.02) 100%)",
-          border: "1px solid rgba(59,130,246,.2)",
+            "linear-gradient(135deg, rgba(188, 111, 241,.08) 0%, rgba(188, 111, 241,.02) 100%)",
+          border: "1px solid rgba(188, 111, 241,.2)",
           borderRadius: "30px",
           padding: "40px",
         }}
@@ -909,10 +909,10 @@ export default function AIHistoricalInsights() {
               fontSize: "13px",
             }}
           >
-            <Brain size={16} color="#60A5FA" /> AI Confidence & Sources
+            <Brain size={16} color="#BC6FF1" /> AI Confidence & Sources
           </div>
           <span
-            style={{ color: "#60A5FA", fontSize: "20px", fontWeight: "800" }}
+            style={{ color: "#BC6FF1", fontSize: "20px", fontWeight: "800" }}
           >
             97%
           </span>
@@ -931,7 +931,7 @@ export default function AIHistoricalInsights() {
             style={{
               width: "97%",
               height: "100%",
-              background: "linear-gradient(90deg, #3B82F6, #60A5FA)",
+              background: "linear-gradient(90deg, #BC6FF1, #BC6FF1)",
               borderRadius: "3px",
               boxShadow: "0 0 8px rgba(96,165,250,.4)",
             }}

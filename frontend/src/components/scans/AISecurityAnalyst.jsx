@@ -185,7 +185,7 @@ export default function AISecurityAnalyst({
           {/* Security Score */}
           <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -254,7 +254,7 @@ export default function AISecurityAnalyst({
             style={{
               marginTop: "12px",
               height: "6px",
-              background: "#1E293B",
+              background: "#1E0833",
               borderRadius: "999px",
               overflow: "hidden",
             }}
@@ -273,7 +273,7 @@ export default function AISecurityAnalyst({
         {/* AI Confidence */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             border: "1px solid rgba(255,255,255,.06)",
             borderRadius: "14px",
             padding: "16px",
@@ -342,7 +342,7 @@ export default function AISecurityAnalyst({
             style={{
               marginTop: "12px",
               height: "6px",
-              background: "#1E293B",
+              background: "#1E0833",
               borderRadius: "999px",
               overflow: "hidden",
             }}
@@ -431,8 +431,8 @@ export default function AISecurityAnalyst({
           </span>
           <span
             style={{
-              background: "#3B82F620",
-              color: "#60A5FA",
+              background: "rgba(137, 44, 220, 0.18)",
+              color: "#BC6FF1",
               borderRadius: "999px",
               padding: "4px 10px",
               fontSize: "11px",
@@ -474,8 +474,8 @@ export default function AISecurityAnalyst({
             </span>
             <span
               style={{
-                background: "#3B82F620",
-                color: "#60A5FA",
+                background: "rgba(137, 44, 220, 0.18)",
+                color: "#BC6FF1",
                 borderRadius: "999px",
                 padding: "4px 10px",
                 fontSize: "11px",
@@ -554,7 +554,7 @@ export default function AISecurityAnalyst({
               key={risk.name}
               className="ai-risk-card"
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 border: `1px solid ${risk.color}20`,
                 borderRadius: "12px",
                 padding: "12px 14px",
@@ -644,7 +644,7 @@ export default function AISecurityAnalyst({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                background: "#0B1220",
+                background: "#0D0318",
                 border: "1px solid rgba(34,197,94,.1)",
                 borderRadius: "10px",
                 padding: "12px 14px",
@@ -731,7 +731,7 @@ export default function AISecurityAnalyst({
             height: "44px",
             borderRadius: "12px",
             border: "1px solid rgba(255,255,255,.08)",
-            background: "#0B1220",
+            background: "#0D0318",
             color: "#FFFFFF",
             cursor: "pointer",
             fontWeight: "600",

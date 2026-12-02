@@ -176,7 +176,7 @@ export default function ScanHistoryDrawer({
     if (s === "high") return "#F97316";
     if (s === "medium") return "#FACC15";
     if (s === "low") return "#22C55E";
-    return "#60A5FA";
+    return "#BC6FF1";
   };
 
   const getSeverityBg = (severity) => {
@@ -308,7 +308,7 @@ export default function ScanHistoryDrawer({
               height: "42px",
               borderRadius: "12px",
               border: "1px solid rgba(255,255,255,.08)",
-              background: "#0B1220",
+              background: "#0D0318",
               color: "#94A3B8",
               cursor: "pointer",
               display: "flex",
@@ -414,7 +414,7 @@ export default function ScanHistoryDrawer({
         <div
           className="sd-risk-card"
           style={{
-            background: "linear-gradient(135deg, #0B1220 0%, #111827 100%)",
+            background: "linear-gradient(135deg, #0D0318 0%, #12031E 100%)",
             border: `1px solid ${getRiskBg(scanData.riskScore || 0)}`,
             borderRadius: "18px",
             padding: "20px",
@@ -554,7 +554,7 @@ export default function ScanHistoryDrawer({
             {
               title: "Total Findings",
               value: totalFindings,
-              color: "#60A5FA",
+              color: "#BC6FF1",
               icon: <Layers size={14} />,
               bg: "rgba(96,165,250,.06)",
             },
@@ -577,7 +577,7 @@ export default function ScanHistoryDrawer({
               key={item.title}
               className="sd-kpi"
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 border: "1px solid rgba(255,255,255,.06)",
                 borderRadius: "14px",
                 padding: "16px",
@@ -636,7 +636,7 @@ export default function ScanHistoryDrawer({
         {/* ─── Metadata (Fixed duration) ─── */}
         <div
           style={{
-            background: "#0B1220",
+            background: "#0D0318",
             borderRadius: "16px",
             padding: "18px",
             marginBottom: "18px",
@@ -756,7 +756,7 @@ export default function ScanHistoryDrawer({
                 key={vulnerability._id || idx}
                 className="sd-finding"
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   border: `1px solid ${severityColor}20`,
                   borderLeft: `3px solid ${severityColor}`,
                   borderRadius: "12px",
@@ -1058,7 +1058,7 @@ export default function ScanHistoryDrawer({
                             gap: "4px",
                             background: "rgba(96,165,250,.08)",
                             border: "1px solid rgba(96,165,250,.2)",
-                            color: "#60A5FA",
+                            color: "#BC6FF1",
                             padding: "4px 8px",
                             borderRadius: "6px",
                             fontSize: "10px",
@@ -1090,7 +1090,7 @@ export default function ScanHistoryDrawer({
           {vulnerabilities.length === 0 && (
             <div
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 border: "1px solid rgba(255,255,255,.05)",
                 borderRadius: "12px",
                 padding: "24px",
@@ -1162,7 +1162,7 @@ export default function ScanHistoryDrawer({
               height: "48px",
               borderRadius: "12px",
               border: "1px solid rgba(255,255,255,.08)",
-              background: "#0B1220",
+              background: "#0D0318",
               color: "#FFFFFF",
               fontWeight: "600",
               cursor: (!onRerun || scanData.status === "running") ? "not-allowed" : "pointer",

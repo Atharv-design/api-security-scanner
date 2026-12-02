@@ -348,7 +348,7 @@ export default function FindingsPanel({ scan, scanStatus, selectedVuln, onSelect
                     <div
                       style={{
                         height: "6px",
-                        background: "#1E293B",
+                        background: "#1E0833",
                         borderRadius: "999px",
                       }}
                     >
@@ -378,7 +378,7 @@ export default function FindingsPanel({ scan, scanStatus, selectedVuln, onSelect
                         toast.success(`Displaying CVSS vector and discovery trace details for ${item.title}`);
                       }}
                       style={{
-                        color: "#60A5FA",
+                        color: "#BC6FF1",
                         cursor: "pointer",
                       }}
                     >

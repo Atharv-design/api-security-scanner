@@ -164,7 +164,7 @@ export default function ScanComparisonModal({
           transform: "translate(-50%,-50%)",
           width: "1200px",
           maxWidth: "95vw",
-          background: "#071126",
+          background: "#0D0318",
           border: "1px solid rgba(255,255,255,.08)",
           borderRadius: "24px",
           padding: "24px",
@@ -197,7 +197,7 @@ export default function ScanComparisonModal({
               height: "42px",
               borderRadius: "12px",
               border: "1px solid rgba(255,255,255,.08)",
-              background: "#0B1220",
+              background: "#0D0318",
               color: "#FFFFFF",
               cursor: "pointer",
             }}
@@ -223,7 +223,7 @@ export default function ScanComparisonModal({
             >
               <div
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   border: "1px solid rgba(34,197,94,.15)",
                   borderRadius: "18px",
                   padding: "18px",
@@ -238,7 +238,7 @@ export default function ScanComparisonModal({
                   style={{
                     width: "100%",
                     height: "44px",
-                    background: "#071126",
+                    background: "#0D0318",
                     border: "1px solid rgba(255,255,255,0.08)",
                     borderRadius: "10px",
                     color: "#FFFFFF",
@@ -256,13 +256,13 @@ export default function ScanComparisonModal({
 
               <div
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   border: "1px solid rgba(96,165,250,.15)",
                   borderRadius: "18px",
                   padding: "18px",
                 }}
               >
-                <div style={{ color: "#60A5FA", fontWeight: "700", marginBottom: "12px" }}>
+                <div style={{ color: "#BC6FF1", fontWeight: "700", marginBottom: "12px" }}>
                   Select Scan B (Comparison/Older)
                 </div>
                 <select
@@ -271,7 +271,7 @@ export default function ScanComparisonModal({
                   style={{
                     width: "100%",
                     height: "44px",
-                    background: "#071126",
+                    background: "#0D0318",
                     border: "1px solid rgba(255,255,255,0.08)",
                     borderRadius: "10px",
                     color: "#FFFFFF",
@@ -339,13 +339,13 @@ export default function ScanComparisonModal({
                   {
                     label: "Coverage",
                     value: coverageVal,
-                    color: "#60A5FA",
+                    color: "#BC6FF1",
                   },
                 ].map((item) => (
                   <div
                     key={item.label}
                     style={{
-                      background: "#0B1220",
+                      background: "#0D0318",
                       border: "1px solid rgba(255,255,255,.06)",
                       borderRadius: "16px",
                       padding: "16px",
@@ -367,7 +367,7 @@ export default function ScanComparisonModal({
               </div>
               <div style={{ color: "#CBD5E1", lineHeight: "1.8", fontSize: "13px" }}>
                 Comparing scan <strong style={{ color: "#A855F7" }}>{scanAId}</strong> (Current)
-                against <strong style={{ color: "#60A5FA" }}>{scanBId}</strong> (Previous).
+                against <strong style={{ color: "#BC6FF1" }}>{scanBId}</strong> (Previous).
                 Security posture shows a {riskPct >= 0 ? "reductive improvement" : "potential regression"} trend.
                 Critical findings changed from {critB} to {critA}. Total findings changed from {findingsB} to {findingsA}.
               </div>
@@ -376,7 +376,7 @@ export default function ScanComparisonModal({
             {/* Comparison Table */}
             <div
               style={{
-                background: "#0B1220",
+                background: "#0D0318",
                 borderRadius: "18px",
                 overflow: "hidden",
                 marginBottom: "24px",
@@ -444,7 +444,7 @@ export default function ScanComparisonModal({
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
               <div
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   borderRadius: "18px",
                   padding: "18px",
                 }}
@@ -478,7 +478,7 @@ export default function ScanComparisonModal({
 
               <div
                 style={{
-                  background: "#0B1220",
+                  background: "#0D0318",
                   borderRadius: "18px",
                   padding: "18px",
                 }}
@@ -515,7 +515,7 @@ export default function ScanComparisonModal({
             <div
               style={{
                 marginTop: "24px",
-                background: "#0B1220",
+                background: "#0D0318",
                 borderRadius: "18px",
                 padding: "18px",
               }}
@@ -567,7 +567,7 @@ export default function ScanComparisonModal({
                   <div style={{ color: "#64748B", fontSize: "12px" }}>Confidence</div>
                   <div
                     style={{
-                      color: "#60A5FA",
+                      color: "#BC6FF1",
                       fontSize: "28px",
                       fontWeight: "800",
                       marginTop: "6px",

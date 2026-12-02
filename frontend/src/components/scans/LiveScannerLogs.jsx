@@ -194,9 +194,9 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
           <button
             onClick={() => setIsAutoScroll((prev) => !prev)}
             style={{
-              background: isAutoScroll ? "rgba(56, 189, 248, 0.15)" : "rgba(255, 255, 255, 0.06)",
-              border: `1px solid ${isAutoScroll ? "rgba(56, 189, 248, 0.4)" : "rgba(255, 255, 255, 0.1)"}`,
-              color: isAutoScroll ? "#38BDF8" : "#94A3B8",
+              background: isAutoScroll ? "rgba(188, 111, 241, 0.15)" : "rgba(255, 255, 255, 0.06)",
+              border: `1px solid ${isAutoScroll ? "rgba(188, 111, 241, 0.4)" : "rgba(255, 255, 255, 0.1)"}`,
+              color: isAutoScroll ? "#BC6FF1" : "#94A3B8",
               borderRadius: "8px",
               padding: "6px 12px",
               fontSize: "11px",
@@ -255,7 +255,7 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
 
       {/* Filter Tabs & Search Bar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", gap: "12px" }}>
-        <div style={{ display: "flex", gap: "6px", background: "rgba(15, 23, 42, 0.8)", padding: "4px", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.08)" }}>
+        <div style={{ display: "flex", gap: "6px", background: "rgba(18, 3, 30, 0.8)", padding: "4px", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.08)" }}>
           {["ALL", "THREATS", "INFO", "AI TRACES"].map((tab) => (
             <button
               key={tab}
@@ -286,7 +286,7 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
               width: "100%",
-              background: "rgba(15, 23, 42, 0.9)",
+              background: "rgba(18, 3, 30, 0.9)",
               border: "1px solid rgba(255, 255, 255, 0.1)",
               borderRadius: "8px",
               padding: "5px 10px 5px 30px",
@@ -323,7 +323,7 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
             <span style={{ marginLeft: "8px", color: "#94A3B8", fontWeight: "700" }}>athx-scanner-engine ~ bash</span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#38BDF8" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#BC6FF1" }}>
             <Cpu size={11} />
             <span>REAL TELEMETRY STREAM</span>
           </div>
@@ -410,7 +410,7 @@ export default function LiveScannerLogs({ scan, scanStatus, liveLogs = [] }) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
           <TerminalIcon size={13} color="#F97316" />
-          <span>Events Processed: <strong style={{ color: "#38BDF8" }}>{eventCount}</strong></span>
+          <span>Events Processed: <strong style={{ color: "#BC6FF1" }}>{eventCount}</strong></span>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>

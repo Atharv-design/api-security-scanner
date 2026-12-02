@@ -207,7 +207,7 @@ export default function SecurityPostureEvolution() {
     return (
       <div
         style={{
-          background: "linear-gradient(180deg, #090e1a 0%, #030712 100%)",
+          background: "linear-gradient(180deg, #090e1a 0%, #000000 100%)",
           border: "1px solid rgba(255, 255, 255, 0.05)",
           borderRadius: "24px",
           padding: "28px",
@@ -237,7 +237,7 @@ export default function SecurityPostureEvolution() {
   return (
     <div
       style={{
-        background: "linear-gradient(180deg, #070d19 0%, #030712 100%)",
+        background: "linear-gradient(180deg, #070d19 0%, #000000 100%)",
         border: "1px solid rgba(255, 255, 255, 0.06)",
         borderRadius: "24px",
         padding: "28px",
@@ -357,7 +357,7 @@ export default function SecurityPostureEvolution() {
         <div style={{ display: "flex", gap: "8px" }}>
           {[
             { label: "AI RAG VERIFIED", color: "#A855F7", bg: "rgba(168,85,247,.1)" },
-            { label: `LIVE TARGETS: ${summary?.totalScans ?? 0}`, color: "#3B82F6", bg: "rgba(59,130,246,.1)" },
+            { label: `LIVE TARGETS: ${summary?.totalScans ?? 0}`, color: "#BC6FF1", bg: "rgba(188, 111, 241,.1)" },
             { label: "POSTURE EXCELLENT", color: "#10B981", bg: "rgba(16,185,129,.1)" },
           ].map((chip) => (
             <div
@@ -422,7 +422,7 @@ export default function SecurityPostureEvolution() {
         {[
           { label: "CVSS Risk Exposure", value: riskScore, desc: `${riskScore}/10.0 (Average)`, color: "#EF4444", bg: "rgba(239, 68, 68, 0.01)", border: "rgba(239, 68, 68, 0.1)" },
           { label: "Critical Findings", value: criticalFindings, desc: `${criticalFindings} Open items`, color: "#F59E0B", bg: "rgba(245, 158, 11, 0.01)", border: "rgba(245, 158, 11, 0.1)" },
-          { label: "Remediation Rate", value: `${remediatedRate}%`, desc: "Resolved in cycles", color: "#3B82F6", bg: "rgba(59, 130, 246, 0.01)", border: "rgba(59, 130, 246, 0.1)" },
+          { label: "Remediation Rate", value: `${remediatedRate}%`, desc: "Resolved in cycles", color: "#BC6FF1", bg: "rgba(188, 111, 241, 0.01)", border: "rgba(188, 111, 241, 0.1)" },
           { label: "Maturity Rating", value: `${averageScore}/100`, desc: "Overall audit score", color: "#A855F7", bg: "rgba(168, 85, 247, 0.01)", border: "rgba(168, 85, 247, 0.1)" },
         ].map((item) => (
           <div
@@ -465,7 +465,7 @@ export default function SecurityPostureEvolution() {
         <div style={{ display: "flex", gap: "20px" }}>
           {[
             { label: "Security Score", color: "#A855F7" },
-            { label: "Remediation Rate", color: "#3B82F6" },
+            { label: "Remediation Rate", color: "#BC6FF1" },
             { label: "Risk Factor (x10)", color: "#EF4444" },
           ].map((item) => (
             <div key={item.label} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -485,8 +485,8 @@ export default function SecurityPostureEvolution() {
               <stop offset="95%" stopColor="#A855F7" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="colorRemediation" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
+              <stop offset="5%" stopColor="#BC6FF1" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#BC6FF1" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="colorRisk" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#EF4444" stopOpacity={0.2} />
@@ -499,7 +499,7 @@ export default function SecurityPostureEvolution() {
           <Tooltip content={<CustomTooltip />} />
 
           <Area type="monotone" dataKey="Security Score" stroke="#A855F7" strokeWidth={2.5} fill="url(#colorSecurity)" name="Security Score" />
-          <Area type="monotone" dataKey="Remediation Rate" stroke="#3B82F6" strokeWidth={2.5} fill="url(#colorRemediation)" name="Remediation Rate" />
+          <Area type="monotone" dataKey="Remediation Rate" stroke="#BC6FF1" strokeWidth={2.5} fill="url(#colorRemediation)" name="Remediation Rate" />
           <Area type="monotone" dataKey="Risk Factor" stroke="#EF4444" strokeWidth={2} fill="url(#colorRisk)" name="Risk Factor" />
         </AreaChart>
       </ResponsiveContainer>
@@ -546,14 +546,14 @@ export default function SecurityPostureEvolution() {
             padding: "20px",
           }}
         >
-          <div style={{ color: "#3B82F6", fontSize: "10.5px", fontWeight: "800", letterSpacing: "1px", marginBottom: "12px" }}>
+          <div style={{ color: "#BC6FF1", fontSize: "10.5px", fontWeight: "800", letterSpacing: "1px", marginBottom: "12px" }}>
             📂 LOCAL RAG KNOWLEDGE VECTORS
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {[
               { key: "CWE Standards", count: ragSources?.categories?.cwe ?? 2, pct: 40, color: "#EF4444" },
               { key: "OWASP Top 10 Profiles", count: ragSources?.categories?.owasp ?? 2, pct: 50, color: "#F59E0B" },
-              { key: "GitHub Security Bulletins", count: ragSources?.categories?.["github-adv"] ?? 30, pct: 85, color: "#3B82F6" },
+              { key: "GitHub Security Bulletins", count: ragSources?.categories?.["github-adv"] ?? 30, pct: 85, color: "#BC6FF1" },
               { key: "Web-Crawler Search Cache", count: ragSources?.categories?.["web-cache"] ?? 1, pct: 30, color: "#10B981" },
             ].map((source) => (
               <div key={source.key} style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -598,7 +598,7 @@ export default function SecurityPostureEvolution() {
             </div>
           </div>
           <div style={{ height: "6px", background: "rgba(255,255,255,0.06)", borderRadius: "3px", position: "relative" }}>
-            <div style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${averageScore}%`, background: "linear-gradient(90deg, #10B981 0%, #3B82F6 100%)", borderRadius: "3px" }} />
+            <div style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${averageScore}%`, background: "linear-gradient(90deg, #10B981 0%, #BC6FF1 100%)", borderRadius: "3px" }} />
             <div style={{ position: "absolute", left: "81%", top: "-3px", bottom: "-3px", width: "3px", background: "#EF4444", borderRadius: "1px" }} />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "9px", color: "#64748B", marginTop: "8px" }}>

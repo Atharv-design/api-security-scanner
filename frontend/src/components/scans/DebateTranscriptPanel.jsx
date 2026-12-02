@@ -9,7 +9,7 @@ import { Scale, MessageSquare, CheckCircle, AlertTriangle, ChevronDown, ChevronU
 const MODEL_COLORS = {
   claude: { color: "#D97706", bg: "rgba(217,119,6,0.08)", label: "Claude", icon: "⚗️" },
   openai: { color: "#22C55E", bg: "rgba(34,197,94,0.08)", label: "GPT-4", icon: "🧠" },
-  gemini: { color: "#3B82F6", bg: "rgba(59,130,246,0.08)", label: "Gemini", icon: "💎" },
+  gemini: { color: "#BC6FF1", bg: "rgba(188, 111, 241,0.08)", label: "Gemini", icon: "💎" },
   groq: { color: "#8B5CF6", bg: "rgba(139,92,246,0.08)", label: "Groq", icon: "⚡" },
   deepseek: { color: "#EC4899", bg: "rgba(236,72,153,0.08)", label: "DeepSeek", icon: "🔍" },
   default: { color: "#94A3B8", bg: "rgba(148,163,184,0.08)", label: "AI Model", icon: "🤖" },
@@ -27,7 +27,7 @@ function ModelChip({ model, vote }) {
       <span style={{ fontSize: "11px", fontWeight: "700", color: cfg.color }}>{cfg.label}</span>
       {vote !== undefined && (
         <span style={{
-          fontSize: "10px", fontWeight: "800", color: "#030712",
+          fontSize: "10px", fontWeight: "800", color: "#000000",
           background: vote ? "#22C55E" : "#EF4444",
           padding: "1px 5px", borderRadius: "3px", marginLeft: "2px",
         }}>{vote ? "VULN" : "SAFE"}</span>

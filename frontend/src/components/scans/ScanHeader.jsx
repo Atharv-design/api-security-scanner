@@ -2,7 +2,7 @@ import { Search, Save, Play, Shield, Activity } from "lucide-react";
 
 export default function ScanHeader({ scan, onStartScan, onTemplate }) {
   const stats = [
-    { label: "Total Findings", value: scan ? String(scan.totalFindings ?? 0) : "0", color: "#3B82F6", glow: "rgba(59, 130, 246, 0.15)" },
+    { label: "Total Findings", value: scan ? String(scan.totalFindings ?? 0) : "0", color: "#BC6FF1", glow: "rgba(188, 111, 241, 0.15)" },
     { label: "Critical", value: scan ? String(scan.criticalCount ?? 0) : "0", color: "#EF4444", glow: "rgba(239, 68, 68, 0.15)" },
     { label: "Status", value: scan?.status ? scan.status.toUpperCase() : "READY", color: "#10B981", glow: "rgba(16, 185, 129, 0.15)" },
   ];
@@ -10,7 +10,7 @@ export default function ScanHeader({ scan, onStartScan, onTemplate }) {
   return (
     <div
       style={{
-        background: "linear-gradient(180deg, #070D1A 0%, #03070E 100%)",
+        background: "linear-gradient(180deg, #0A0212 0%, #000000 100%)",
         border: "1px solid rgba(255, 255, 255, 0.05)",
         borderRadius: "22px",
         padding: "26px",
@@ -127,7 +127,7 @@ export default function ScanHeader({ scan, onStartScan, onTemplate }) {
             onClick={onTemplate}
             className="action-btn-custom"
           >
-            <Save size={14} color="#3B82F6" />
+            <Save size={14} color="#BC6FF1" />
             Template
           </button>
 
@@ -227,7 +227,7 @@ export default function ScanHeader({ scan, onStartScan, onTemplate }) {
           padding: 0 20px;
           border-radius: 12px;
           border: none;
-          background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+          background: linear-gradient(135deg, #7C3AED 0%, #BC6FF1 100%);
           color: #FFFFFF;
           display: flex;
           align-items: center;

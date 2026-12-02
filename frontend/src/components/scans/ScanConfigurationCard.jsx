@@ -381,7 +381,7 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
         }
 
         .sci-fi-scan-btn.disabled {
-          background: #1E293B;
+          background: #1E0833;
           color: #64748B;
           cursor: not-allowed;
           box-shadow: none;
@@ -414,8 +414,8 @@ export default function ScanConfigurationCard({ url, setUrl, onStartScan, isScan
         }
 
         .sci-fi-import-btn.import-blue:hover {
-          border-color: rgba(59, 130, 246, 0.4);
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.12);
+          border-color: rgba(188, 111, 241, 0.4);
+          box-shadow: 0 0 15px rgba(188, 111, 241, 0.12);
         }
 
         .sci-fi-import-btn.import-green:hover {

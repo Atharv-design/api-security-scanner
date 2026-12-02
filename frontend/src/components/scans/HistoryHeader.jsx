@@ -37,7 +37,7 @@ export default function HistoryHeader({ onCompare = () => {}, selectedCount = 0 
       value: "245",
       trend: "+18 this month",
       trendColor: "#22C55E",
-      color: "#60A5FA",
+      color: "#BC6FF1",
       bg: "rgba(96,165,250,.1)",
       border: "rgba(96,165,250,.25)",
       Icon: Activity,
@@ -78,7 +78,7 @@ export default function HistoryHeader({ onCompare = () => {}, selectedCount = 0 
   return (
     <div
       style={{
-        background: "linear-gradient(180deg,#071126,#020617)",
+        background: "linear-gradient(180deg,#0D0318,#020617)",
         border: "1px solid rgba(255,255,255,.08)",
         borderRadius: "24px",
         padding: "24px",
@@ -310,7 +310,7 @@ export default function HistoryHeader({ onCompare = () => {}, selectedCount = 0 
       >
         <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
           {[
-            { label: "Scans", value: "245", color: "#60A5FA" },
+            { label: "Scans", value: "245", color: "#BC6FF1" },
             { label: "Assets", value: "28", color: "#A855F7" },
             { label: "Endpoints", value: "820", color: "#EF4444" },
             { label: "History", value: "18 Months", color: "#22C55E" },
@@ -566,7 +566,7 @@ export default function HistoryHeader({ onCompare = () => {}, selectedCount = 0 
       {/* ─── AI Insight Strip ───────────────────────────────────────────── */}
       <div
         style={{
-          background: "linear-gradient(90deg, rgba(168,85,247,.12) 0%, rgba(59,130,246,.06) 100%)",
+          background: "linear-gradient(90deg, rgba(168,85,247,.12) 0%, rgba(188, 111, 241,.06) 100%)",
           border: "1px solid rgba(168,85,247,.3)",
           borderRadius: "14px",
           padding: "14px 18px",
