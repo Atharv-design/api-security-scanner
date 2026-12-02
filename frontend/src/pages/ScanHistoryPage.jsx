@@ -237,21 +237,21 @@ function StatCard({ icon, title, value, trend, trendColor = "#8B5CF6", id = "sc"
 /* ─── Status Badge ───────────────────────────────────────────────────────── */
 function StatusBadge({ status }) {
   const m = {
-    completed: { bg: "rgba(34,197,94,0.06)", color: T.success, border: "rgba(34,197,94,0.15)" },
-    running:   { bg: "rgba(96,165,250,0.06)", color: "#60A5FA", border: "rgba(96,165,250,0.15)" },
-    failed:    { bg: "rgba(239,68,68,0.06)",  color: T.critical, border: "rgba(239,68,68,0.15)" },
-    pending:   { bg: "rgba(250,204,21,0.04)",  color: T.yellow,   border: "rgba(250,204,21,0.12)" },
+    completed: { color: T.success },
+    running:   { color: "#60A5FA" },
+    failed:    { color: T.critical },
+    pending:   { color: T.yellow },
   };
   const s = (status||"pending").toLowerCase();
   const st = m[s]||m.pending;
   return (
     <span style={{
-      display:"inline-flex", alignItems:"center", gap:"5px",
-      padding:"2px 8px", borderRadius:"999px", fontSize:"10px", fontWeight:"700",
-      background:st.bg, color:st.color, border:`1px solid ${st.border}`,
-      letterSpacing: "0.2px"
+      display:"inline-flex", alignItems:"center", gap:"6px",
+      fontSize:"11.5px", fontWeight:"600",
+      color:st.color,
+      whiteSpace:"nowrap",
     }}>
-      <span style={{ width:"4px", height:"4px", borderRadius:"50%", background:st.color,
+      <span style={{ width:"6px", height:"6px", borderRadius:"50%", background:st.color,
         ...(s==="running"?{animation:"blink 1.2s ease infinite"}:{})
       }} />
       {s.charAt(0).toUpperCase()+s.slice(1)}
@@ -260,20 +260,17 @@ function StatusBadge({ status }) {
 }
 
 /* ─── Severity Badge ─────────────────────────────────────────────────────── */
-function SevBadge({ count, color, label }) {
+function SevBadge({ count, label }) {
   if (!count) return null;
   const isCrit = label.toUpperCase() === "CRIT";
-  const bg = isCrit ? "rgba(239, 68, 68, 0.1)" : "rgba(249, 115, 22, 0.1)";
   const txt = isCrit ? "#F87171" : "#FB923C";
-  const border = isCrit ? "rgba(239, 68, 68, 0.2)" : "rgba(249, 115, 22, 0.2)";
 
   return (
     <span style={{
-      padding:"2px 8px", borderRadius:"999px", fontSize:"9.5px", fontWeight:"700",
-      background: bg, color: txt, border: `1px solid ${border}`,
-      textTransform: "uppercase",
-      letterSpacing: "0.4px"
-    }}>{count} {label}</span>
+      fontSize:"11.5px", fontWeight:"700",
+      color: txt,
+      whiteSpace: "nowrap",
+    }}>· {count} {label.toLowerCase()}</span>
   );
 }
 
@@ -954,47 +951,55 @@ export default function ScanHistoryPage() {
                     </td>
 
                     {/* Profile */}
-                    <td style={{padding:"14px 20px"}}>
-                      <span style={{
-                        padding:"3px 10px", borderRadius:"6px", fontSize:"10px", fontWeight:"700",
-                        background:"rgba(139,92,246,.08)", color:"rgba(139,92,246,0.9)",
-                        border:"1px solid rgba(139,92,246,.15)", letterSpacing:"0.2px",
-                      }}>
-                        {sc.profile||"Full Security Audit"}
-                      </span>
+                    <td style={{padding:"14px 20px", color:"#94A3B8", fontSize:"12px", fontWeight:"500", whiteSpace:"nowrap"}}>
+                      {sc.profile||"Full Security Audit"}
                     </td>
 
                     {/* Date */}
-                    <td style={{padding:"14px 20px",color:"#475569",fontSize:"11.5px",whiteSpace:"nowrap",fontWeight:"500"}}>{date}</td>
+                    <td style={{padding:"14px 20px",color:"#94A3B8",fontSize:"11.5px",whiteSpace:"nowrap",fontWeight:"500"}}>{date}</td>
 
                     {/* Duration */}
-                    <td style={{padding:"14px 20px",color:"#475569",fontSize:"11.5px",fontFamily:"monospace"}}>{dur}</td>
+                    <td style={{padding:"14px 20px",color:"#64748B",fontSize:"11.5px",fontFamily:"monospace"}}>{dur}</td>
 
                     {/* Findings */}
-                    <td style={{padding:"14px 20px"}}>
-                      <div style={{display:"flex",alignItems:"center",gap:"6px",flexWrap:"wrap"}}>
-                        <span style={{color:finds>0?"#FB923C":"#22C55E",fontWeight:"700",fontSize:"12px"}}>
-                          {finds>0?`${finds}`:`✓ Clean`}
-                        </span>
-                        <SevBadge count={sc.criticalCount} color={T.critical} label="CRIT"/>
-                        <SevBadge count={sc.highCount}     color={T.warning}  label="HIGH"/>
-                      </div>
+                    <td style={{padding:"14px 20px", whiteSpace:"nowrap"}}>
+                      {(() => {
+                        const crit = sc.criticalCount || 0;
+                        const high = sc.highCount || 0;
+                        const hasIssues = finds > 0 || crit > 0 || high > 0;
+                        const totalShown = finds > 0 ? finds : crit + high;
+                        if (!hasIssues) {
+                          return (
+                            <span style={{color:"#22C55E",fontWeight:"600",fontSize:"12px"}}>
+                              ✓ Clean
+                            </span>
+                          );
+                        }
+                        return (
+                          <div style={{display:"inline-flex",alignItems:"center",gap:"6px"}}>
+                            <span style={{color:"#E2E8F0",fontWeight:"700",fontSize:"12px",fontVariantNumeric:"tabular-nums"}}>
+                              {totalShown} total
+                            </span>
+                            <SevBadge count={crit} label="CRIT"/>
+                            <SevBadge count={high} label="HIGH"/>
+                          </div>
+                        );
+                      })()}
                     </td>
 
                     {/* Risk */}
-                    <td style={{padding:"14px 20px"}}>
-                      <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
-                        <div style={{width:"40px",height:"3px",borderRadius:"999px",
-                          background:"rgba(255,255,255,.06)",overflow:"hidden"}}>
-                          <div style={{height:"100%",width:`${Math.min(100,risk*10)}%`,
-                            borderRadius:"999px",
-                            background: riskBg,
-                            boxShadow: riskShadow}}/>
-                        </div>
-                        <span style={{color: riskColor,fontSize:"12px",fontWeight:"700",fontFamily:"monospace"}}>
-                          {risk?Number(risk).toFixed(1):"—"}
+                    <td style={{padding:"14px 20px", whiteSpace:"nowrap"}}>
+                      {risk ? (
+                        <span style={{display:"inline-flex",alignItems:"center",gap:"6px",fontVariantNumeric:"tabular-nums"}}>
+                          <span style={{width:"6px",height:"6px",borderRadius:"50%",background:riskColor}}/>
+                          <span style={{color:riskColor,fontSize:"12.5px",fontWeight:"700"}}>
+                            {Number(risk).toFixed(1)}
+                          </span>
+                          <span style={{color:"#64748B",fontSize:"10.5px",fontWeight:"600"}}>/ 10</span>
                         </span>
-                      </div>
+                      ) : (
+                        <span style={{color:"#64748B",fontSize:"12px"}}>—</span>
+                      )}
                     </td>
 
                     {/* Status */}
@@ -1002,7 +1007,7 @@ export default function ScanHistoryPage() {
 
                     {/* Actions */}
                     <td style={{padding:"14px 20px"}} onClick={e=>e.stopPropagation()}>
-                      <div style={{display:"flex",gap:"5px"}}>
+                      <div style={{display:"flex",gap:"4px"}}>
                         <button className="sh-btn" onClick={()=>handleView(sc)} title="View Details"
                           style={{background:"transparent", color:"#94A3B8", borderRadius:"50%", border:"none", width:"30px", height:"30px", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", transition:"background 0.15s ease, color 0.15s ease"}}
                           onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,255,255,0.08)";e.currentTarget.style.color="#FFF"}}
@@ -1017,10 +1022,10 @@ export default function ScanHistoryPage() {
                         </button>
                         <button className="sh-btn" onClick={()=>handleRerun(sc)} title="Re-run"
                           disabled={isRun}
-                          style={{background:isRun?"rgba(255,255,255,.03)":"rgba(249,115,22,.08)",color:isRun?T.dimmed:T.warning,
-                            borderRadius:"8px", border:"none", padding:"6px", cursor:isRun?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center"}}
-                          onMouseEnter={e=>{if(!isRun){e.currentTarget.style.background="rgba(249,115,22,.15)"}}}
-                          onMouseLeave={e=>{e.currentTarget.style.background=isRun?"rgba(255,255,255,.03)":"rgba(249,115,22,.08)"}}>
+                          style={{background:"transparent",color:isRun?T.dimmed:"#BC6FF1",
+                            borderRadius:"50%", border:"none", width:"30px", height:"30px", cursor:isRun?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", transition:"background 0.15s ease"}}
+                          onMouseEnter={e=>{if(!isRun){e.currentTarget.style.background="rgba(188,111,241,0.14)"}}}
+                          onMouseLeave={e=>{e.currentTarget.style.background="transparent"}}>
                           <RotateCw size={13} style={{animation:isRun?"spin 1.5s linear infinite":"none"}}/>
                         </button>
                       </div>
