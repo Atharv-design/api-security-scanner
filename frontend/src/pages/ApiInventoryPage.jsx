@@ -767,15 +767,15 @@ export default function ApiInventoryPage() {
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "13px" }}>
                   <thead>
-                    <tr style={{ background: "rgba(255,255,255,0.025)", color: "#64748B", borderBottom: "1px solid rgba(255,255,255,0.08)", fontSize: "11px", fontWeight: "900", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                      <th style={{ padding: "16px 20px" }}>Method</th>
-                      <th style={{ padding: "16px 20px" }}>Endpoint Path</th>
-                      <th style={{ padding: "16px 20px" }}>Resource Type</th>
-                      <th style={{ padding: "16px 20px" }}>Confidence</th>
-                      <th style={{ padding: "16px 20px" }}>Auth Scheme</th>
-                      <th style={{ padding: "16px 20px" }}>Sensitivity</th>
-                      <th style={{ padding: "16px 20px" }}>Risk Tier</th>
-                      <th style={{ padding: "16px 20px", textAlign: "right" }}>Action</th>
+                    <tr style={{ background: "rgba(82, 5, 123, 0.14)", color: "#94A3B8", borderBottom: "1px solid rgba(188, 111, 241, 0.16)", fontSize: "10.5px", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.7px" }}>
+                      <th style={{ padding: "12px 18px" }}>Method</th>
+                      <th style={{ padding: "12px 18px" }}>Endpoint Path</th>
+                      <th style={{ padding: "12px 18px" }}>Type</th>
+                      <th style={{ padding: "12px 18px" }}>Confidence</th>
+                      <th style={{ padding: "12px 18px" }}>Auth Scheme</th>
+                      <th style={{ padding: "12px 18px" }}>Sensitivity</th>
+                      <th style={{ padding: "12px 18px" }}>Risk</th>
+                      <th style={{ padding: "12px 18px", textAlign: "right" }}>Action</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -786,33 +786,37 @@ export default function ApiInventoryPage() {
                       const rStyle = getRiskStyle(ep.riskScore);
                       const resBadge = getResourceTypeBadge(ep.resourceType || "REST API", ep.isVerifiedApi);
                       const confidence = ep.confidenceScore || (ep.isVerifiedApi ? 95 : 60);
+                      const confidenceTier = confidence >= 90 ? "Verified" : confidence >= 75 ? "High" : "Moderate";
+                      const isPublicAuth = ep.authType === "Public / Unauthenticated";
+                      const riskLabel = ep.riskScore ? ep.riskScore.charAt(0).toUpperCase() + ep.riskScore.slice(1).toLowerCase() : "Low";
 
                       return (
                         <tr
                           key={ep._id}
                           onClick={() => setSelectedEndpoint(ep)}
                           style={{
-                            borderBottom: "1px solid rgba(255,255,255,0.04)",
+                            borderBottom: "1px solid rgba(188, 111, 241, 0.08)",
                             cursor: "pointer",
-                            transition: "all 0.15s ease",
+                            transition: "background 0.15s ease",
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.03)")}
+                          onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(137, 44, 220, 0.08)")}
                           onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                         >
                           {/* Method */}
-                          <td style={{ padding: "16px 20px" }}>
+                          <td style={{ padding: "13px 18px", whiteSpace: "nowrap" }}>
                             <span
                               style={{
-                                fontSize: "11px",
-                                fontWeight: "900",
+                                fontSize: "10.5px",
+                                fontWeight: "800",
+                                fontFamily: "monospace",
                                 color: mStyle.color,
                                 background: mStyle.bg,
-                                border: `1px solid ${mStyle.border}`,
-                                boxShadow: mStyle.shadow,
-                                padding: "4px 10px",
-                                borderRadius: "7px",
-                                letterSpacing: "0.5px",
+                                padding: "3px 8px",
+                                borderRadius: "6px",
+                                letterSpacing: "0.4px",
                                 display: "inline-block",
+                                minWidth: "54px",
+                                textAlign: "center",
                               }}
                             >
                               {ep.method}
@@ -820,113 +824,106 @@ export default function ApiInventoryPage() {
                           </td>
 
                           {/* Path & Host */}
-                          <td style={{ padding: "16px 20px" }}>
-                            <div style={{ fontFamily: "monospace", fontWeight: "700", color: "#F8FAFC", fontSize: "13.5px", letterSpacing: "0.2px" }}>
+                          <td style={{ padding: "13px 18px" }}>
+                            <div style={{ fontFamily: "monospace", fontWeight: "700", color: "#F8FAFC", fontSize: "13px", letterSpacing: "0.15px" }}>
                               {ep.path}
                             </div>
-                            <div style={{ fontSize: "11px", color: "#64748B", fontFamily: "monospace", marginTop: "3px", display: "flex", gap: "6px", alignItems: "center" }}>
+                            <div style={{ fontSize: "11px", color: "#64748B", fontFamily: "monospace", marginTop: "2px", display: "flex", gap: "8px", alignItems: "center" }}>
                               <span>{ep.host}</span>
                               {ep.detectedBy && ep.detectedBy.length > 0 && (
-                                <span style={{ color: "#38BDF8", background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.25)", padding: "1px 6px", borderRadius: "4px", fontSize: "10px", fontWeight: "700" }}>
-                                  ✓ {ep.detectedBy.join(", ")}
+                                <span style={{ color: "#94A3B8", fontSize: "10.5px", fontFamily: "sans-serif" }}>
+                                  • {ep.detectedBy.join(", ")}
                                 </span>
                               )}
                             </div>
                           </td>
 
-                          {/* Resource Type */}
-                          <td style={{ padding: "16px 20px" }}>
-                            <span
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: "800",
-                                color: resBadge.color,
-                                background: resBadge.bg,
-                                border: `1px solid ${resBadge.border}`,
-                                padding: "5px 10px",
-                                borderRadius: "7px",
-                                whiteSpace: "nowrap",
-                                display: "inline-block",
-                              }}
-                            >
+                          {/* Resource Type (Clean inline dot + text) */}
+                          <td style={{ padding: "13px 18px", whiteSpace: "nowrap" }}>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", color: "#CBD5E1" }}>
+                              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: resBadge.color, flexShrink: 0 }} />
                               {resBadge.label}
                             </span>
                           </td>
 
-                          {/* Confidence Score */}
-                          <td style={{ padding: "16px 20px" }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                              <div style={{ width: "48px", background: "rgba(255,255,255,0.06)", height: "6px", borderRadius: "3px", overflow: "hidden" }}>
-                                <div
-                                  style={{
-                                    width: `${confidence}%`,
-                                    height: "100%",
-                                    background: confidence >= 90 ? "linear-gradient(90deg, #10B981, #34D399)" : confidence >= 75 ? "linear-gradient(90deg, #3B82F6, #60A5FA)" : "#EAB308",
-                                    boxShadow: "0 0 8px rgba(52,211,153,0.4)",
-                                  }}
-                                />
-                              </div>
-                              <span style={{ fontSize: "11.5px", fontWeight: "900", color: confidence >= 90 ? "#34D399" : "#FBBF24" }}>
+                          {/* Confidence (Mature tabular score + label, no chunky bar) */}
+                          <td style={{ padding: "13px 18px", whiteSpace: "nowrap" }}>
+                            <div style={{ display: "inline-flex", alignItems: "baseline", gap: "6px", fontVariantNumeric: "tabular-nums" }}>
+                              <span style={{ fontSize: "12.5px", fontWeight: "700", color: confidence >= 90 ? "#86EFAC" : confidence >= 75 ? "#E2E8F0" : "#FCD34D" }}>
                                 {confidence}%
                               </span>
+                              <span style={{ fontSize: "10.5px", color: "#64748B", fontWeight: "600" }}>
+                                {confidenceTier}
+                              </span>
                             </div>
                           </td>
 
-                          {/* Auth Scheme */}
-                          <td style={{ padding: "16px 20px", color: "#CBD5E1", fontSize: "12px", fontWeight: "700" }}>
-                            {ep.authType === "Public / Unauthenticated" ? (
-                              <span style={{ color: "#EAB308", background: "rgba(234,179,8,0.1)", border: "1px solid rgba(234,179,8,0.25)", padding: "4px 9px", borderRadius: "6px" }}>
-                                Public
-                              </span>
-                            ) : (
-                              <span style={{ color: "#34D399", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", padding: "4px 9px", borderRadius: "6px" }}>
-                                {ep.authType}
-                              </span>
-                            )}
-                          </td>
-
-                          {/* Sensitivity */}
-                          <td style={{ padding: "16px 20px" }}>
-                            <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
-                              {(ep.dataSensitivity || ["Public"]).map((tag, i) => (
-                                <span key={i} style={{ fontSize: "10px", fontWeight: "800", background: "rgba(249,115,22,0.15)", border: "1px solid rgba(249,115,22,0.3)", color: "#F97316", padding: "2px 7px", borderRadius: "5px" }}>
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </td>
-
-                          {/* Risk Tier */}
-                          <td style={{ padding: "16px 20px" }}>
-                            <span style={{ fontSize: "10px", fontWeight: "900", color: rStyle.color, background: rStyle.bg, border: `1px solid ${rStyle.border}`, padding: "4px 9px", borderRadius: "6px", letterSpacing: "0.5px" }}>
-                              {ep.riskScore?.toUpperCase() || "LOW"}
+                          {/* Auth Scheme (Clean icon + text) */}
+                          <td style={{ padding: "13px 18px", whiteSpace: "nowrap" }}>
+                            <span
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                fontSize: "12px",
+                                fontWeight: "600",
+                                color: isPublicAuth ? "#FCD34D" : "#86EFAC",
+                              }}
+                            >
+                              <Lock size={12} style={{ opacity: 0.85 }} />
+                              {isPublicAuth ? "Public" : ep.authType}
                             </span>
                           </td>
 
-                          {/* Action */}
-                          <td style={{ padding: "16px 20px", textAlign: "right" }}>
+                          {/* Sensitivity (Clean dot-separated tags, no orange boxes) */}
+                          <td style={{ padding: "13px 18px" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", fontSize: "11.5px", fontWeight: "600" }}>
+                              {(ep.dataSensitivity || ["Public"]).map((tag, i, arr) => {
+                                const isSensitive = /pii|auth|token|secret|payment|pci/i.test(tag);
+                                return (
+                                  <span
+                                    key={i}
+                                    style={{
+                                      color: isSensitive ? "#FDBA74" : "#94A3B8",
+                                    }}
+                                  >
+                                    {tag}{i < arr.length - 1 ? " ·" : ""}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          </td>
+
+                          {/* Risk Tier (Clean severity dot + text) */}
+                          <td style={{ padding: "13px 18px", whiteSpace: "nowrap" }}>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "700", color: rStyle.color }}>
+                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: rStyle.color }} />
+                              {riskLabel}
+                            </span>
+                          </td>
+
+                          {/* Action (Clean ghost link) */}
+                          <td style={{ padding: "13px 18px", textAlign: "right", whiteSpace: "nowrap" }}>
                             <button
+                              type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSelectedEndpoint(ep);
                               }}
                               style={{
-                                background: "rgba(137, 44, 220, 0.16)",
-                                border: "1px solid rgba(188, 111, 241, 0.35)",
+                                background: "transparent",
+                                border: "none",
                                 color: "#BC6FF1",
-                                padding: "7px 14px",
-                                borderRadius: "8px",
-                                fontSize: "11.5px",
-                                fontWeight: "800",
+                                padding: "4px 6px",
+                                fontSize: "12px",
+                                fontWeight: "700",
                                 cursor: "pointer",
                                 display: "inline-flex",
                                 alignItems: "center",
-                                gap: "4px",
-                                transition: "all 0.2s ease",
-                                boxShadow: "none",
+                                gap: "3px",
                               }}
                             >
-                              Inspect <ChevronRight size={13} />
+                              Inspect <ChevronRight size={14} />
                             </button>
                           </td>
                         </tr>
