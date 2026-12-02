@@ -23,12 +23,12 @@ export const FloatingNav = ({
 }) => {
   return (
     <motion.nav
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       aria-label="Primary Navigation"
       className={cn(
-        "fixed inset-x-0 bottom-5 z-50 mx-auto flex max-w-fit items-center justify-center gap-1 rounded-full border border-[#BC6FF1]/30 bg-[#000000]/35 px-3 py-2 backdrop-blur-xl shadow-[0_8px_32px_rgba(82,5,123,0.35)]",
+        "fixed inset-x-0 top-4 z-50 mx-auto flex max-w-fit items-center justify-center gap-1 rounded-full border border-[#BC6FF1]/30 bg-[#000000]/35 px-3 py-2 backdrop-blur-xl shadow-[0_8px_32px_rgba(82,5,123,0.35)]",
         className,
       )}
     >

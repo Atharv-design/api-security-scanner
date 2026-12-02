@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import FloatingNavbar from "../components/layouts/FloatingNavbar";
 import { FlightAirportMap } from "@/components/ui/flightcn-flight-airport";
 import { Outlet, useLocation } from "react-router-dom";
 import SocketProvider from "../sockets/SocketProvider";
 import useSocketEvent from "../sockets/useSocketEvent";
-import api from "../services/api";
 import toast from "react-hot-toast";
 
 const BACKGROUND_ROUTES = [
@@ -45,28 +44,6 @@ export default function MainLayout() {
   const location = useLocation();
   const mainRef = useRef(null);
   const layoutRef = useRef(null);
-  const [apiHealth, setApiHealth] = useState({ ok: null, latencyMs: null });
-
-  useEffect(() => {
-    let cancelled = false;
-    const pingHealth = async () => {
-      const start = performance.now();
-      try {
-        const base = api.defaults.baseURL?.replace(/\/api\/?$/, "") || "http://localhost:5000";
-        const res = await fetch(`${base}/health`);
-        const ms = Math.round(performance.now() - start);
-        if (!cancelled) setApiHealth({ ok: res.ok, latencyMs: ms });
-      } catch {
-        if (!cancelled) setApiHealth({ ok: false, latencyMs: null });
-      }
-    };
-    pingHealth();
-    const timer = setInterval(pingHealth, 30000);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -77,29 +54,6 @@ export default function MainLayout() {
     if (mainRef.current) mainRef.current.scrollTop = 0;
     if (layoutRef.current) layoutRef.current.scrollTop = 0;
   }, [location.pathname]);
-
-  const getPageTitle = (path) => {
-    switch (path) {
-      case "/":
-        return "Overview";
-      case "/inventory":
-        return "API Discovery";
-      case "/vulnerabilities":
-        return "Vulnerability Management";
-      case "/scans":
-        return "Security Testing";
-      case "/history":
-        return "Scan History";
-      case "/reports":
-        return "Reports & Evidence";
-      case "/settings":
-        return "Settings";
-      case "/copilot":
-        return "AI Security Copilot";
-      default:
-        return "API Security Scanner";
-    }
-  };
 
   return (
     <SocketProvider>
@@ -144,7 +98,7 @@ export default function MainLayout() {
         }}
       />
 
-      {/* Right Column Container */}
+      {/* Main Content Container */}
       <div
         style={{
           flex: 1,
@@ -157,103 +111,7 @@ export default function MainLayout() {
           background: "transparent",
         }}
       >
-        {/* Top Navigation Bar Header */}
-        <header
-          style={{
-            height: "70px",
-            minHeight: "70px",
-            borderBottom: "1px solid rgba(188, 111, 241, 0.16)",
-            background: "rgba(9, 1, 18, 0.45)",
-            backdropFilter: "blur(12px)",
-            WebkitBackdropFilter: "blur(12px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "0 24px",
-            boxSizing: "border-box",
-            position: "relative",
-            zIndex: 10,
-          }}
-        >
-          {/* Left: Dynamic Title */}
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <h2
-              style={{
-                fontSize: "18px",
-                fontWeight: "900",
-                margin: 0,
-                color: "#FFF",
-                letterSpacing: "0.5px",
-                textTransform: "uppercase",
-              }}
-            >
-              {getPageTitle(location.pathname)}
-            </h2>
-          </div>
-
-
-          {/* Right: Live API Engine Status */}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                background:
-                  apiHealth.ok === false
-                    ? "rgba(239, 68, 68, 0.1)"
-                    : "rgba(188, 111, 241, 0.08)",
-                border:
-                  apiHealth.ok === false
-                    ? "1px solid rgba(239, 68, 68, 0.3)"
-                    : "1px solid rgba(188, 111, 241, 0.25)",
-                padding: "6px 12px",
-                borderRadius: "8px",
-              }}
-            >
-              <span
-                style={{
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  background:
-                    apiHealth.ok === false
-                      ? "#EF4444"
-                      : apiHealth.ok === true
-                        ? "#22C55E"
-                        : "#BC6FF1",
-                  boxShadow:
-                    apiHealth.ok === false
-                      ? "0 0 8px #EF4444"
-                      : apiHealth.ok === true
-                        ? "0 0 8px #22C55E"
-                        : "0 0 8px #BC6FF1",
-                  display: "inline-block",
-                }}
-              />
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: "800",
-                  color:
-                    apiHealth.ok === false
-                      ? "#FCA5A5"
-                      : apiHealth.ok === true
-                        ? "#22C55E"
-                        : "#BC6FF1",
-                  fontFamily: "monospace",
-                  letterSpacing: "0.5px",
-                }}
-              >
-                {apiHealth.ok === true
-                  ? `API: ONLINE${apiHealth.latencyMs !== null ? ` • ${apiHealth.latencyMs}ms` : ""}`
-                  : apiHealth.ok === false
-                    ? "API: STANDBY"
-                    : "API: CHECKING"}
-              </span>
-            </div>
-          </div>
-        </header>
+        <FloatingNavbar />
 
         {/* Scrollable Main Content Container */}
         <main
@@ -263,11 +121,11 @@ export default function MainLayout() {
             boxSizing: "border-box",
             overflowY: location.pathname === "/copilot" ? "hidden" : "auto",
             overflowX: "hidden",
-            padding: location.pathname === "/copilot" ? "0" : "16px 20px 92px",
+            padding: location.pathname === "/copilot" ? "76px 0 0" : "80px 20px 24px",
             minWidth: 0,
             position: "relative",
             background: "transparent",
-            height: location.pathname === "/copilot" ? "calc(100vh - 70px)" : "auto",
+            height: location.pathname === "/copilot" ? "100vh" : "auto",
             display: location.pathname === "/copilot" ? "flex" : "block",
             flexDirection: "column",
           }}
@@ -275,8 +133,6 @@ export default function MainLayout() {
           <Outlet />
         </main>
       </div>
-
-      <FloatingNavbar />
       </div>
     </SocketProvider>
   );
