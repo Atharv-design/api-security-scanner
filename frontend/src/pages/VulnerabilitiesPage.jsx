@@ -50,14 +50,14 @@ const COLORS = {
   warning: "#F97316",
   success: "#22C55E",
   yellow: "#FACC15",
-  dark: "#0F172A",
-  darkAlt: "#071126",
-  darkGray: "#090d16",
+  dark: "#000000",
+  darkAlt: "#12031E",
+  darkGray: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
   textSecondary: "#64748B",
-  purple: "#8B5CF6",
-  purpleGradient: "#7C3AED",
-  border: "rgba(255,255,255,.08)",
-  background: "#030712"
+  purple: "#BC6FF1",
+  purpleGradient: "#892CDC",
+  border: "rgba(188, 111, 241, 0.22)",
+  background: "transparent"
 };
 
 const styles = {
@@ -262,12 +262,12 @@ const styles = {
     marginLeft: "4px",
   },
   select: {
-    background: COLORS.background,
+    background: "rgba(0, 0, 0, 0.65)",
     border: `1px solid ${COLORS.border}`,
     borderRadius: "10px",
     padding: "6px 12px",
     fontSize: "12px",
-    color: "#D1D5DB",
+    color: "#E2E8F0",
     fontWeight: "600",
     outline: "none",
     cursor: "pointer",
@@ -282,10 +282,10 @@ const styles = {
     left: "12px",
     width: "14px",
     height: "14px",
-    color: COLORS.muted,
+    color: "#BC6FF1",
   },
   searchInput: {
-    background: COLORS.background,
+    background: "rgba(0, 0, 0, 0.65)",
     border: `1px solid ${COLORS.border}`,
     borderRadius: "10px",
     padding: "6px 12px 6px 34px",
@@ -303,8 +303,8 @@ const styles = {
     fontSize: "12px",
     fontWeight: "700",
     border: `1px solid ${COLORS.border}`,
-    background: "#0c1220",
-    color: "#D1D5DB",
+    background: "rgba(82, 5, 123, 0.2)",
+    color: "#E2E8F0",
     cursor: "pointer",
   },
   mainGrid: {
@@ -735,6 +735,8 @@ export default function VulnerabilitiesPage() {
   const [status, setStatus] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [cweFilter, setCweFilter] = useState("");
+  const [owaspFilter, setOwaspFilter] = useState("");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [matrixFilter, setMatrixFilter] = useState(null); // { exp, imp }
 
@@ -800,13 +802,13 @@ export default function VulnerabilitiesPage() {
             try {
               return v.inventory?.endpoint ? new URL(v.inventory.endpoint).hostname : "api.example.com";
             } catch {
-              return "api.example.com";
+              return v.inventory?.endpoint || "";
             }
-          }))];
-          setUniqueAssets(assets.length > 0 ? assets : ["api.example.com", "billing-service.io", "gateway.auth.net"]);
+          })).filter(Boolean)];
+          setUniqueAssets(assets);
         }
       } catch (err) {
-        setUniqueAssets(["api.example.com", "billing-service.io", "gateway.auth.net"]);
+        setUniqueAssets([]);
       }
     };
     fetchAssets();
@@ -839,6 +841,8 @@ export default function VulnerabilitiesPage() {
         status: status !== "all" ? status : undefined,
         profile: scanProfile !== "all" ? scanProfile : undefined,
         target: targetAsset !== "all" ? targetAsset : undefined,
+        cwe: cweFilter.trim() || undefined,
+        owasp: owaspFilter.trim() || undefined,
       };
 
       const res = await getVulnerabilities(params);
@@ -880,7 +884,36 @@ export default function VulnerabilitiesPage() {
       fetchIntelligence();
     };
     loadAll();
-  }, [page, debouncedSearch, severity, status, matrixFilter, scanProfile, targetAsset]);
+  }, [page, debouncedSearch, severity, status, matrixFilter, scanProfile, targetAsset, cweFilter, owaspFilter]);
+
+  const handleExportCsv = () => {
+    if (!vulnerabilities.length) {
+      toast.error("No vulnerabilities to export");
+      return;
+    }
+    const headers = ["Severity", "Title", "Endpoint", "CVSS", "CWE", "OWASP", "Category", "Status"];
+    const rows = vulnerabilities.map((v) => [
+      v.severity || "",
+      `"${String(v.title || "").replace(/"/g, '""')}"`,
+      `"${String(v.endpoint || v.inventory?.endpoint || "/").replace(/"/g, '""')}"`,
+      v.cvss ?? "",
+      v.cwe || "",
+      v.owasp || "",
+      `"${String(v.category || "").replace(/"/g, '""')}"`,
+      v.status || "open",
+    ]);
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `vulnerabilities_export_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    toast.success("Exported vulnerabilities CSV");
+  };
 
   // Handle status change
   const handleStatusChange = async (vulnId, newStatus) => {
@@ -937,8 +970,8 @@ export default function VulnerabilitiesPage() {
         .action-btn:hover { background: rgba(255,255,255,0.06) !important; color: #FFF !important; }
         .page-btn { transition: all 0.2s ease; }
         .page-btn:hover:not(:disabled) { background: rgba(255,255,255,0.06) !important; border-color: rgba(255,255,255,0.15) !important; color: #FFF !important; }
-        .status-select { background: #0d1527 !important; border: 1px solid rgba(255,255,255,0.08) !important; color: #E2E8F0 !important; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; transition: all 0.2s ease; }
-        .status-select:hover { border-color: rgba(255,255,255,0.18) !important; }
+        .status-select { background: rgba(0, 0, 0, 0.7) !important; border: 1px solid rgba(188, 111, 241, 0.25) !important; color: #E2E8F0 !important; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; transition: all 0.2s ease; }
+        .status-select:hover { border-color: rgba(188, 111, 241, 0.5) !important; }
       `}</style>
       
       {/* 1. Header Banner */}
@@ -977,9 +1010,21 @@ export default function VulnerabilitiesPage() {
             <Brain style={{ width: "16px", height: "16px" }} />
             AI Scan Assistant
           </button>
-          <button style={styles.timeButton}>
-            <Clock style={{ width: "16px", height: "16px" }} />
-            Last scan: 2 hours ago
+          <button
+            type="button"
+            onClick={() => {
+              fetchVulnerabilityList();
+              fetchIntelligence();
+              toast.success("Synced live vulnerability records");
+            }}
+            style={{
+              ...styles.timeButton,
+              background: "rgba(82, 5, 123, 0.2)",
+              border: `1px solid ${COLORS.border}`,
+            }}
+          >
+            <RefreshCw style={{ width: "15px", height: "15px", color: "#BC6FF1" }} />
+            Refresh Data
           </button>
         </div>
       </div>      {/* 2. Top Metrics Section */}
@@ -1115,7 +1160,7 @@ export default function VulnerabilitiesPage() {
           </div>
 
           {/* Search bar and advanced filter */}
-          <div style={{ display: "flex", gap: "12px", itemsCenter: "center" }}>
+          <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
             <div style={styles.searchWrapper}>
               <Search style={styles.searchIcon} />
               <input
@@ -1139,14 +1184,26 @@ export default function VulnerabilitiesPage() {
 
         {/* Advanced Filters Expandable strip */}
         {showAdvanced && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", padding: "12px 0", borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", padding: "12px 0", borderTop: "1px solid rgba(188, 111, 241, 0.14)" }}>
             <div>
               <label style={styles.filterLabel}>CWE CODE</label>
-              <input type="text" placeholder="e.g. CWE-79" style={{ ...styles.select, width: "100%", marginTop: "4px" }} />
+              <input
+                type="text"
+                value={cweFilter}
+                onChange={(e) => { setCweFilter(e.target.value); setPage(1); }}
+                placeholder="e.g. CWE-79"
+                style={{ ...styles.select, width: "100%", marginTop: "4px" }}
+              />
             </div>
             <div>
               <label style={styles.filterLabel}>OWASP CATEGORY</label>
-              <input type="text" placeholder="e.g. API1:2023" style={{ ...styles.select, width: "100%", marginTop: "4px" }} />
+              <input
+                type="text"
+                value={owaspFilter}
+                onChange={(e) => { setOwaspFilter(e.target.value); setPage(1); }}
+                placeholder="e.g. API1:2023"
+                style={{ ...styles.select, width: "100%", marginTop: "4px" }}
+              />
             </div>
             <div style={{ display: "flex", alignItems: "flex-end" }}>
               <button 
@@ -1375,32 +1432,35 @@ export default function VulnerabilitiesPage() {
           </div>
         </div>
 
-        {/* AI Risk Prediction widgets */}
+        {/* Risk & Exposure Summary (Real computed telemetry) */}
         <div style={styles.predictionCard}>
           <div style={{ width: "100%" }}>
             <div style={styles.cardTitleRow}>
-              <h3 style={styles.cardTitle}>AI Risk Prediction</h3>
+              <h3 style={styles.cardTitle}>Risk Exposure Summary</h3>
               <Brain style={{ width: "16px", height: "16px", color: COLORS.purple }} />
             </div>
-            <p style={styles.cardSub}>Predicting future vulnerability trends</p>
+            <p style={styles.cardSub}>Live severity ratio across scanned assets</p>
           </div>
 
-          {/* Predict Speedometer */}
           <div style={styles.predSpeedoWrapper}>
             <div style={styles.predSpeedoArc}></div>
-            <div style={styles.predSpeedoLabel}>High</div>
+            <div style={styles.predSpeedoLabel}>{intelligence?.riskExposureText || "Low"}</div>
           </div>
 
           <div style={styles.predStats}>
             <div>
-              <div style={styles.predStatTitle}>PROBABILITY OF CRITICAL</div>
+              <div style={styles.predStatTitle}>CRIT + HIGH SHARE</div>
               <div style={{ ...styles.predStatVal, color: COLORS.critical }}>
-                72% <span style={{ fontSize: "11px", color: COLORS.critical }}>▲ 14%</span>
+                {intelligence?.total > 0
+                  ? `${Math.round((((intelligence?.counts?.critical || 0) + (intelligence?.counts?.high || 0)) / intelligence.total) * 100)}%`
+                  : "0%"}
               </div>
             </div>
             <div>
-              <div style={styles.predStatTitle}>EXPECTED NEW VULNS</div>
-              <div style={{ ...styles.predStatVal, color: "#E2E8F0" }}>14 - 21</div>
+              <div style={styles.predStatTitle}>UNRESOLVED FINDINGS</div>
+              <div style={{ ...styles.predStatVal, color: "#E2E8F0" }}>
+                {(intelligence?.remediation?.pending ?? 0) + (intelligence?.remediation?.inProgress ?? 0)}
+              </div>
             </div>
           </div>
         </div>
@@ -1495,19 +1555,19 @@ export default function VulnerabilitiesPage() {
             <p style={styles.tableSub}>Detailed list matching current filters</p>
           </div>
 
-          <button style={styles.exportBtn}>
+          <button type="button" onClick={handleExportCsv} style={styles.exportBtn}>
             <FileSpreadsheet style={{ width: "14px", height: "14px" }} />
             Export CSV
           </button>
         </div>
 
         {loadingList ? (
-          <div style={{ display: "flex", flexDirection: "column", itemsCenter: "center", py: "32px", textAlign: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "32px 0", textAlign: "center" }}>
             <RefreshCw style={{ width: "32px", height: "32px", color: COLORS.purple, margin: "0 auto 12px auto", animation: "spin 1s linear infinite" }} />
             <p style={{ fontSize: "12px", color: COLORS.muted }}>Querying database records...</p>
           </div>
         ) : vulnerabilities.length === 0 ? (
-          <div style={{ display: "flex", flexDirection: "column", itemsCenter: "center", py: "48px", textAlign: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "48px 0", textAlign: "center" }}>
             <Shield style={{ width: "40px", height: "40px", color: "#334155", margin: "0 auto 12px auto" }} />
             <p style={{ fontSize: "14px", fontWeight: "600", color: COLORS.muted }}>No vulnerabilities match filter parameters</p>
             <p style={{ fontSize: "12px", color: "#475569", marginTop: "4px" }}>Try resetting matrix or dropdown filters</p>
@@ -1529,6 +1589,9 @@ export default function VulnerabilitiesPage() {
               <tbody>
                 {vulnerabilities.map((v) => {
                   const badgeStyles = getSeverityStyles(v.severity);
+                  const sevLabel = v.severity
+                    ? v.severity.charAt(0).toUpperCase() + v.severity.slice(1).toLowerCase()
+                    : "Medium";
                   return (
                     <motion.tr 
                       key={v._id}
@@ -1536,20 +1599,19 @@ export default function VulnerabilitiesPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
                       className="table-row"
-                      style={{ borderBottom: "1px solid rgba(255,255,255,.04)" }}
+                      style={{ borderBottom: "1px solid rgba(188, 111, 241, 0.08)" }}
                     >
-                      <td style={styles.td}>
+                      <td style={{ ...styles.td, whiteSpace: "nowrap" }}>
                         <span style={{ 
-                          padding: "3px 8px", 
-                          borderRadius: "6px", 
-                          fontSize: "10px", 
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          fontSize: "12px", 
                           fontWeight: "700", 
-                          textTransform: "uppercase",
-                          background: badgeStyles.background,
                           color: badgeStyles.color,
-                          border: badgeStyles.border
                         }}>
-                          {v.severity}
+                          <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: badgeStyles.color }} />
+                          {sevLabel}
                         </span>
                       </td>
                       <td style={{ ...styles.td, fontWeight: "600" }}>
