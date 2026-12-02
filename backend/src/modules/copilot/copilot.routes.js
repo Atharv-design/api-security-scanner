@@ -22,6 +22,7 @@ const {
   getRAGSources,
   generateRemediationFix,
   explainVulnerabilityRisk,
+  askMiniChat,
 } = require("./copilot.controller");
 
 // Public model registry (no auth needed)
@@ -33,6 +34,7 @@ router.get("/sources", authenticate, getRAGSources);
 // Real AI Remediation & Risk Analysis
 router.post("/remediate", authenticate, generateRemediationFix);
 router.post("/explain-risk", authenticate, explainVulnerabilityRisk);
+router.post("/ask", authenticate, askMiniChat);
 
 // Conversation CRUD
 router.get("/conversations", authenticate, getConversations);

@@ -2353,6 +2353,95 @@ Respond strictly in valid JSON format:
   }
 };
 
+const askMiniChat = async (req, res) => {
+  try {
+    const { message, history = [] } = req.body || {};
+    const query = typeof message === "string" ? message.trim() : "";
+
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Message is required" });
+    }
+
+    const llmRegistry = require("../llm/llm.registry");
+
+    const systemMessage = {
+      role: "system",
+      content:
+        "You are ATHX Ask AI, a helpful, concise AI assistant built into an API Security Scanner dashboard. Answer any question clearly and accurately (whether security-related or general).",
+    };
+
+    const sanitizedHistory = Array.isArray(history)
+      ? history
+          .slice(-8)
+          .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+          .map((m) => ({ role: m.role, content: m.content.trim() }))
+      : [];
+
+    const formattedMessages = [
+      systemMessage,
+      ...sanitizedHistory,
+      { role: "user", content: query },
+    ];
+
+    const keyedProviders = [
+      process.env.GEMINI_API_KEY ? "gemini" : null,
+      process.env.GROQ_API_KEY ? "groq" : null,
+      process.env.OPENAI_API_KEY ? "openai" : null,
+      process.env.OPENROUTER_API_KEY ? "openrouter" : null,
+      process.env.ANTHROPIC_API_KEY ? "claude" : null,
+      process.env.DEEPSEEK_API_KEY ? "deepseek" : null,
+      process.env.TOGETHER_API_KEY ? "together" : null,
+      process.env.MISTRAL_API_KEY ? "mistral" : null,
+      process.env.COHERE_API_KEY ? "cohere" : null,
+    ].filter(Boolean);
+
+    const freeAndLocalProviders = ["pollinations", "ollama", "lmstudio"];
+    const providerChain = Array.from(new Set([...keyedProviders, ...freeAndLocalProviders]));
+
+    for (const providerName of providerChain) {
+      try {
+        const adapter = llmRegistry.adapters?.[providerName];
+        if (!adapter || typeof adapter.generate !== "function") continue;
+
+        const result = await adapter.generate(formattedMessages, {
+          timeout: 15000,
+          temperature: 0.7,
+        });
+
+        const replyText =
+          typeof result === "string" ? result.trim() : (result?.content || "").trim();
+
+        if (replyText) {
+          return res.json({
+            success: true,
+            reply: replyText,
+            provider: providerName,
+            model: result?.model || providerName,
+          });
+        }
+      } catch (err) {
+        console.warn(`[AskAI] Provider "${providerName}" failed, trying next:`, err.message);
+      }
+    }
+
+    const fallbackText = generateContextualFallback(query, {
+      scanCount: 0,
+      criticalCount: 0,
+      topTarget: "Workspace",
+    });
+
+    return res.json({
+      success: true,
+      reply: fallbackText,
+      provider: "offline-fallback",
+      model: "local-engine",
+    });
+  } catch (err) {
+    console.error("askMiniChat error:", err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = {
   getAvailableModels,
   getConversations,
@@ -2374,4 +2463,5 @@ module.exports = {
   getRAGSources,
   generateRemediationFix,
   explainVulnerabilityRisk,
+  askMiniChat,
 };

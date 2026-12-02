@@ -10,6 +10,7 @@ export interface FloatingNavItem {
   link: string;
   icon?: React.ReactNode;
   active?: boolean;
+  onClick?: () => void;
 }
 
 export const FloatingNav = ({
@@ -32,26 +33,50 @@ export const FloatingNav = ({
         className,
       )}
     >
-      {navItems.map((navItem) => (
-        <Link
-          key={navItem.link}
-          to={navItem.link}
-          title={navItem.name}
-          className={cn(
-            "relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200",
-            navItem.active
-              ? "border border-[#892CDC]/70 bg-gradient-to-r from-[#52057B]/75 to-[#892CDC]/40 text-white shadow-[0_0_16px_rgba(137,44,220,0.35)]"
-              : "border border-transparent text-[#BC6FF1]/85 hover:border-[#52057B]/70 hover:bg-[#52057B]/30 hover:text-white",
-          )}
-        >
-          <span className="flex shrink-0 items-center justify-center">
-            {navItem.icon}
-          </span>
-          <span className="hidden whitespace-nowrap sm:inline-block">
-            {navItem.name}
-          </span>
-        </Link>
-      ))}
+      {navItems.map((navItem) => {
+        const itemClassName = cn(
+          "relative flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200",
+          navItem.active
+            ? "border border-[#892CDC]/70 bg-gradient-to-r from-[#52057B]/75 to-[#892CDC]/40 text-white shadow-[0_0_16px_rgba(137,44,220,0.35)]"
+            : "border border-transparent text-[#BC6FF1]/85 hover:border-[#52057B]/70 hover:bg-[#52057B]/30 hover:text-white",
+        );
+
+        const content = (
+          <>
+            <span className="flex shrink-0 items-center justify-center">
+              {navItem.icon}
+            </span>
+            <span className="hidden whitespace-nowrap sm:inline-block">
+              {navItem.name}
+            </span>
+          </>
+        );
+
+        if (navItem.onClick) {
+          return (
+            <button
+              key={navItem.name}
+              type="button"
+              onClick={navItem.onClick}
+              title={navItem.name}
+              className={itemClassName}
+            >
+              {content}
+            </button>
+          );
+        }
+
+        return (
+          <Link
+            key={navItem.link}
+            to={navItem.link}
+            title={navItem.name}
+            className={itemClassName}
+          >
+            {content}
+          </Link>
+        );
+      })}
       {rightAction && (
         <div className="ml-1 flex items-center border-l border-[#52057B]/50 pl-2">
           {rightAction}

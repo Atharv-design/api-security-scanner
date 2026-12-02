@@ -10,8 +10,10 @@ import {
   ShieldAlert,
   SquareActivity,
   History,
+  Brain,
   LogOut,
 } from "lucide-react";
+import AskAIMiniChat from "./AskAIMiniChat";
 
 const menuItems = [
   { name: "Overview", path: "/", icon: LayoutGrid },
@@ -26,18 +28,28 @@ export default function FloatingNavbar() {
   const { currentUser, user, logout } = useAuth();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [showAskAI, setShowAskAI] = useState(false);
 
   const userEmail = currentUser?.email || user?.email || "No Email";
 
-  const navItems = menuItems.map((item) => {
-    const Icon = item.icon;
-    return {
-      name: item.name,
-      link: item.path,
-      active: location.pathname === item.path,
-      icon: <Icon className="h-4 w-4 shrink-0" />,
-    };
-  });
+  const navItems = [
+    ...menuItems.map((item) => {
+      const Icon = item.icon;
+      return {
+        name: item.name,
+        link: item.path,
+        active: !showAskAI && location.pathname === item.path,
+        icon: <Icon className="h-4 w-4 shrink-0" />,
+      };
+    }),
+    {
+      name: "Ask AI",
+      link: "#ask-ai",
+      active: showAskAI,
+      icon: <Brain className="h-4 w-4 shrink-0 text-[#BC6FF1]" />,
+      onClick: () => setShowAskAI((prev) => !prev),
+    },
+  ];
 
   const logoutAction = (
     <button
@@ -54,6 +66,7 @@ export default function FloatingNavbar() {
   return (
     <>
       <FloatingNav navItems={navItems} rightAction={logoutAction} />
+      <AskAIMiniChat open={showAskAI} onClose={() => setShowAskAI(false)} />
 
       {showLogoutModal &&
         createPortal(
