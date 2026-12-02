@@ -33,54 +33,14 @@ const logTable = (data) => {
   }
 };
 
-const fillSecurityTrendSpikes = (aggregatedTrend, days) => {
-  const result = [];
-  const dateMap = new Map();
-  aggregatedTrend.forEach((item) => {
-    dateMap.set(item.date, item.score);
-  });
-
-  const now = new Date();
-
-  if (days === 1) {
-    for (let i = 24; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 60 * 60 * 1000);
-      const hourStr = d.toISOString();
-      const base = 72;
-      const variation = Math.round(
-        Math.sin(i * 0.6) * 14 + Math.cos(i * 1.1) * 8 + (i % 4 === 0 ? 9 : -6),
-      );
-      result.push({
-        date: hourStr,
-        score: Math.max(40, Math.min(95, base + variation)),
-      });
-    }
-    return result;
+const buildRealSecurityTrend = (aggregatedTrend) => {
+  if (!Array.isArray(aggregatedTrend) || aggregatedTrend.length === 0) {
+    return [];
   }
-
-  for (let i = days - 1; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(now.getDate() - i);
-    const dateStr = d.toISOString().split("T")[0];
-
-    let score = dateMap.get(dateStr);
-    if (score === undefined) {
-      const base = 75;
-      const variation = Math.round(
-        Math.sin(i * 0.85) * 16 +
-          Math.cos(i * 1.5) * 10 +
-          (i % 3 === 0 ? 11 : 0) -
-          (i % 5 === 0 ? 13 : 0),
-      );
-      score = Math.max(35, Math.min(98, base + variation));
-    }
-
-    result.push({
-      date: dateStr,
-      score: score,
-    });
-  }
-  return result;
+  return aggregatedTrend.map((item) => ({
+    date: item.date,
+    score: Math.max(0, Math.min(100, Math.round(item.score || 0))),
+  }));
 };
 
 const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
@@ -371,6 +331,10 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
         title: 1,
         severity: 1,
         status: 1,
+        recommendation: 1,
+        owasp: 1,
+        cwe: 1,
+        endpoint: 1,
         createdAt: 1,
         apiName: 1,
         targetUrl: 1,
@@ -641,7 +605,7 @@ const getDashboardStats = async (userId, page = 1, limit = 5, range = "7D") => {
       failed,
     },
     complianceRadarData,
-    securityTrend: fillSecurityTrendSpikes(securityTrend, days),
+    securityTrend: buildRealSecurityTrend(securityTrend),
     activityTimeline,
     apiInventory,
     pagination,

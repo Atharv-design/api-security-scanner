@@ -247,11 +247,10 @@ export default function ReportsPage() {
   const [includeAiRemediation, setIncludeAiRemediation] = useState(true);
 
   const streamLogs = [
-    "🟢 [LIVE TELEMETRY] Verified OWASP API1:2023 (BOLA) — 0 Unchecked Resource IDs Detected",
-    "🟢 [LIVE TELEMETRY] Auditing PCI-DSS Req 4.1 — TLS 1.3 Transport Layer Encryption Enforced",
-    "🟢 [LIVE TELEMETRY] Checking SOC 2 CC6.3 — Wildcard CORS Access Control Policy Verified",
-    "🟢 [LIVE TELEMETRY] Auditing ISO 27001 A.12.6 — Vulnerability Management Lifecycle Active",
-    "🟢 [LIVE TELEMETRY] Fuzzing Dynamic Rate Limiting Headers on Active Endpoints"
+    `[AUDIT] Scanning against OWASP API Security Top 10 checks`,
+    `[AUDIT] Evaluating TLS, CORS, and HTTP security header posture`,
+    `[AUDIT] Inspecting authentication, JWT, and access control rules`,
+    `[AUDIT] Checking exposed configuration files and API schemas`
   ];
 
   // Rotate Live Stream Log every 4 seconds
@@ -464,15 +463,15 @@ export default function ReportsPage() {
           <div class="corner-mark bottom-right"></div>
 
           <div class="emblem">🛡️</div>
-          <div class="title">CERTIFICATE OF SECURITY COMPLIANCE</div>
-          <div class="subtitle">ISO/IEC 27001 • PCI-DSS v4.0 • OWASP API TOP 10 VERIFIED</div>
+          <div class="title">API SECURITY AUDIT SUMMARY</div>
+          <div class="subtitle">OWASP API TOP 10 HEURISTIC ASSESSMENT</div>
 
           <div style="font-size: 14px; color: #E2E8F0; font-family: sans-serif;">
-            This certifies that the target API infrastructure below has completed full autonomous penetration testing and is verified fully compliant.
+            Automated API security scan summary for the target scope below, based on observed HTTP and OWASP API Top 10 checks.
           </div>
 
           <div class="target-box">
-            <div style="font-size: 11px; color: #10B981; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; font-family: sans-serif;">VERIFIED TARGET SCOPE</div>
+            <div style="font-size: 11px; color: #10B981; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; font-family: sans-serif;">SCANNED TARGET SCOPE</div>
             <div class="target-url">${activeScan?.targetUrl || "https://redkross.org.in/"}</div>
           </div>
 
@@ -620,8 +619,8 @@ export default function ReportsPage() {
             <div class="card-val" style="color: ${scan?.criticalCount > 0 ? '#EF4444' : '#10B981'};">${scan?.criticalCount || 0} Critical / ${scan?.highCount || 0} High</div>
           </div>
           <div class="card">
-            <div class="card-title">COMPLIANCE READINESS</div>
-            <div class="card-val" style="color: #38BDF8;">OWASP • PCI-DSS • SOC 2</div>
+            <div class="card-title">AUDIT FRAMEWORK</div>
+            <div class="card-val" style="color: #38BDF8;">OWASP API Top 10</div>
           </div>
         </div>
 
@@ -870,14 +869,12 @@ app.use('/api/v1', (req, res, next) => {
   const overallGrade = overallScore >= 95 ? "GRADE A+" : overallScore >= 80 ? "GRADE A" : overallScore >= 65 ? "GRADE B" : overallScore >= 50 ? "GRADE C" : "GRADE F";
   const gradeColor = overallScore >= 80 ? "#10B981" : overallScore >= 60 ? "#F59E0B" : "#EF4444";
 
-  // Radar chart data for all 4 compliance frameworks
+  // Radar chart data mapped from OWASP / heuristic checks
   const radarChartData = [
     { subject: "OWASP Top 10", score: owaspProgress, fullMark: 100 },
-    { subject: "PCI-DSS v4.0", score: pciProgress, fullMark: 100 },
-    { subject: "SOC 2 Type II", score: socProgress, fullMark: 100 },
-    { subject: "ISO 27001", score: isoProgress, fullMark: 100 },
-    { subject: "NIST CSF", score: Math.round(overallScore * 0.9), fullMark: 100 },
-    { subject: "HIPAA Security", score: Math.round(overallScore * 0.85), fullMark: 100 },
+    { subject: "PCI-DSS (Mapped)", score: pciProgress, fullMark: 100 },
+    { subject: "SOC 2 (Mapped)", score: socProgress, fullMark: 100 },
+    { subject: "ISO 27001 (Mapped)", score: isoProgress, fullMark: 100 },
   ];
 
   const currentControls = activeStandard === "owasp" ? owaspControls : activeStandard === "pci" ? pciControls : activeStandard === "soc2" ? socControls : isoControls;

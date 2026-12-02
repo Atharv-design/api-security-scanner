@@ -1,11 +1,10 @@
-import React from "react";
 import { Search, Save, Play, Shield, Activity } from "lucide-react";
 
 export default function ScanHeader({ scan, onStartScan, onTemplate }) {
   const stats = [
-    { label: "Total Findings", value: scan ? String(scan.totalFindings) : "127", color: "#3B82F6", glow: "rgba(59, 130, 246, 0.15)" },
-    { label: "Critical", value: scan ? String(scan.criticalCount) : "1", color: "#EF4444", glow: "rgba(239, 68, 68, 0.15)" },
-    { label: "Coverage", value: scan ? "100%" : "92%", color: "#10B981", glow: "rgba(16, 185, 129, 0.15)" },
+    { label: "Total Findings", value: scan ? String(scan.totalFindings ?? 0) : "0", color: "#3B82F6", glow: "rgba(59, 130, 246, 0.15)" },
+    { label: "Critical", value: scan ? String(scan.criticalCount ?? 0) : "0", color: "#EF4444", glow: "rgba(239, 68, 68, 0.15)" },
+    { label: "Status", value: scan?.status ? scan.status.toUpperCase() : "READY", color: "#10B981", glow: "rgba(16, 185, 129, 0.15)" },
   ];
 
   return (

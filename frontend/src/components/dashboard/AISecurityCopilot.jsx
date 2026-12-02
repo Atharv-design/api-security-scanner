@@ -1,7 +1,6 @@
-import { memo, useState } from "react";
+import { memo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Brain, ShieldAlert, Sparkles, ChevronRight, Activity } from "lucide-react";
-import toast from "react-hot-toast";
+import { Brain, Sparkles, ChevronRight } from "lucide-react";
 
 const COLORS = {
   white: "#FFFFFF",
@@ -151,21 +150,17 @@ function AISecurityCopilot({
   criticalFindings,
 }) {
   const navigate = useNavigate();
-  const [analyzing, setAnalyzing] = useState(false);
 
-  const handleAnalyze = () => {
-    setAnalyzing(true);
-    toast.promise(
-      new Promise((resolve) => setTimeout(resolve, 2000)),
-      {
-        loading: "AI Copilot starting logical perimeter graph audit...",
-        success: "Audit complete! Vulnerability registers updated.",
-        error: "Audit failed."
-      }
-    ).then(() => {
-      setAnalyzing(false);
-      navigate("/vulnerabilities");
-    });
+  const handleOpenCopilot = (finding = null) => {
+    if (finding) {
+      navigate("/copilot", {
+        state: {
+          initialPrompt: `Explain and provide remediation for: ${finding.title} (${finding.owasp || finding.cwe || finding.severity})`,
+        },
+      });
+      return;
+    }
+    navigate("/copilot");
   };
 
   return (
@@ -217,7 +212,7 @@ function AISecurityCopilot({
           criticalFindings.map((item) => (
             <div 
               key={item._id} 
-              onClick={() => navigate("/vulnerabilities")}
+              onClick={() => handleOpenCopilot(item)}
               style={styles.item}
               className="copilot-item"
             >
@@ -230,13 +225,15 @@ function AISecurityCopilot({
                 </span>
               </div>
               <div style={styles.itemMeta}>
-                <Sparkles style={{ width: "10px", height: "10px", color: "#C084FC" }} />
-                AI Auto-patch Proposal Available
+                <Sparkles style={{ width: "10px", height: "10px", color: "#C084FC", flexShrink: 0 }} />
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {item.recommendation || item.owasp || item.cwe || "Inspect remediation in AI Copilot"}
+                </span>
               </div>
             </div>
           ))
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", itemsCenter: "center", justifyContent: "center", height: "100%", color: COLORS.success, textAlign: "center", gap: "6px" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", color: COLORS.success, textAlign: "center", gap: "6px" }}>
             <span style={{ fontSize: "28px" }}>🎉</span>
             <div style={{ fontSize: "13px", fontWeight: "700" }}>System Core Secure</div>
             <div style={{ fontSize: "11px", color: COLORS.muted }}>No critical exploits detected.</div>
@@ -246,11 +243,10 @@ function AISecurityCopilot({
 
       {/* CTA Button */}
       <button
-        onClick={handleAnalyze}
-        disabled={analyzing}
+        onClick={() => handleOpenCopilot()}
         style={styles.btn}
       >
-        {analyzing ? "Auditing API..." : "Analyze Now"}
+        Open AI Security Copilot
       </button>
 
       {/* Footer link */}

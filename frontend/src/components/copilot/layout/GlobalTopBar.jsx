@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Shield, Sparkles, Bell, Search, LogOut, ChevronDown, User, Globe, Cpu } from "lucide-react";
+import { useState } from "react";
+import { Shield, Search, LogOut, ChevronDown } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import toast from "react-hot-toast";
 
@@ -216,11 +216,6 @@ export default function GlobalTopBar({ onOpenCommandPalette, isScanning, activeM
               </select>
             </div>
           )}
-
-          {/* Notification bell */}
-          <button className="topbar-btn" style={{ width: "36px", padding: 0, justifyContent: "center" }} onClick={() => toast.success("No new security alerts")}>
-            <Bell size={14} />
-          </button>
 
           {/* Profile Dropdown Menu */}
           <div style={{ position: "relative" }}>
