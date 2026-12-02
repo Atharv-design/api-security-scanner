@@ -1,7 +1,72 @@
 import { useState, useEffect, useRef } from "react";
 import api from "../../services/api";
 import useSocketEvent from "../../sockets/useSocketEvent";
-import { Terminal, ShieldAlert, CheckCircle, Info, RefreshCw } from "lucide-react";
+import { ShieldAlert, CheckCircle2, Info, RefreshCw, Activity } from "lucide-react";
+
+function humanizeThreatLog(log) {
+  const raw = String(log.text || "");
+  const type = log.type || "info";
+
+  let badge = "Update";
+  let badgeBg = "rgba(188, 111, 241, 0.16)";
+  let badgeColor = "#BC6FF1";
+
+  if (type === "alert") {
+    badge = "Urgent Risk";
+    badgeBg = "rgba(239, 68, 68, 0.16)";
+    badgeColor = "#FCA5A5";
+  } else if (type === "warn") {
+    badge = "Needs Attention";
+    badgeBg = "rgba(249, 115, 22, 0.16)";
+    badgeColor = "#FDBA74";
+  } else if (type === "pass") {
+    badge = "Passed";
+    badgeBg = "rgba(34, 197, 94, 0.16)";
+    badgeColor = "#86EFAC";
+  }
+
+  // Parse "Security Alert: Identified [critical] <Title> on endpoint: <Host>"
+  const alertMatch = raw.match(/Identified\s+\[([^\]]+)\]\s+(.+?)\s+on endpoint:\s+(.+)/i);
+  if (alertMatch) {
+    const [, sev, title, host] = alertMatch;
+    const lowerTitle = title.toLowerCase();
+    let plainSummary = `Found on ${host}. Review and fix to keep your site safe.`;
+
+    if (lowerTitle.includes(".env")) {
+      plainSummary = `A secret configuration file (.env) is publicly reachable on ${host}.`;
+    } else if (lowerTitle.includes(".git")) {
+      plainSummary = `Source code history (.git) is exposed to the public on ${host}.`;
+    } else if (lowerTitle.includes("backup") || lowerTitle.includes("database")) {
+      plainSummary = `Backup or database files may be downloadable on ${host}.`;
+    } else if (lowerTitle.includes("referrer")) {
+      plainSummary = `Browser privacy header is missing or weak on ${host}.`;
+    } else if (lowerTitle.includes("cors")) {
+      plainSummary = `External websites may be allowed to read data from ${host}.`;
+    } else if (lowerTitle.includes("sql") || lowerTitle.includes("xss") || lowerTitle.includes("injection")) {
+      plainSummary = `Input validation weakness detected on ${host}.`;
+    }
+
+    if (sev.toLowerCase() === "critical") {
+      badge = "Urgent Risk";
+      badgeBg = "rgba(239, 68, 68, 0.16)";
+      badgeColor = "#FCA5A5";
+    } else if (sev.toLowerCase() === "high") {
+      badge = "High Risk";
+      badgeBg = "rgba(249, 115, 22, 0.16)";
+      badgeColor = "#FDBA74";
+    }
+
+    return { title: title.trim(), summary: plainSummary, badge, badgeBg, badgeColor };
+  }
+
+  return {
+    title: badge === "Passed" ? "Security Check Completed" : "Scan Activity",
+    summary: raw,
+    badge,
+    badgeBg,
+    badgeColor,
+  };
+}
 
 export default function LiveThreatFeed() {
   const [logs, setLogs] = useState([]);
@@ -9,20 +74,32 @@ export default function LiveThreatFeed() {
   const logContainerRef = useRef(null);
 
   useEffect(() => {
-    const fetchRealLogs = async () => {
-      try {
-        const res = await api.get("/dashboard/activity-logs");
-        setLogs(res.data.logs || []);
-      } catch {
-        setLogs([]);
-      } finally {
-        setLoading(false);
-      }
-    };
+    let cancelled = false;
+    api
+      .get("/dashboard/activity-logs")
+      .then((res) => {
+        if (!cancelled) setLogs(res.data.logs || []);
+      })
+      .catch(() => {
+        if (!cancelled) setLogs([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-    fetchRealLogs();
-    const refreshTimer = setInterval(fetchRealLogs, 30000);
-    return () => clearInterval(refreshTimer);
+    const refreshTimer = setInterval(() => {
+      api
+        .get("/dashboard/activity-logs")
+        .then((res) => {
+          if (!cancelled) setLogs(res.data.logs || []);
+        })
+        .catch(() => {});
+    }, 30000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(refreshTimer);
+    };
   }, []);
 
   useSocketEvent("scan:started", (data) => {
@@ -32,7 +109,7 @@ export default function LiveThreatFeed() {
         id: `start-${Date.now()}`,
         time: new Date().toTimeString().split(" ")[0],
         type: "info",
-        text: `Scan started for ${data?.targetUrl || data?.scanId || "target"}`,
+        text: `Started security check for ${data?.targetUrl || data?.scanId || "your website"}`,
       },
     ]);
   });
@@ -44,7 +121,7 @@ export default function LiveThreatFeed() {
         id: `done-${Date.now()}`,
         time: new Date().toTimeString().split(" ")[0],
         type: (data?.summary?.criticalCount || 0) > 0 ? "alert" : "pass",
-        text: `Scan completed (${data?.summary?.totalFindings ?? 0} findings, score ${data?.summary?.securityScore ?? 0}%)`,
+        text: `Finished check: ${data?.summary?.totalFindings ?? 0} issues found (Score ${data?.summary?.securityScore ?? 0}%)`,
       },
     ]);
   });
@@ -56,29 +133,38 @@ export default function LiveThreatFeed() {
         id: `fail-${Date.now()}`,
         time: new Date().toTimeString().split(" ")[0],
         type: "warn",
-        text: `Scan failed: ${data?.reason || "Engine error"}`,
+        text: `Could not finish scan: ${data?.reason || "Connection interrupted"}`,
       },
     ]);
   });
 
-  // Auto scroll to bottom
   useEffect(() => {
     if (logContainerRef.current) {
       logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
     }
   }, [logs]);
 
-  const getLogStyles = (type) => {
-    if (type === "alert") return { color: "#EF4444", icon: <ShieldAlert size={12} style={{ color: "#EF4444", flexShrink: 0 }} /> };
-    if (type === "warn") return { color: "#F97316", icon: <ShieldAlert size={12} style={{ color: "#F97316", flexShrink: 0 }} /> };
-    if (type === "pass") return { color: "#22C55E", icon: <CheckCircle size={12} style={{ color: "#22C55E", flexShrink: 0 }} /> };
-    return { color: "#3B82F6", icon: <Info size={12} style={{ color: "#3B82F6", flexShrink: 0 }} /> };
+  const getIcon = (type) => {
+    if (type === "alert") return <ShieldAlert size={14} color="#EF4444" style={{ flexShrink: 0 }} />;
+    if (type === "warn") return <ShieldAlert size={14} color="#F97316" style={{ flexShrink: 0 }} />;
+    if (type === "pass") return <CheckCircle2 size={14} color="#22C55E" style={{ flexShrink: 0 }} />;
+    return <Info size={14} color="#BC6FF1" style={{ flexShrink: 0 }} />;
   };
 
   if (loading) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", itemsCenter: "center", justifyContent: "center", height: "360px", background: "linear-gradient(180deg,#090d16 0%,#030712 100%)", borderRadius: "24px", border: "1px solid rgba(255,255,255,.08)" }}>
-        <RefreshCw style={{ width: "24px", height: "24px", color: "#8B5CF6", margin: "0 auto", animation: "spin 1s linear infinite" }} />
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "280px",
+          background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.65) 100%)",
+          borderRadius: "20px",
+          border: "1px solid rgba(188, 111, 241, 0.2)",
+        }}
+      >
+        <RefreshCw style={{ width: "22px", height: "22px", color: "#BC6FF1", animation: "spin 1s linear infinite" }} />
       </div>
     );
   }
@@ -86,43 +172,29 @@ export default function LiveThreatFeed() {
   return (
     <div
       style={{
-        background: "radial-gradient(130px circle at top right, rgba(139,92,246,0.1), transparent 90%), linear-gradient(180deg,#090d16 0%,#030712 100%)",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
-        padding: "20px",
-        height: "360px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.65) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.2)",
+        borderRadius: "20px",
+        padding: "14px 16px",
+        height: "280px",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.3)"
+        boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
       }}
     >
-      <style>{`
-        @keyframes pulseDot {
-          0% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.3); opacity: 0.4; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        .log-line {
-          font-family: 'JetBrains Mono', 'Fira Code', monospace;
-          font-size: 11px;
-          display: flex;
-          align-items: flex-start;
-          gap: 8px;
-          padding: 6px 8px;
-          border-radius: 6px;
-          background: rgba(255,255,255,0.01);
-          margin-bottom: 6px;
-          border-left: 2px solid transparent;
-          transition: all 0.2s ease;
-        }
-        .log-line:hover {
-          background: rgba(255,255,255,0.03);
-        }
-      `}</style>
-
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.04)", paddingBottom: "10px" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid rgba(188, 111, 241, 0.12)",
+          paddingBottom: "8px",
+          marginBottom: "10px",
+        }}
+      >
         <h3
           style={{
             margin: 0,
@@ -131,45 +203,90 @@ export default function LiveThreatFeed() {
             color: "#FFF",
             display: "flex",
             alignItems: "center",
-            gap: "8px"
+            gap: "8px",
           }}
         >
-          <Terminal size={16} style={{ color: "#C084FC" }} />
-          Active Threat & Log Feed
+          <Activity size={15} style={{ color: "#BC6FF1" }} />
+          Security Activity Summary
         </h3>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "9px", fontWeight: "800", color: "#EF4444", background: "rgba(239,68,68,0.1)", padding: "2px 8px", borderRadius: "999px", border: "1px solid rgba(239,68,68,0.2)" }}>
-          <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#EF4444", animation: "pulseDot 1.5s infinite" }}></span>
-          DB SYNCHRONIZED
-        </div>
+        <span
+          style={{
+            fontSize: "10px",
+            fontWeight: "700",
+            color: "#BC6FF1",
+            background: "rgba(137, 44, 220, 0.2)",
+            padding: "2px 8px",
+            borderRadius: "999px",
+            border: "1px solid rgba(188, 111, 241, 0.28)",
+          }}
+        >
+          Live Updates
+        </span>
       </div>
 
-      {/* Console log list */}
+      {/* Human-readable event list */}
       <div
         ref={logContainerRef}
         style={{
           flex: 1,
           overflowY: "auto",
-          marginTop: "12px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
           paddingRight: "4px",
-          maxHeight: "260px",
-          textAlign: "left"
         }}
       >
-        {logs.map((log) => {
-          const cfg = getLogStyles(log.type);
-          return (
-            <div 
-              key={log.id} 
-              className="log-line"
-              style={{ borderLeftColor: cfg.color }}
-            >
-              <span style={{ color: "#64748B", flexShrink: 0 }}>[{log.time}]</span>
-              {cfg.icon}
-              <span style={{ color: "#E2E8F0", lineHeight: "1.4", wordBreak: "break-all" }}>{log.text}</span>
-            </div>
-          );
-        })}
+        {logs.length === 0 ? (
+          <div style={{ color: "#94A3B8", fontSize: "12.5px", textAlign: "center", margin: "auto" }}>
+            No recent security alerts. Start a scan to see plain-English updates here.
+          </div>
+        ) : (
+          logs.map((log) => {
+            const parsed = humanizeThreatLog(log);
+            return (
+              <div
+                key={log.id}
+                style={{
+                  padding: "9px 11px",
+                  borderRadius: "12px",
+                  background: "rgba(0, 0, 0, 0.42)",
+                  border: "1px solid rgba(188, 111, 241, 0.12)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "4px",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }}>
+                    {getIcon(log.type)}
+                    <span style={{ fontSize: "12px", fontWeight: 700, color: "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {parsed.title}
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+                    <span
+                      style={{
+                        fontSize: "10px",
+                        fontWeight: 700,
+                        padding: "2px 7px",
+                        borderRadius: "999px",
+                        background: parsed.badgeBg,
+                        color: parsed.badgeColor,
+                      }}
+                    >
+                      {parsed.badge}
+                    </span>
+                    <span style={{ fontSize: "10px", color: "#64748B" }}>{log.time}</span>
+                  </div>
+                </div>
+                <div style={{ fontSize: "11.5px", color: "#CBD5E1", lineHeight: 1.4, paddingLeft: "20px" }}>
+                  {parsed.summary}
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
     </div>
   );

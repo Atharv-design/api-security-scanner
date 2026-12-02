@@ -145,14 +145,16 @@ function CriticalFindingsCard({
   return (
     <div
       style={{
-        background: "radial-gradient(130px circle at top left, rgba(245, 158, 11, 0.1), transparent 90%), linear-gradient(180deg, #090d16 0%, #030712 100%)",
-        border: "1px solid rgba(255,255,255,.08)",
-        borderRadius: "24px",
-        height: "360px",
+        background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.65) 100%)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.2)",
+        borderRadius: "20px",
+        height: "280px",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.3)"
+        boxShadow: "0 8px 24px rgba(0,0,0,0.35)"
       }}
     >
       {/* Header */}
@@ -161,12 +163,12 @@ function CriticalFindingsCard({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginBottom: "14px",
-          borderBottom: "1px solid rgba(255,255,255,0.04)",
-          paddingBottom: "10px",
-          paddingLeft: "20px",
-          paddingRight: "20px",
-          paddingTop: "20px"
+          marginBottom: "8px",
+          borderBottom: "1px solid rgba(188, 111, 241, 0.12)",
+          paddingBottom: "8px",
+          paddingLeft: "16px",
+          paddingRight: "16px",
+          paddingTop: "14px"
         }}
       >
         <div>
