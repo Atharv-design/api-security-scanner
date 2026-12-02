@@ -480,11 +480,13 @@ export default function ApiInventoryPage() {
               <div style={{ fontSize: "12px", marginTop: "4px" }}>Run a scan from the Scanner page or enter a target URL above to discover APIs.</div>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))", gap: "16px" }}>
               {targets
                 .filter((t) => !targetSearch.trim() || t.host.toLowerCase().includes(targetSearch.trim().toLowerCase()))
                 .map((target) => {
                   const shadowRatio = target.totalEndpoints > 0 ? Math.round((target.shadowApisCount / target.totalEndpoints) * 100) : 0;
+                  const displayHost = String(target.host || "").replace(/^https?:\/\//i, "").replace(/\/$/, "");
+                  const hasShadow = target.shadowApisCount > 0;
                   return (
                 <div
                   key={target.host}
@@ -496,67 +498,106 @@ export default function ApiInventoryPage() {
                   }}
                   style={{
                     background: "linear-gradient(145deg, rgba(82, 5, 123, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%)",
-                    border: "1px solid rgba(188, 111, 241, 0.22)",
+                    border: "1px solid rgba(188, 111, 241, 0.2)",
                     borderRadius: "16px",
-                    padding: "20px",
+                    padding: "18px 20px",
                     cursor: "pointer",
-                    transition: "all 0.2s ease",
+                    transition: "border-color 0.2s ease, transform 0.2s ease",
                     boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "14px",
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.borderColor = "rgba(188, 111, 241, 0.55)";
                     e.currentTarget.style.transform = "translateY(-2px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "rgba(188, 111, 241, 0.22)";
+                    e.currentTarget.style.borderColor = "rgba(188, 111, 241, 0.2)";
                     e.currentTarget.style.transform = "translateY(0)";
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                  {/* Top Row: Favicon + Clean Host + Status Dot */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
                       <WebsiteFavicon host={target.host} />
-                      <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: "14px", fontWeight: "800", color: "#F8FAFC", fontFamily: "monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {target.host}
-                        </div>
-                        <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "2px" }}>
-                          Scanned {new Date(target.lastScannedAt).toLocaleDateString()}
-                        </div>
+                      <div
+                        title={target.host}
+                        style={{
+                          fontSize: "14px",
+                          fontWeight: "700",
+                          color: "#F8FAFC",
+                          fontFamily: "monospace",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {displayHost}
                       </div>
                     </div>
                     <span
                       style={{
-                        fontSize: "10px",
-                        fontWeight: 800,
-                        padding: "3px 8px",
-                        borderRadius: "999px",
-                        background: target.shadowApisCount > 0 ? "rgba(239, 68, 68, 0.14)" : "rgba(34, 197, 94, 0.14)",
-                        color: target.shadowApisCount > 0 ? "#FCA5A5" : "#86EFAC",
-                        border: `1px solid ${target.shadowApisCount > 0 ? "rgba(239, 68, 68, 0.3)" : "rgba(34, 197, 94, 0.3)"}`,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        color: hasShadow ? "#FCA5A5" : "#86EFAC",
                         whiteSpace: "nowrap",
+                        flexShrink: 0,
                       }}
                     >
-                      {target.shadowApisCount > 0 ? `${shadowRatio}% Shadow` : "Documented"}
+                      <span
+                        style={{
+                          width: "6px",
+                          height: "6px",
+                          borderRadius: "50%",
+                          background: hasShadow ? "#EF4444" : "#22C55E",
+                        }}
+                      />
+                      {hasShadow ? `${shadowRatio}% Shadow` : "Documented"}
                     </span>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginTop: "16px" }}>
-                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
-                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>APIs</div>
-                      <div style={{ fontSize: "15px", fontWeight: "900", color: "#FFF" }}>{target.totalEndpoints}</div>
+                  {/* Middle Row: Clean Divided Metrics (No inner boxes) */}
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                      borderTop: "1px solid rgba(188, 111, 241, 0.12)",
+                      borderBottom: "1px solid rgba(188, 111, 241, 0.12)",
+                      padding: "11px 0",
+                    }}
+                  >
+                    <div style={{ paddingRight: "10px" }}>
+                      <div style={{ fontSize: "10.5px", color: "#94A3B8", fontWeight: "600" }}>Endpoints</div>
+                      <div style={{ fontSize: "17px", fontWeight: "800", color: "#FFFFFF", marginTop: "2px", fontVariantNumeric: "tabular-nums" }}>
+                        {target.totalEndpoints}
+                      </div>
                     </div>
-                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
-                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>Shadow</div>
-                      <div style={{ fontSize: "15px", fontWeight: "900", color: target.shadowApisCount > 0 ? "#EF4444" : "#22C55E" }}>{target.shadowApisCount}</div>
+                    <div style={{ padding: "0 12px", borderLeft: "1px solid rgba(188, 111, 241, 0.12)" }}>
+                      <div style={{ fontSize: "10.5px", color: "#94A3B8", fontWeight: "600" }}>Shadow APIs</div>
+                      <div style={{ fontSize: "17px", fontWeight: "800", color: hasShadow ? "#EF4444" : "#22C55E", marginTop: "2px", fontVariantNumeric: "tabular-nums" }}>
+                        {target.shadowApisCount}
+                      </div>
                     </div>
-                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(188, 111, 241, 0.12)", padding: "8px 10px", borderRadius: "10px" }}>
-                      <div style={{ fontSize: "10px", color: "#94A3B8", fontWeight: "700" }}>PII Handling</div>
-                      <div style={{ fontSize: "15px", fontWeight: "900", color: "#F97316" }}>{target.piiCount}</div>
+                    <div style={{ paddingLeft: "12px", borderLeft: "1px solid rgba(188, 111, 241, 0.12)" }}>
+                      <div style={{ fontSize: "10.5px", color: "#94A3B8", fontWeight: "600" }}>PII Exposure</div>
+                      <div style={{ fontSize: "17px", fontWeight: "800", color: target.piiCount > 0 ? "#FDBA74" : "#94A3B8", marginTop: "2px", fontVariantNumeric: "tabular-nums" }}>
+                        {target.piiCount}
+                      </div>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: "14px", color: "#BC6FF1", fontSize: "12px", fontWeight: "800", gap: "4px" }}>
-                    View API Catalog <ChevronRight size={14} />
+                  {/* Footer Row */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: "11px", color: "#64748B", fontWeight: 500 }}>
+                      Scanned {new Date(target.lastScannedAt).toLocaleDateString()}
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "3px", color: "#BC6FF1", fontSize: "12px", fontWeight: "700" }}>
+                      Open Catalog <ChevronRight size={14} />
+                    </span>
                   </div>
                 </div>
                   );
