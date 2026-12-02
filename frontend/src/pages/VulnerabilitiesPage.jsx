@@ -863,6 +863,10 @@ export default function VulnerabilitiesPage() {
         });
       }
 
+      if (res.availableTargets?.length) {
+        setUniqueAssets(res.availableTargets);
+      }
+
       setVulnerabilities(filteredVulns);
       setTotalVulns(res.total || 0);
       setTotalPages(res.totalPages || 1);
@@ -1384,9 +1388,13 @@ export default function VulnerabilitiesPage() {
                 <div style={styles.topFindingLeft}>
                   <span style={styles.topFindingDot}></span>
                   <div>
-                    <div style={styles.topFindingCve}>{f.cve}</div>
+                    <div style={styles.topFindingCve}>
+                      {f.cwe || f.owasp || "Finding"}{f.occurrences > 1 ? ` • ${f.occurrences}x` : ""}
+                    </div>
                     <div style={styles.topFindingTitle}>{f.title}</div>
-                    <div style={styles.topFindingSub}>{f.owasp}</div>
+                    <div style={styles.topFindingSub}>
+                      {f.targetHost || "Unknown target"} • {f.endpoint || "/"}
+                    </div>
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
@@ -1638,10 +1646,17 @@ export default function VulnerabilitiesPage() {
                             </span>
                           )}
                         </div>
-                        {v.cwe && <div style={styles.vulnCwe}>{v.cwe}</div>}
+                        {v.cwe && <div style={styles.vulnCwe}>{v.cwe} {v.owasp ? `• ${v.owasp}` : ""}</div>}
                       </td>
                       <td style={{ ...styles.td, ...styles.endpointCell }}>
-                        {v.endpoint || v.inventory?.endpoint || "/"}
+                        <div style={{ color: "#F8FAFC", fontWeight: 600, fontSize: "12.5px" }}>
+                          {v.endpoint || v.inventory?.endpoint || "/"}
+                        </div>
+                        <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "2px" }}>
+                          {v.targetHost || "Unknown host"}
+                          {v.scanProfile ? ` • ${v.scanProfile}` : ""}
+                          {v.scannedAt ? ` • ${new Date(v.scannedAt).toLocaleDateString()}` : ""}
+                        </div>
                       </td>
                       <td style={{ ...styles.td, textAlign: "center", fontWeight: "700" }}>
                         {v.cvss ? v.cvss.toFixed(1) : "5.0"}
