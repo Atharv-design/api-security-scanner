@@ -13,7 +13,6 @@ export default function AskAIMiniChat({ open, onClose }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeProvider, setActiveProvider] = useState("");
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -51,8 +50,6 @@ export default function AskAIMiniChat({ open, onClose }) {
       });
 
       const reply = res.data?.reply || "No response received.";
-      const provider = res.data?.provider || "";
-      setActiveProvider(provider);
 
       setMessages((prev) => [
         ...prev,
@@ -60,7 +57,6 @@ export default function AskAIMiniChat({ open, onClose }) {
           id: `a-${Date.now()}`,
           role: "assistant",
           content: reply,
-          provider,
         },
       ]);
     } catch (err) {
@@ -155,7 +151,7 @@ export default function AskAIMiniChat({ open, onClose }) {
               Ask AI
             </div>
             <div style={{ fontSize: "11px", color: "#BC6FF1" }}>
-              {activeProvider ? `Answered via ${activeProvider}` : "Multi-LLM Assistant"}
+              AI Security Assistant
             </div>
           </div>
         </div>
@@ -166,7 +162,6 @@ export default function AskAIMiniChat({ open, onClose }) {
               type="button"
               onClick={() => {
                 setMessages([]);
-                setActiveProvider("");
               }}
               title="Clear chat"
               style={{
@@ -295,18 +290,6 @@ export default function AskAIMiniChat({ open, onClose }) {
                 }}
               >
                 {msg.content}
-                {msg.provider && (
-                  <div
-                    style={{
-                      marginTop: "6px",
-                      fontSize: "10px",
-                      color: "#BC6FF1",
-                      fontWeight: 600,
-                    }}
-                  >
-                    via {msg.provider}
-                  </div>
-                )}
               </div>
             );
           })

@@ -11,6 +11,7 @@ const TogetherAdapter = require("./adapters/together.adapter");
 const MistralAdapter = require("./adapters/mistral.adapter");
 const CohereAdapter = require("./adapters/cohere.adapter");
 const PollinationsAdapter = require("./adapters/pollinations.adapter");
+const FreeLLMApiAdapter = require("./adapters/freellmapi.adapter");
 
 class LLMRegistry {
   constructor() {
@@ -28,6 +29,7 @@ class LLMRegistry {
       mistral: new MistralAdapter(),
       cohere: new CohereAdapter(),
       pollinations: new PollinationsAdapter(),
+      freellmapi: new FreeLLMApiAdapter(),
     };
   }
 

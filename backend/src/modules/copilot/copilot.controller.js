@@ -2383,12 +2383,13 @@ const askMiniChat = async (req, res) => {
       { role: "user", content: query },
     ];
 
-    // Fastest providers first (Groq ~250ms, Gemini Flash ~500ms, then others)
+    // Primary: OpenRouter first, then FreeLLMAPI fallback, then fastest keyed/free providers
     const keyedProviders = [
+      process.env.OPENROUTER_API_KEY ? "openrouter" : null,
+      process.env.FREELLMAPI_API_KEY ? "freellmapi" : null,
       process.env.GROQ_API_KEY ? "groq" : null,
       process.env.GEMINI_API_KEY ? "gemini" : null,
       process.env.OPENAI_API_KEY ? "openai" : null,
-      process.env.OPENROUTER_API_KEY ? "openrouter" : null,
       process.env.DEEPSEEK_API_KEY ? "deepseek" : null,
       process.env.MISTRAL_API_KEY ? "mistral" : null,
       process.env.ANTHROPIC_API_KEY ? "claude" : null,
