@@ -18,77 +18,78 @@ export default function StatCard({
   id = "stat"
 }) {
   const rgb = hexToRgb(trendColor);
-  const [displayVal, setDisplayVal] = useState("0");
+  const rawString = String(value ?? "0");
+  const isAnimatableInt = /^[0-9]+[%+]?$/.test(rawString.trim());
+  const [animatedVal, setAnimatedVal] = useState(rawString);
 
-  // Dynamic count-up simulation
   useEffect(() => {
-    const rawString = String(value);
-    const numVal = parseInt(rawString.replace(/[^0-9]/g, ""), 10);
-    
-    if (isNaN(numVal)) {
-      setDisplayVal(rawString);
-      return;
-    }
+    if (!isAnimatableInt) return;
+
+    const numVal = parseInt(rawString, 10);
+    if (isNaN(numVal)) return;
 
     let current = 0;
-    const duration = 1200; // 1.2s
-    const frameRate = 30; // 30fps
+    const duration = 650;
+    const frameRate = 30;
     const totalFrames = Math.round(duration / (1000 / frameRate));
     const increment = Math.ceil(numVal / totalFrames) || 1;
+    const suffix = rawString.replace(/[0-9]/g, "");
 
     const timer = setInterval(() => {
       current += increment;
       if (current >= numVal) {
         clearInterval(timer);
-        setDisplayVal(rawString);
+        setAnimatedVal(rawString);
       } else {
-        // preserve non-digits like % or +
-        const suffix = rawString.replace(/[0-9]/g, "");
-        setDisplayVal(current + suffix);
+        setAnimatedVal(current + suffix);
       }
     }, 1000 / frameRate);
 
     return () => clearInterval(timer);
-  }, [value]);
+  }, [isAnimatableInt, rawString]);
+
+  const displayVal = isAnimatableInt ? animatedVal : rawString;
 
   return (
     <motion.div
       whileHover={{
-        y: -4,
-        scale: 1.015,
-        boxShadow: `0 12px 30px rgba(${rgb}, 0.12)`,
-        borderColor: `rgba(${rgb}, 0.25)`
+        y: -3,
+        boxShadow: `0 12px 28px rgba(${rgb}, 0.16)`,
+        borderColor: `rgba(${rgb}, 0.38)`
       }}
       transition={{
         duration: 0.2,
       }}
       style={{
-        background: `radial-gradient(130px circle at top left, rgba(${rgb}, 0.12), transparent 90%), linear-gradient(180deg, #090d16 0%, #030712 100%)`,
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: "18px",
-        padding: "20px",
+        background: `radial-gradient(120px circle at top left, rgba(${rgb}, 0.14), transparent 85%), linear-gradient(145deg, rgba(82, 5, 123, 0.16) 0%, rgba(0, 0, 0, 0.65) 100%)`,
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(188, 111, 241, 0.2)",
+        borderRadius: "16px",
+        padding: "16px 18px",
         position: "relative",
         overflow: "hidden",
-        minHeight: "150px",
-        boxShadow: "0 8px 24px rgba(0,0,0,.35)",
+        minHeight: "136px",
+        boxShadow: "0 8px 24px rgba(0,0,0,.4)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between"
       }}
     >
       {/* Top row: Icon & Trend */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", zIndex: 2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 2, gap: "8px" }}>
         <div
           style={{
-            width: "42px",
-            height: "42px",
-            borderRadius: "12px",
-            background: `rgba(${rgb}, .12)`,
+            width: "36px",
+            height: "36px",
+            borderRadius: "10px",
+            background: `rgba(${rgb}, .14)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             color: trendColor,
-            border: `1px solid rgba(${rgb}, .2)`
+            border: `1px solid rgba(${rgb}, .28)`,
+            flexShrink: 0,
           }}
         >
           {icon}
@@ -97,13 +98,17 @@ export default function StatCard({
         {trend && (
           <div
             style={{
-              padding: "4px 10px",
+              padding: "3px 9px",
               borderRadius: "999px",
-              background: `rgba(${rgb}, .1)`,
+              background: `rgba(${rgb}, .12)`,
               color: trendColor,
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: "700",
-              border: `1px solid rgba(${rgb}, .2)`
+              border: `1px solid rgba(${rgb}, .26)`,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "130px",
             }}
           >
             {trend}
@@ -112,7 +117,7 @@ export default function StatCard({
       </div>
 
       {/* Main Info */}
-      <div style={{ zIndex: 2, marginTop: "16px" }}>
+      <div style={{ zIndex: 2, marginTop: "12px" }}>
         <div
           style={{
             color: "#94A3B8",

@@ -79,7 +79,14 @@ export default function DashboardPage() {
 
 
       {/* KPI Cards */}
-      <DashboardKPIs dashboardData={dashboardData} />
+      <DashboardKPIs
+        dashboardData={dashboardData}
+        selectedScan={selectedScan}
+        onSelectScan={(scan) => {
+          setSelectedScan(scan);
+          fetchScanDetails(scan._id);
+        }}
+      />
 
       {/* Charts Section */}
       <DashboardCharts

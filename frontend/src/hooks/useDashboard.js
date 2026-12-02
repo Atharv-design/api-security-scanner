@@ -66,21 +66,17 @@ export default function useDashboard() {
       } catch (err) {
         logger.error(err, "Dashboard fetch failed - applying fallback data");
         const fallbackData = {
-          averageScore: 94,
+          averageScore: 0,
           totalScans: 0,
           apiInventory: { totalApis: 0, totalAssets: 0 },
-          riskMetrics: { critical: 0, total: 0 },
+          riskMetrics: { critical: 0, total: 0, actionableTotal: 0 },
           latestScans: [],
           securityTrend: [],
-          severityDistribution: [
-            { severity: "Critical", count: 0, percentage: 0, color: "#EF4444" },
-            { severity: "High", count: 0, percentage: 0, color: "#F97316" },
-            { severity: "Medium", count: 0, percentage: 0, color: "#F59E0B" },
-            { severity: "Low", count: 0, percentage: 0, color: "#3B82F6" },
-          ],
+          severityDistribution: { critical: 0, high: 0, medium: 0, low: 0, info: 0 },
           complianceRadarData: DEFAULT_COMPLIANCE_DATA,
-          complianceOverview: { overallScore: 92, status: "PASS" },
+          complianceOverview: { overallScore: 0, status: "OFFLINE" },
           criticalFindings: [],
+          targetLocations: [],
           isOffline: true,
         };
         setDashboardData(fallbackData);
